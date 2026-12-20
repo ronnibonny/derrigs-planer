@@ -3,308 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5e0f1d">
+<meta name="theme-color" content="#3D0D18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Planer">
+<meta name="apple-mobile-web-app-title" content="Derrigs">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Planer derrigs delicacies</title>
+<title>derrigs delicacies · Founder OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#160609;--p1:#22090f;--p2:#2d0e15;--line:#4a1a24;--wine:#5e0f1d;--red:#b52039;--blush:#f4b3bf;--gold:#e8c27c;--ink:#fbeef0;--mute:#c79ea6;--ok:#8fd3a8;
---sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top);--serif:"Playfair Display",Georgia,serif}
+:root{color-scheme:light;--wine:#6E1A2D;--milk:#F2C4CC;--deep:#3D0D18;--bg:#FBF4F1;--card:#FFFFFF;--line:#EBDCD8;--ink:#2B0D14;--mute:#7D5F64;--rasp:#C9707F;--cocoa:#8B5A43;--gold:#C49A5A;--sage:#6F8466;--soft:#F7E6E9;
+--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top);--serif:"Fraunces",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0}
-h2{font-size:clamp(30px,6vw,44px)}
-h3{font-size:21px;margin-bottom:10px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5.5vw,50px)}
+h2 em,h3 em{font-style:italic;color:var(--wine)}
+h3{font-size:22px;margin-bottom:10px}
 p{margin:0 0 10px}
-a{color:var(--blush)}
+a{color:var(--wine)}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%;color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-input[type=checkbox]{width:auto;min-height:0}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button{cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:9px 16px;font-weight:700;background:var(--p2);color:var(--ink);border:1.5px solid var(--line)}
-button.main{background:var(--red);border-color:var(--red);color:#fff}
+input,select,textarea{font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input[type=checkbox]{width:auto;min-height:0;accent-color:var(--wine)}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
+button{cursor:pointer;border-radius:12px;min-height:46px;padding:9px 16px;font-weight:700;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button.main{background:var(--wine);border-color:var(--wine);color:#fff}
 button.sm{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500}
 label{display:block;font-size:14px;color:var(--mute);font-weight:500}
 label>input,label>select,label>textarea{margin-top:5px}
+label.ck{display:flex;gap:8px;align-items:center;color:var(--ink);min-height:46px}
 .fine{font-size:13.5px;color:var(--mute)}
 .scroll{overflow-x:auto}
 
-/* layout */
-.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-aside{background:var(--wine);padding:calc(28px + var(--st)) 18px 24px;position:sticky;top:0;height:100vh;overflow:auto}
-aside .logo{font-family:var(--serif);font-size:30px;line-height:1;color:#fff}
-aside .logo i{display:block;font-size:16px;font-style:italic;color:var(--blush);margin-top:6px;font-weight:600}
-aside nav{display:grid;gap:2px;margin-top:28px}
-aside nav a,.sheet a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#f8dfe3;font-weight:500}
-aside nav a[aria-current=page]{background:rgba(255,255,255,.12);color:#fff}
-aside nav a svg,.sheet a svg,.tabbar svg{width:22px;height:22px;flex:none}
-#saveState{margin-top:24px;font-size:13px;color:var(--blush)}
-main{padding:32px clamp(16px,4vw,48px) 120px;max-width:1240px;width:100%}
-.top{display:none}
-.tabbar,.sheet{display:none}
+.app{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}
+aside{background:var(--deep);padding:calc(26px + var(--st)) 14px 26px;position:sticky;top:0;height:100vh;overflow:auto;color:#f3dde1}
+.brandmark .lbl{color:var(--milk);opacity:.8}
+.brandmark b{display:block;font-family:var(--serif);font-weight:500;font-size:25px;color:#fff;margin:8px 0 0;line-height:1.05}
+.brandmark i{font-family:var(--serif);color:var(--milk)}
+.navg{margin-top:22px}
+.navg .lbl{color:#b98d96;padding:0 10px;margin-bottom:4px;display:block}
+.navg a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:#f3dde1;font-size:15px}
+.navg a[aria-current=page]{background:var(--milk);color:var(--deep);font-weight:700}
+.navg a .bd{margin-left:auto;background:var(--rasp);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px}
+.navg a[aria-current=page] .bd{background:var(--wine)}
+#saveState{margin-top:22px;font-size:12.5px;color:var(--milk);padding:0 10px}
+main{padding:30px clamp(16px,4vw,48px) 120px;max-width:1280px;width:100%}
+.top,.tabbar,.sheet{display:none}
 section[data-v]{display:none}section[data-v].on{display:block}
-.lead{color:var(--mute);margin:8px 0 22px;max-width:65ch}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.ph p{color:var(--mute);margin:8px 0 0;max-width:62ch}
 
-/* cards */
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
-.card{background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:18px}
-.mt{margin-top:14px}
-.hero{background:var(--wine);border-radius:24px;padding:24px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center}
-.hero .k{font-size:13px;letter-spacing:.02em;color:var(--blush);font-weight:700}
-.hero .t{font-family:var(--serif);font-size:clamp(26px,4.4vw,40px);line-height:1.08;margin:8px 0 10px;color:#fff}
-.hero .m{color:#f3cfd5;margin-bottom:16px}
-.hero .cd{text-align:center;border-left:1px solid rgba(255,255,255,.18);padding-left:20px}
-.hero .cd b{display:block;font-family:var(--serif);font-size:clamp(64px,10vw,104px);line-height:.95;color:var(--gold)}
-.hero .cd span{color:#f3cfd5;font-size:15px}
-.kpi{display:flex;gap:14px;align-items:center}
-.kpi .n{font-family:var(--serif);font-size:32px;line-height:1}
-.kpi .l{font-size:13.5px;color:var(--mute);margin-top:4px}
-.ring{flex:none}
-.bars{display:grid;gap:10px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.mt{margin-top:14px}.mt2{margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card.pink{background:var(--soft);border-color:#efd3d8}
+.tile .v{font-family:var(--serif);font-size:34px;line-height:1.05;margin-top:8px}
+.tile .v small{font-size:16px;color:var(--mute);font-family:"DM Sans",sans-serif}
+.tile .s{font-size:13px;color:var(--mute);margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--soft);color:var(--wine)}
+.pill.w{background:var(--wine);color:#fff}.pill.g{background:#e9efe5;color:#3f5537}.pill.o{background:#f6ead8;color:#7a5521}
+.hero{background:var(--wine);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero .lbl{color:var(--milk)}
+.hero .t{font-family:var(--serif);font-size:clamp(26px,4vw,38px);line-height:1.08;margin:8px 0 10px}
+.hero .m{color:#f6d6dc;margin-bottom:16px}
+.hero button.main{background:var(--milk);border-color:var(--milk);color:var(--deep)}
+.hero .cd{text-align:center;border-left:1px solid rgba(255,255,255,.2);padding-left:20px}
+.hero .cd b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(64px,9vw,100px);line-height:.95;color:var(--milk)}
+.hero .cd span{color:#f6d6dc}
+.bars{display:grid;gap:11px}
 .bars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
-.bars .tr{grid-column:1/-1;height:10px;background:var(--p2);border-radius:6px;overflow:hidden}
-.bars .tr i{display:block;height:100%;background:var(--blush);border-radius:6px}
-.bars .tr i.g{background:var(--gold)}.bars .tr i.r{background:var(--red)}
-.truth{border-left:4px solid var(--gold);background:var(--p2);border-radius:0 14px 14px 0;padding:12px 14px;margin:12px 0 0}
-.truth.bad{border-color:var(--red)}.truth.good{border-color:var(--ok)}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--blush);color:#3a0a14;border-color:var(--blush)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.chips button{flex:none}
+.bars .tr{grid-column:1/-1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--wine);border-radius:6px}
+.truth{border-left:4px solid var(--wine);background:var(--soft);border-radius:0 14px 14px 0;padding:12px 14px;margin-top:12px}
+.truth.good{border-color:var(--sage);background:#eef2eb}
+.seg,.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips button{flex:none}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
 .tl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-.tl div{background:var(--p2);border-radius:10px;padding:10px 2px;text-align:center;font-size:13px;min-height:66px}
-.tl div.d{background:var(--red)}.tl div.pa{background:#3a1820;color:var(--mute)}
-.tl div.now{outline:2px solid var(--gold);outline-offset:-2px}
-.tl b{display:block}.tl span{font-size:12px;display:block;margin-top:4px;color:#ffd9df}
+.tl div{background:var(--soft);border-radius:10px;padding:9px 2px;text-align:center;font-size:13px;min-height:62px}
+.tl div.d{background:var(--wine);color:#fff}.tl div.pa{background:#efe6e3;color:var(--mute)}
+.tl div.now{outline:2px solid var(--rasp);outline-offset:-2px}
+.tl b{display:block}.tl span{font-size:11.5px;display:block;margin-top:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 
-/* lists */
+.week{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:6px}
+.week .day{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;min-height:190px}
+.week .day.td{background:var(--soft);border-color:var(--milk)}
+.week .dh{font-size:12px;color:var(--mute);margin-bottom:6px}
+.week .dh b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:500}
+.ev{border-radius:9px;padding:6px 8px;font-size:12.5px;line-height:1.3;margin-bottom:5px;color:#fff;text-decoration:none;display:block}
+.ev small{display:block;opacity:.85;font-size:11px}
+.ev.task{background:var(--wine)}.ev.post{background:var(--milk);color:var(--deep)}.ev.shoot{background:var(--gold)}.ev.drop{background:var(--deep)}.ev.crit{outline:2px dashed var(--rasp);outline-offset:1px}.ev.done{opacity:.45;text-decoration:line-through}
+
 .phase{margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.phase h3{margin:0}
-.phase small{color:var(--mute)}
-ul.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--p1)}
-ul.list>li{border-top:1px solid var(--line)}
-ul.list>li:first-child{border-top:0}
+.phase h3{margin:0}.phase small{color:var(--mute)}
+ul.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+ul.list>li{border-top:1px solid var(--line)}ul.list>li:first-child{border-top:0}
 .row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px}
-.chk{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;border:2px solid var(--blush);border-radius:50%;margin-top:3px;cursor:pointer;display:grid;place-items:center;padding:0;min-height:0;background:transparent}
-.chk:checked{background:var(--blush)}
-.chk:checked::after{content:"";width:10px;height:6px;border:solid #3a0a14;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
-.row .tx{flex:1}
-.row .tt{font-weight:500}
+.chk{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;border:2px solid var(--wine);border-radius:50%;margin-top:2px;cursor:pointer;display:grid;place-items:center;padding:0;min-height:0;background:#fff}
+.chk:checked{background:var(--wine)}
+.chk:checked::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.row .tx{flex:1}.row .tt{font-weight:500}
 li.done .tt{text-decoration:line-through;color:var(--mute)}
 .sub{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;align-items:center}
-.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--p2);color:var(--blush);border:1px solid var(--line)}
-.tag.crit{background:var(--red);color:#fff;border-color:var(--red)}
-.tag.gold{color:var(--gold)}
-.late{color:#ff8a9c;font-weight:700}
+.late{color:#b3263c;font-weight:700}
 .more{flex:none;background:transparent;min-height:38px;padding:4px 12px;font-size:14px;font-weight:500}
-.edit{padding:0 14px 16px 54px;display:grid;gap:10px}
+.edit{padding:0 14px 16px 54px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.edit .w{grid-column:1/-1}
 .note{white-space:pre-wrap;font-size:14px;color:var(--mute);margin-top:4px}
-form.add{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));align-items:end}
+form.add{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end}
 form.add .w{grid-column:1/-1}
-details.adder{background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:0 16px;margin:14px 0}
-details.adder summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--blush);list-style:none}
+details.adder{background:#fff;border:1px dashed #dcc3c8;border-radius:18px;padding:0 16px;margin:14px 0}
+details.adder summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--wine);list-style:none}
 details.adder summary::-webkit-details-marker{display:none}
 details.adder[open]{padding-bottom:16px}
 .empty{padding:18px;color:var(--mute);text-align:center}
 .stars{color:var(--gold);letter-spacing:2px}
-
-/* calc */
+.dots6{display:flex;gap:4px}.dots6 i{width:12px;height:12px;border-radius:50%;border:2px solid var(--wine)}.dots6 i.f{background:var(--wine)}
 .calc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
-.big{font-family:var(--serif);font-size:clamp(44px,7vw,64px);line-height:1}
-.pos{color:var(--ok)}.neg{color:#ff8a9c}
+.big{font-family:var(--serif);font-size:clamp(44px,7vw,62px);line-height:1}
+.pos{color:#3f6b3a}.neg{color:#b3263c}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);font-size:15px}
 th{color:var(--mute);font-weight:500;font-size:13px}
 td.r,th.r{text-align:right}
 svg.ch{display:block;width:100%;height:auto}
-
-/* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .h{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
-.cal button{min-height:64px;padding:6px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:500;background:var(--p1)}
-.cal button.o{opacity:.35}
-.cal button.td{border-color:var(--gold)}
-.cal button.sel{background:var(--wine);border-color:var(--blush)}
-.dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
-.dots i{width:7px;height:7px;border-radius:50%}
-.dt{background:var(--red)}.dp{background:var(--blush)}.dd{background:var(--gold)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.cal button{min-height:62px;padding:6px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:500}
+.cal button.o{opacity:.35}.cal button.td{border-color:var(--rasp)}.cal button.sel{background:var(--wine);color:#fff;border-color:var(--wine)}
+.dts{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.dts i{width:7px;height:7px;border-radius:50%}
+.c-task{background:var(--wine)}.c-post{background:var(--milk)}.c-shoot{background:var(--gold)}.c-drop{background:var(--deep)}
+.cal button.sel .c-task{background:#fff}
 
-#toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translateX(-50%);background:var(--blush);color:#3a0a14;font-weight:700;padding:10px 18px;border-radius:12px;font-size:14px;display:none;z-index:30}
+/* brand */
+.check{height:170px;border-radius:22px;background:conic-gradient(var(--wine) 25%,var(--milk) 0 50%,var(--wine) 0 75%,var(--milk) 0) 0 0/70px 70px;display:grid;place-items:center}
+.check span{background:var(--wine);color:var(--milk);font-family:var(--serif);font-style:italic;font-size:clamp(28px,5vw,46px);padding:10px 26px;border-radius:14px}
+.sw{border-radius:18px;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.sw h3{font-size:clamp(28px,4vw,38px);margin:0}
+.sw dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;font-size:13px}
+.sw dt{font-weight:700;letter-spacing:.08em;font-size:11px}
+.sw dd{margin:0}
+.sw button{margin-top:12px;background:transparent;border-color:currentColor;color:inherit}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.mini{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.mini div{height:74px}
+.mini p{margin:0;padding:8px 10px;font-size:13px}
+.ratio{display:flex;height:46px;border-radius:12px;overflow:hidden}
+.ratio div{display:grid;place-items:center;font-size:13px;font-weight:700}
+.logo{border-radius:16px;min-height:130px;display:grid;place-items:center;text-align:center;padding:16px}
+.logo b{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1}
+.logo i{display:block;font-family:var(--serif);font-size:14px;margin-top:6px}
+.mono{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:40px}
+.cardmock{aspect-ratio:5/7;max-width:220px;border-radius:14px;background:var(--wine);color:var(--milk);padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:6px solid var(--milk);outline:1px solid var(--line)}
+.cardmock b{font-family:var(--serif);font-size:52px;font-weight:500;line-height:1}
+.igm{aspect-ratio:1;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.igm b{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.1}
 
-@media(max-width:860px){
- .app{display:block}
- aside{display:none}
- .top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--wine);padding:calc(14px + var(--st)) 16px 14px;position:sticky;top:0;z-index:10}
- .top .logo{font-family:var(--serif);font-size:22px;color:#fff;line-height:1}
- .top small{font-size:12px;color:var(--blush)}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translateX(-50%);background:var(--deep);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;font-size:14px;display:none;z-index:40}
+
+@media(max-width:900px){
+ .app{display:block}aside{display:none}
+ .top{display:flex;align-items:center;justify-content:space-between;background:var(--deep);color:#fff;padding:calc(12px + var(--st)) 16px 12px;position:sticky;top:0;z-index:10}
+ .top b{font-family:var(--serif);font-weight:500;font-size:21px}.top small{display:block;font-size:12px;color:var(--milk)}
  main{padding:22px 16px calc(110px + var(--sb))}
- .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:#1d070c;border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--sb));z-index:20}
- .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;text-decoration:none;color:var(--mute);padding:6px 0;background:none;border:0;min-height:52px;font-weight:500}
- .tabbar [aria-current=page]{color:var(--blush)}
- .sheet{position:fixed;inset:0;z-index:25;background:rgba(10,2,4,.6)}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:6px 4px calc(6px + var(--sb));z-index:20}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;text-decoration:none;color:#d8b5bc;background:none;border:0;min-height:52px;padding:6px 0;font-weight:500}
+ .tabbar svg{width:22px;height:22px}
+ .tabbar [aria-current=page]{color:var(--milk)}
+ .sheet{position:fixed;inset:0;z-index:30;background:var(--deep);overflow:auto;padding:calc(18px + var(--st)) 16px calc(24px + var(--sb))}
  .sheet.open{display:block}
- .sheet div{position:absolute;left:0;right:0;bottom:0;background:var(--p1);border-radius:22px 22px 0 0;padding:18px 14px calc(18px + var(--sb));display:grid;grid-template-columns:1fr 1fr;gap:6px}
- .sheet a{background:var(--p2)}
+ .sheet .navg a{font-size:17px;padding:11px 10px}
+ .sheet .x{position:absolute;right:14px;top:calc(12px + var(--st));background:transparent;color:#fff;border-color:#6b3540}
  .hero{grid-template-columns:1fr}
- .hero .cd{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:14px 0 0;display:flex;align-items:baseline;gap:12px;text-align:left}
+ .hero .cd{border-left:0;border-top:1px solid rgba(255,255,255,.2);padding:14px 0 0;display:flex;align-items:baseline;gap:12px;text-align:left}
  .hero .cd b{font-size:56px}
  .edit{padding-left:14px}
- .tl div{font-size:12px;padding:8px 1px;min-height:58px}.tl span{font-size:11px}
- .cal button{min-height:52px}
+ .tl div{font-size:12px;padding:8px 1px;min-height:56px}.tl span{font-size:10.5px}
+ .cal button{min-height:50px}
 }
 @media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}table.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}table.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('table.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="top"><div><div class="logo">derrigs delicacies</div><small id="saveState2">vegane Cookies</small></div></div>
+<div class="top"><div><b>derrigs delicacies</b><small id="saveState2">Founder OS</small></div></div>
 <div class="app">
 <aside>
- <div class="logo">derrigs delicacies<i>Vegane Cookies · Saison Feb bis Aug 2027</i></div>
- <nav id="sideNav"></nav>
+ <div class="brandmark"><span class="lbl">Founder OS</span><b>derrigs <i>delicacies</i></b></div>
+ <div id="sideNav"></div>
  <div id="saveState">wird geladen …</div>
 </aside>
-<main>
-
-<section data-v="start">
- <div class="hero" id="hero"><div><div class="k">Dein nächster Schritt</div><div class="t">Wird geladen …</div></div></div>
- <div class="grid g4 mt" id="kpis"></div>
- <div class="grid g2 mt">
-  <div class="card"><h3>Fortschritt nach Phase</h3><div class="bars" id="phaseBars"></div></div>
-  <div class="card"><h3>Fällig in den nächsten 7 Tagen</h3><ul class="list" id="week"></ul></div>
- </div>
- <div class="grid g2 mt">
-  <div class="card"><h3>Wo wird gebacken?</h3><p class="fine">Stell um, sobald das Amt geantwortet hat. Davon hängt alles ab.</p>
-   <div class="seg" id="kitchen"><button data-k="unklar">Noch unklar</button><button data-k="zuhause">Zuhause erlaubt</button><button data-k="miete">Nur Mietküche</button></div>
-   <div id="kitchenText"></div></div>
-  <div class="card"><h3>Die Saison</h3><div class="tl" id="tl"></div>
-   <div class="legend"><span><i style="background:var(--red)"></i>Drop</span><span><i style="background:var(--p2)"></i>Vorbereitung</span><span><i style="background:transparent;outline:2px solid var(--gold)"></i>jetzt</span></div></div>
- </div>
-</section>
-
-<section data-v="aufgaben">
- <h2>Aufgaben</h2><p class="lead">In der Reihenfolge, in der sie dran sind. Rot markiert heißt: ohne das geht nichts weiter.</p>
- <div class="grid g2"><div class="chips" id="tfilter"><button data-f="open">Offen</button><button data-f="week">Diese Woche</button><button data-f="all">Alle</button><button data-f="done">Erledigt</button></div>
- <input id="tsearch" type="search" placeholder="Suchen …" aria-label="Aufgaben durchsuchen"></div>
- <details class="adder"><summary>+ Neue Aufgabe</summary>
- <form class="add" id="addTask"><label class="w">Aufgabe<input id="nt-t" required></label><label>Termin<input id="nt-d" type="date"></label><label>Phase<select id="nt-p"></select></label><button class="main">Hinzufügen</button></form></details>
- <div id="tasks"></div>
-</section>
-
-<section data-v="kalender">
- <h2>Kalender</h2><p class="lead">Aufgaben, Posts und Drops in einem Monat. Tipp auf einen Tag, um zu sehen, was ansteht.</p>
- <div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><button id="calPrev" aria-label="Vorheriger Monat">‹</button><h3 id="calTitle" style="margin:0"></h3><button id="calNext" aria-label="Nächster Monat">›</button></div>
-  <div class="cal" id="cal"></div>
-  <div class="legend"><span><i class="dt"></i>Aufgabe</span><span><i class="dp"></i>Instagram</span><span><i class="dd"></i>Drop</span></div>
- </div>
- <h3 class="mt" id="dayTitle" style="margin-top:22px"></h3>
- <ul class="list" id="dayList"></ul>
-</section>
-
-<section data-v="drops">
- <h2>Drops und Kalkulation</h2><p class="lead">Jeder Drop hat eigene Zahlen. Ersetze die Annahmen durch echte Preise, sobald du sie hast.</p>
- <div class="chips" id="dropChips"></div>
- <div class="grid g2 mt">
-  <div class="card"><h3 id="dTitle"></h3><div class="calc" id="calcForm"></div>
-   <div class="seg mt" id="dKitchen"><button data-k="home">Küche zu Hause</button><button data-k="rent">Mietküche</button></div></div>
-  <div class="card" id="calcOut"></div>
- </div>
- <div class="card mt"><h3>Gewinn je nach Anzahl Boxen</h3><div id="profitChart"></div></div>
- <div class="grid g2 mt">
-  <div class="card"><h3>Details zu diesem Drop</h3><div class="grid" id="dDetails"></div></div>
-  <div class="card"><h3>Gewinn pro Drop, ganze Saison</h3><div id="seasonChart"></div><div id="seasonSum"></div></div>
- </div>
-</section>
-
-<section data-v="instagram">
- <h2>Instagram</h2><p class="lead">3 Posts pro Woche, Montag, Mittwoch und Freitag. Ziel bis Februar: 150 Follower.</p>
- <div class="grid g2">
-  <div class="card"><h3>Posts pro Woche</h3><div id="igChart"></div></div>
-  <div class="card"><h3>Stand</h3><div id="igStat"></div><div class="truth">Bis Februar ist Instagram deine Hauptarbeit, nicht das Backen. Ehrlich und nahbar schlägt perfekt. Fehlversuche zeigen ist erlaubt.</div></div>
- </div>
- <details class="adder"><summary>+ Neuer Post</summary>
- <form class="add" id="addPost"><label>Datum<input id="np-d" type="date" required></label><label>Format<select id="np-f"><option>Story</option><option>Reel</option><option>Post</option><option>Karussell</option><option>Umfrage</option></select></label><label class="w">Idee<input id="np-t" required></label><button class="main">Hinzufügen</button></form></details>
- <div id="posts"></div>
-</section>
-
-<section data-v="rezepte">
- <h2>Rezepte und Probebacken</h2><p class="lead">Jeder Testlauf kommt hier rein. So entscheidest du mit Zahlen statt aus dem Bauch, welche Sorten in die Drops kommen.</p>
- <details class="adder" open><summary>+ Testlauf eintragen</summary>
- <form class="add" id="addRec"><label>Sorte<input id="nr-t" required placeholder="z. B. Zimt-Haferflocken"></label><label>Datum<input id="nr-d" type="date"></label>
- <label>Bewertung<select id="nr-s"><option value="5">★★★★★ top</option><option value="4">★★★★ sehr gut</option><option value="3" selected>★★★ okay</option><option value="2">★★ eher nicht</option><option value="1">★ nein</option></select></label>
- <label>Zutaten pro Cookie €<input id="nr-c" type="number" step="0.01" min="0" inputmode="decimal"></label>
- <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="nr-h"> hitzefest (für Juli/August)</label>
- <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="nr-v" checked> alle Zutaten vegan geprüft</label>
- <label class="w">Notizen (Geschmack, Konsistenz, Haltbarkeit, Feedback)<textarea id="nr-n"></textarea></label><button class="main">Speichern</button></form></details>
- <div class="grid g3" id="recipes"></div>
-</section>
-
-<section data-v="partner">
- <h2>Regionale Partner</h2><p class="lead">Pro Drop eine Zutat aus Dresden oder Sachsen. Der Partner teilt den Drop mit seinem Publikum, das ist deine wichtigste Quelle für neue Kundinnen.</p>
- <div class="card"><h3>Pipeline</h3><div class="bars" id="pipe"></div></div>
- <details class="adder"><summary>+ Partner hinzufügen</summary>
- <form class="add" id="addPar"><label>Name<input id="na-t" required placeholder="z. B. Rösterei …"></label><label>Zutat<input id="na-z" placeholder="Kaffee, Nüsse, Schokolade …"></label><label>Kontakt<input id="na-k" placeholder="Instagram, E-Mail, Telefon"></label>
- <label>Status<select id="na-s"><option>Idee</option><option>angefragt</option><option>zugesagt</option><option>abgesagt</option></select></label><label>Für Drop<select id="na-d"><option value="">offen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><button class="main">Hinzufügen</button></form></details>
- <ul class="list mt" id="partners"></ul>
-</section>
-
-<section data-v="finanzen">
- <h2>Finanzen</h2><p class="lead">Startbudget höchstens 100 €. Zutaten für Drops kaufst du erst, wenn die Bestellungen bezahlt sind.</p>
- <div class="grid g3">
-  <div class="card"><h3>Budget</h3><div id="budget"></div></div>
-  <div class="card"><h3>Nach Kategorie</h3><div class="bars" id="catBars"></div></div>
-  <div class="card"><h3>Saison-Rechnung</h3><div id="finSeason"></div></div>
- </div>
- <details class="adder"><summary>+ Ausgabe eintragen</summary>
- <form class="add" id="addExp"><label class="w">Wofür<input id="ne-t" required placeholder="z. B. Zutaten Probebacken"></label><label>Betrag €<input id="ne-a" type="number" step="0.01" min="0" required inputmode="decimal"></label><label>Datum<input id="ne-d" type="date"></label>
- <label>Kategorie<select id="ne-c"><option>Zutaten</option><option>Verpackung</option><option>Versand</option><option>Gebühren und Amt</option><option>Shop und Rechtstexte</option><option>Versicherung</option><option>Sonstiges</option></select></label><button class="main">Eintragen</button></form></details>
- <ul class="list" id="exps"></ul>
-</section>
-
-<section data-v="zahlen">
- <h2>Kennzahlen</h2><p class="lead">Einmal pro Woche eintragen, am besten sonntags. So siehst du, ob die Reichweite wächst.</p>
- <div class="card"><h3>Follower und Warteliste</h3><div id="kpiChart"></div><div class="legend"><span><i style="background:var(--blush)"></i>Follower</span><span><i style="background:var(--gold)"></i>Warteliste</span><span><i style="background:var(--red)"></i>Ziel 150</span></div></div>
- <details class="adder" open><summary>+ Werte eintragen</summary>
- <form class="add" id="addKpi"><label>Datum<input id="nk-d" type="date" required></label><label>Follower<input id="nk-f" type="number" min="0" inputmode="numeric"></label><label>Warteliste<input id="nk-w" type="number" min="0" inputmode="numeric"></label><label>Notiz<input id="nk-n"></label><button class="main">Eintragen</button></form></details>
- <div id="kpiTable"></div>
-</section>
-
-<section data-v="ablage">
- <h2>Ablage und Notizen</h2><p class="lead">Antworten vom Amt, Links zu Dateien, freie Notizen und deine Sicherung.</p>
- <div class="grid g2">
-  <div class="card"><h3>Anruf bei der Lebensmittelüberwachung</h3><p class="fine">Antworten direkt beim Telefonat mitschreiben.</p><div class="grid" id="amt"></div></div>
-  <div class="card"><h3>Links und Dateien</h3><p class="fine">Dateien (PDFs, Fotos) in Google Drive oder iCloud ablegen und hier den Link speichern.</p>
-   <form class="add" id="addLink"><label class="w">Titel<input id="nl-t" required></label><label>Link<input id="nl-u" type="url" required placeholder="https://…"></label><label>Kategorie<select id="nl-c"><option>Amt und Recht</option><option>Rezepte</option><option>Verpackung</option><option>Shop</option><option>Partner</option><option>Fotos</option><option>Sonstiges</option></select></label><button class="main">Speichern</button></form>
-   <ul class="list mt" id="links"></ul></div>
- </div>
- <div class="grid g2 mt">
-  <div class="card"><h3>Notizen</h3><textarea id="freeNote" style="min-height:180px" placeholder="Ideen, Gedanken, alles was nirgends reinpasst …"></textarea></div>
-  <div class="card"><h3>Sicherung</h3><p class="fine">Deine Einträge liegen nur auf diesem Gerät. Lade einmal pro Woche eine Sicherung herunter, dann ist nichts verloren, auch nicht bei einem neuen Handy.</p>
-   <div class="seg"><button type="button" class="main" id="bkDown">Sicherung herunterladen</button><label style="display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;min-height:46px;cursor:pointer;color:var(--ink);font-weight:700;background:var(--p2)">Sicherung laden<input type="file" id="bkUp" accept=".json,application/json" style="display:none"></label></div>
-   <p class="fine mt" id="lastBk"></p></div>
- </div>
-</section>
-
-</main>
+<main id="main"></main>
 </div>
 <nav class="tabbar" id="tabbar"></nav>
-<div class="sheet" id="sheet"><div id="sheetNav"></div></div>
+<div class="sheet" id="sheet"><button class="x sm" id="sheetX">Schließen</button><div class="brandmark"><span class="lbl">Founder OS</span><b>derrigs <i>delicacies</i></b></div><div id="sheetNav"></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -315,292 +219,430 @@ const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>iso(new Date());
 const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],MOL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const fdate=s=>{if(!s)return '';const d=parse(s);return WD[d.getDay()]+', '+d.getDate()+'. '+MO[d.getMonth()]+(d.getFullYear()!==2027?' '+d.getFullYear():'')};
+const sdate=s=>{const d=parse(s);return d.getDate()+'.'+(d.getMonth()+1)+'.'};
 const days=s=>Math.round((parse(s)-parse(today()))/864e5);
+const weekKey=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
 const eur=n=>(isFinite(n)?n:0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const eur0=n=>(n>0?'+':'')+Math.round(n).toLocaleString('de-DE')+' €';
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const has=v=>v!==null&&v!==undefined&&v!=='';
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)};
 
-const IC={
- start:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
- aufgaben:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
- kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
- drops:'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14" cy="8.5" r="1.2"/><circle cx="14.5" cy="14" r="1.2"/><circle cx="9.5" cy="15" r="1.2"/>',
- instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
- rezepte:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
- partner:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/>',
- finanzen:'<path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/>',
- zahlen:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
- ablage:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
- mehr:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
-const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const PAGES=[['start','Übersicht'],['aufgaben','Aufgaben'],['kalender','Kalender'],['drops','Drops'],['instagram','Instagram'],['rezepte','Rezepte'],['partner','Partner'],['finanzen','Finanzen'],['zahlen','Kennzahlen'],['ablage','Ablage']];
-$('#sideNav').innerHTML=PAGES.map(([k,l])=>`<a href="#${k}" data-t="${k}">${svgI(k)}${l}</a>`).join('');
-$('#tabbar').innerHTML=PAGES.slice(0,4).map(([k,l])=>`<a href="#${k}" data-t="${k}">${svgI(k)}${l}</a>`).join('')+`<button type="button" id="moreBtn" aria-haspopup="true">${svgI('mehr')}Mehr</button>`;
-$('#sheetNav').innerHTML=PAGES.slice(4).map(([k,l])=>`<a href="#${k}" data-t="${k}">${svgI(k)}${l}</a>`).join('');
+/* ---------- Storage ---------- */
+const SEED={"drops": [["d1", {"n": 1, "name": "Drop #1", "d": "2027-02-21", "boxes": 6, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d2", {"n": 2, "name": "Drop #2", "d": "2027-03-21", "boxes": 8, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d3", {"n": 3, "name": "Drop #3", "d": "2027-05-23", "boxes": 8, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d4", {"n": 4, "name": "Drop #4", "d": "2027-06-13", "boxes": 6, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d5", {"n": 5, "name": "Drop #5", "d": "2027-07-11", "boxes": 10, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d6", {"n": 6, "name": "Drop #6", "d": "2027-08-15", "boxes": 10, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}]], "posts": [["p01", {"d": "2027-01-04", "f": "Post", "t": "Ich gründe was: Wer ich bin und was derrigs delicacies wird", "n": "Kurz, ehrlich, mit Foto vom ersten Probebacken. Hinweis: Drops ab Februar.", "done": false, "pi": "Persönlich", "st": "geplant"}], ["p02", {"d": "2027-01-06", "f": "Umfrage", "t": "Welche Sorte soll ich zuerst testen?", "n": "Story-Umfrage mit deinen 3 Kandidaten.", "done": false, "pi": "Community", "st": "geplant"}], ["p03", {"d": "2027-01-08", "f": "Reel", "t": "Probebacken im Zeitraffer: Teig bis Ofen", "n": "15–20 Sekunden reichen.", "done": false, "pi": "Backstube", "st": "geplant"}], ["p04", {"d": "2027-01-11", "f": "Karussell", "t": "Groß gegen Mini: Was findet ihr besser?", "n": "Fotos beider Größen, Frage in der Caption.", "done": false, "pi": "Community", "st": "geplant"}], ["p05", {"d": "2027-01-13", "f": "Story", "t": "Fehlversuch zeigen und was du daraus gelernt hast", "n": "Ehrlich schlägt perfekt.", "done": false, "pi": "Backstube", "st": "geplant"}], ["p06", {"d": "2027-01-15", "f": "Story", "t": "Testpaket geht auf Reise: Ratet, wo es ankommt", "n": "Gleichzeitig Tag 1 vom Haltbarkeitstest.", "done": false, "pi": "Backstube", "st": "geplant"}], ["p07", {"d": "2027-01-18", "f": "Karussell", "t": "So funktionieren Drops: Nummer, Sammelkarte, Abstimmung", "n": "Letzte Folie: Warteliste ist offen, Link in Bio.", "done": false, "pi": "Produkt", "st": "geplant"}], ["p08", {"d": "2027-01-20", "f": "Story", "t": "Haltbarkeitstest Tag 7 und Feedback vom Testpaket", "n": "", "done": false, "pi": "Backstube", "st": "geplant"}], ["p09", {"d": "2027-01-22", "f": "Umfrage", "t": "Abstimmung: Welche Sorte kommt in Drop #1?", "n": "2 Kandidaten, 24 Stunden.", "done": false, "pi": "Community", "st": "geplant"}], ["p10", {"d": "2027-01-25", "f": "Reel", "t": "Gewinnersorte ist da: Ergebnis und erstes Backen", "n": "", "done": false, "pi": "Produkt", "st": "geplant"}], ["p11", {"d": "2027-01-27", "f": "Post", "t": "Eine Zutat kommt aus Dresden. Ratet, welche.", "n": "Partner-Teaser, Partner markieren sobald zugesagt.", "done": false, "pi": "Partner und Dresden", "st": "geplant"}], ["p12", {"d": "2027-01-29", "f": "Story", "t": "Hinter den Kulissen: Verpackung und Sammelkarte", "n": "Countdown zu Februar starten.", "done": false, "pi": "Backstube", "st": "geplant"}], ["pf01", {"d": "2027-02-01", "f": "Karussell", "t": "Februar ist Drop-Monat: Das erwartet euch", "n": "", "done": false, "pi": "Produkt", "st": "Idee"}], ["pf02", {"d": "2027-02-03", "f": "Umfrage", "t": "Welcher Name passt zu Drop #1?", "n": "", "done": false, "pi": "Community", "st": "Idee"}], ["pf03", {"d": "2027-02-05", "f": "Reel", "t": "Gewerbe angemeldet: So sieht Gründen mit 18 aus", "n": "", "done": false, "pi": "Persönlich", "st": "Idee"}], ["pf04", {"d": "2027-02-08", "f": "Post", "t": "Unser erster Partner aus Dresden stellt sich vor", "n": "", "done": false, "pi": "Partner und Dresden", "st": "Idee"}], ["pf05", {"d": "2027-02-10", "f": "Reel", "t": "Die Sammelkarte #1 wird enthüllt", "n": "", "done": false, "pi": "Produkt", "st": "Idee"}], ["pf06", {"d": "2027-02-12", "f": "Story", "t": "Warteliste: Letzte Chance auf die Erinnerung", "n": "", "done": false, "pi": "Community", "st": "Idee"}], ["pf07", {"d": "2027-02-14", "f": "Post", "t": "Ankündigung Drop #1: Sorten, Datum, 6 bis 8 Boxen, Preis", "n": "", "done": false, "pi": "Produkt", "st": "Idee"}], ["pf08", {"d": "2027-02-16", "f": "Story", "t": "Ehrlich: Warum es nur 6 bis 8 Boxen gibt", "n": "", "done": false, "pi": "Persönlich", "st": "Idee"}], ["pf09", {"d": "2027-02-18", "f": "Story", "t": "Das Bestellfenster ist offen (Countdown-Sticker)", "n": "", "done": false, "pi": "Produkt", "st": "Idee"}], ["pf10", {"d": "2027-02-21", "f": "Reel", "t": "Backtag Drop #1 live aus der Küche", "n": "", "done": false, "pi": "Backstube", "st": "Idee"}], ["pf11", {"d": "2027-02-22", "f": "Story", "t": "Verpacken und ab zur Post", "n": "", "done": false, "pi": "Backstube", "st": "Idee"}], ["pf12", {"d": "2027-02-24", "f": "Post", "t": "Danke! Eure Fotos von Drop #1 (Reposts)", "n": "", "done": false, "pi": "Community", "st": "Idee"}]], "settings": [["main", {"kitchen": "unklar", "amt": ["", "", "", "", ""]}]], "tasks": [["t01", {"t": "Anruf bei der Lebensmittelüberwachung im Kalender eintragen", "d": "2026-12-23", "p": "dez", "n": "Termin zwischen 4. und 8. Januar. Mehr musst du vor Weihnachten nicht tun.", "crit": false, "done": false, "o": 0}], ["t02", {"t": "Name im DPMA-Markenregister prüfen", "d": "2026-12-29", "p": "dez", "n": "register.dpma.de, Suche nach „derrigs delicacies“ und ähnlichen Namen.", "crit": false, "done": false, "o": 1}], ["t03", {"t": "Instagram-Name und Domain prüfen und sichern", "d": "2026-12-30", "p": "dez", "n": "Account gleich anlegen, auch wenn noch nichts gepostet wird.", "crit": false, "done": false, "o": 2}], ["t04", {"t": "3 Rezept-Kandidaten aussuchen", "d": "2026-12-30", "p": "dez", "n": "Mindestens einer davon hitzefest (ohne Schokostücke) für Juli und August.", "crit": false, "done": false, "o": 3}], ["t05", {"t": "Erstes Probebacken, dazu eine Mini-Version (30–35 g)", "d": "2027-01-03", "p": "dez", "n": "Fotos und kurze Videos machen, das ist Material für Instagram.", "crit": false, "done": false, "o": 4}], ["t06", {"t": "Lebensmittelüberwachung Dresden anrufen", "d": "2027-01-08", "p": "gate", "n": "Die 5 Fragen stehen in der Bibliothek. Antworten direkt dort mitschreiben.", "crit": true, "done": false, "o": 5}], ["t07", {"t": "Ergebnis eintragen: Zuhause backen erlaubt oder nicht", "d": "2027-01-08", "p": "gate", "n": "Auf der Übersicht unter „Wo wird gebacken?“ umstellen.", "crit": true, "done": false, "o": 6}], ["t08", {"t": "Krankenkasse anrufen", "d": "2027-01-08", "p": "gate", "n": "Bleibt die Familienversicherung mit Gewerbe? Welche Einkommensgrenze gilt?", "crit": false, "done": false, "o": 7}], ["t09", {"t": "Nur falls zuhause nicht erlaubt: günstige Küchen anfragen", "d": "2027-01-15", "p": "gate", "n": "Café nach Ladenschluss, Vereins- oder Gemeindeküche. Ziel: unter 50 € pro Backtag.", "crit": false, "done": false, "o": 8}], ["t10", {"t": "Verpackungsmuster besorgen", "d": "2027-01-10", "p": "jan1", "n": "Box, Polster, Einzelverpackung. Gesamtgewicht unter 1 kg halten.", "crit": false, "done": false, "o": 9}], ["t11", {"t": "Rezepte testen: je 2 Kandidaten vergleichen", "d": "2027-01-11", "p": "jan1", "n": "Familie und Freunde bewerten lassen, auch Groß gegen Mini.", "crit": false, "done": false, "o": 10}], ["t12", {"t": "Haltbarkeitstest starten (7 Tage)", "d": "2027-01-11", "p": "jan1", "n": "Testcharge so verpacken wie geplant, jeden Tag kurz notieren.", "crit": false, "done": false, "o": 11}], ["t13", {"t": "Testpaket in eine andere Stadt schicken", "d": "2027-01-12", "p": "jan1", "n": "Montag bis Mittwoch verschicken. Nach Bruch und Frische fragen.", "crit": false, "done": false, "o": 12}], ["t14", {"t": "Feedback zum Testpaket eintragen", "d": "2027-01-16", "p": "jan1", "n": "Was ist gebrochen? Wie frisch war es?", "crit": false, "done": false, "o": 13}], ["t15", {"t": "Echte Preise für Zutaten und Verpackung eintragen", "d": "2027-01-17", "p": "jan1", "n": "In der Kalkulation bei Drop #1 die Annahmen ersetzen.", "crit": false, "done": false, "o": 14}], ["t16", {"t": "Haltbarkeitstest auswerten, MHD-Vorschlag festhalten", "d": "2027-01-18", "p": "jan1", "n": "Mit dem Amt absprechen.", "crit": false, "done": false, "o": 15}], ["t17", {"t": "Warteliste öffnen", "d": "2027-01-18", "p": "jan2", "n": "Instagram-Kanal oder E-Mail-Liste. Link in die Bio.", "crit": false, "done": false, "o": 16}], ["t18", {"t": "Abstimmung über Sorte für Drop #1 starten", "d": "2027-01-22", "p": "jan2", "n": "Story-Umfrage mit 2 Kandidaten.", "crit": false, "done": false, "o": 17}], ["t19", {"t": "Ersten regionalen Partner ansprechen", "d": "2027-01-24", "p": "jan2", "n": "Rösterei, Nüsse, vegane Schokolade oder Hafer aus Dresden oder Sachsen.", "crit": false, "done": false, "o": 18}], ["t20", {"t": "Nährwerte für beide Sorten berechnen", "d": "2027-01-26", "p": "jan2", "n": "Online-Rechner, Werte aus dem Rezept.", "crit": false, "done": false, "o": 19}], ["t21", {"t": "Shop auswählen (Preise vergleichen)", "d": "2027-01-27", "p": "jan2", "n": "", "crit": false, "done": false, "o": 20}], ["t22", {"t": "Rechtstexte-Service auswählen", "d": "2027-01-28", "p": "jan2", "n": "Impressum, Datenschutz, AGB, Hinweis: kein Widerrufsrecht bei verderblichen Lebensmitteln.", "crit": false, "done": false, "o": 21}], ["t23", {"t": "Pflichtangaben je Sorte vorbereiten", "d": "2027-01-29", "p": "jan2", "n": "Bezeichnung, Zutaten mit hervorgehobenen Allergenen, Menge, Name und Anschrift.", "crit": false, "done": false, "o": 22}], ["t24", {"t": "Angebote für Betriebshaftpflicht mit Produkthaftung einholen", "d": "2027-01-30", "p": "jan2", "n": "Mindestens 2 vergleichen.", "crit": false, "done": false, "o": 23}], ["t25", {"t": "Ziel-Check: 150 Follower erreicht?", "d": "2027-01-31", "p": "jan2", "n": "Wenn nicht: Drop #1 kleiner planen, nicht verschieben.", "crit": false, "done": false, "o": 24}], ["t26", {"t": "Gewerbe anmelden (60 €)", "d": "2027-02-02", "p": "feb", "n": "Beim Gewerbeamt Dresden, online möglich.", "crit": true, "done": false, "o": 25}], ["t27", {"t": "Als Lebensmittelbetrieb registrieren", "d": "2027-02-03", "p": "feb", "n": "Bei der Lebensmittelüberwachung Dresden.", "crit": true, "done": false, "o": 26}], ["t28", {"t": "LUCID-Registrierung und Verpackung beim dualen System lizenzieren", "d": "2027-02-05", "p": "feb", "n": "", "crit": false, "done": false, "o": 27}], ["t29", {"t": "Betriebshaftpflicht abschließen", "d": "2027-02-05", "p": "feb", "n": "", "crit": false, "done": false, "o": 28}], ["t30", {"t": "ELSTER: Fragebogen zur steuerlichen Erfassung", "d": "2027-02-10", "p": "feb", "n": "Kleinunternehmerregelung wählen.", "crit": false, "done": false, "o": 29}], ["t31", {"t": "Krankenkasse über das Gewerbe informieren", "d": "2027-02-10", "p": "feb", "n": "", "crit": false, "done": false, "o": 30}], ["t32", {"t": "Shop online, mit allen Pflichtangaben und Rechtstexten", "d": "2027-02-12", "p": "feb", "n": "Vor der Ankündigung fertig.", "crit": true, "done": false, "o": 31}], ["t33", {"t": "Tag −14: Partner-Zutat fixieren, Sorten final", "d": "2027-02-07", "p": "drop1", "n": "", "crit": false, "done": false, "o": 32}], ["t34", {"t": "Tag −7: Drop #1 ankündigen", "d": "2027-02-14", "p": "drop1", "n": "Sorte, Datum, Stückzahl (6–8 Boxen), Preis. Warteliste informieren.", "crit": false, "done": false, "o": 33}], ["t35", {"t": "Tag −3: Bestellfenster öffnen (nur Vorkasse)", "d": "2027-02-18", "p": "drop1", "n": "Schließt, wenn alles weg ist.", "crit": false, "done": false, "o": 34}], ["t36", {"t": "Tag 0: Einkaufen und Backtag", "d": "2027-02-21", "p": "drop1", "n": "Zutaten erst kaufen, wenn bezahlt ist.", "crit": false, "done": false, "o": 35}], ["t37", {"t": "Tag +1: Verpacken und verschicken", "d": "2027-02-22", "p": "drop1", "n": "Sammelkarte und Infozettel dazu. Nur Montag bis Mittwoch.", "crit": false, "done": false, "o": 36}], ["t38", {"t": "Tag +3: Fotos, Feedback, Zahlen eintragen, 10 Minuten Rückblick", "d": "2027-02-24", "p": "drop1", "n": "", "crit": false, "done": false, "o": 37}], ["t39", {"t": "Drop #2 (Preis und Menge nach Drop #1 anpassen)", "d": "2027-03-21", "p": "saison", "n": "", "crit": false, "done": false, "o": 38}], ["t40", {"t": "April: Kein Drop, Abiturprüfungen", "d": "2027-04-01", "p": "saison", "n": "Nur 1–2 Stories pro Woche.", "crit": false, "done": false, "o": 39}], ["t41", {"t": "Drop #3", "d": "2027-05-23", "p": "saison", "n": "", "crit": false, "done": false, "o": 40}], ["t42", {"t": "Drop #4 an einem prüfungsfreien Tag", "d": "2027-06-13", "p": "saison", "n": "Datum an deinen Prüfungsplan anpassen. Lieber kleiner als gestresst.", "crit": false, "done": false, "o": 41}], ["t43", {"t": "Drop #5 mit hitzefester Sorte", "d": "2027-07-11", "p": "saison", "n": "Bei über 30 °C Versand verschieben.", "crit": false, "done": false, "o": 42}], ["t44", {"t": "Drop #6: Saisonfinale, Belohnung für 6 Karten", "d": "2027-08-15", "p": "saison", "n": "", "crit": false, "done": false, "o": 43}], ["t45", {"t": "Saisonbilanz und Entscheidung: Gewerbe ruhen lassen oder abmelden", "d": "2027-08-31", "p": "saison", "n": "Finanzamt oder IHK fragen.", "crit": false, "done": false, "o": 44}], ["t46", {"t": "Welche zwei Sorten kommen in Drop #1?", "d": "2027-01-25", "p": "entsch", "n": "Rezepttest und Abstimmung.", "crit": false, "done": false, "o": 45}], ["t47", {"t": "Mini-Box als zweite Variante, ja oder nein?", "d": "2027-01-17", "p": "entsch", "n": "Nach dem Vergleich beim Probebacken.", "crit": false, "done": false, "o": 46}], ["t48", {"t": "Wo wird gebacken?", "d": "2027-01-08", "p": "entsch", "n": "Hängt vom Amt ab.", "crit": false, "done": false, "o": 47}], ["t49", {"t": "Welcher Shop und welcher Rechtstexte-Service?", "d": "2027-01-28", "p": "entsch", "n": "", "crit": false, "done": false, "o": 48}], ["t50", {"t": "Was passiert im August mit dem Gewerbe?", "d": "2027-08-31", "p": "entsch", "n": "", "crit": false, "done": false, "o": 49}], ["tveg1", {"t": "Alle Zutaten auf vegan prüfen (Zucker, Schokolade, Margarine, Aromen)", "d": "2027-01-11", "p": "jan1", "n": "Auch Spuren und Verarbeitung prüfen. Nur rein pflanzliche Zutaten kaufen.", "crit": false, "done": false, "o": 100}], ["tveg2", {"t": "Vegan-Hinweis im Shop und auf dem Infozettel formulieren", "d": "2027-01-29", "p": "jan2", "n": "Mit dem Rechtstexte-Service klären, wie „vegan“ korrekt angegeben wird.", "crit": false, "done": false, "o": 101}]], "shoots": [["s01", {"t": "Probebacken-Shoot", "d": "2027-01-02", "ort": "Küche zu Hause, Fenster", "licht": "Tageslicht, vormittags", "props": "Backblech, Schüssel, Mehl im Glas, Schürze, Holzbrett", "shots": "Teig rühren (Video)\nHände formen Teigkugeln\nOfen-Zeitraffer\nCookie brechen in Nahaufnahme\nFehlversuch ehrlich zeigen", "fuer": "Posts 4.1., 8.1., 13.1.", "st": "geplant"}], ["s02", {"t": "Verpackung und Testpaket", "d": "2027-01-12", "ort": "Schreibtisch, heller Untergrund", "licht": "Tageslicht", "props": "Box, Polster, Einzelverpackung, Sammelkarten-Entwurf, Paket", "shots": "Box packen von oben\nPaket zukleben\nPaket auf dem Weg zur Post", "fuer": "Story 15.1.", "st": "geplant"}], ["s03", {"t": "Produkt-Shoot Gewinnersorte", "d": "2027-01-24", "ort": "Küche oder Esstisch", "licht": "Tageslicht, seitlich", "props": "Strawberry-Milk-Karton als Hintergrund, weinroter Stoff, Teller, Glas Hafermilch", "shots": "Flatlay mit 6 Cookies\nStapel von der Seite\nBruch-Nahaufnahme\nHand greift Cookie\nSammelkarte daneben", "fuer": "Reel 25.1., Ankündigung Drop #1", "st": "Idee"}], ["s04", {"t": "Launch-Shoot Drop #1", "d": "2027-02-13", "ort": "Küche zu Hause", "licht": "Tageslicht", "props": "Fertige Box, Sammelkarte #1, Grußkarte, Infozettel, Schleife", "shots": "Box öffnen (Video)\nSammelkarte in Nahaufnahme\nGeschenk-Variante mit Grußkarte\nMaterial für den Countdown", "fuer": "Posts 10.2., 14.2., 18.2.", "st": "Idee"}]], "goals": [["g1", {"t": "6 Drops in der ersten Saison", "z": 6, "auto": "drops", "e": "Drops", "f": "2027-08-31"}], ["g2", {"t": "150 Follower bis Februar", "z": 150, "auto": "followers", "e": "Follower", "f": "2027-02-14"}], ["g3", {"t": "60 Leute auf der Warteliste bis Drop #1", "z": 60, "auto": "waitlist", "e": "Leute", "f": "2027-02-14"}], ["g4", {"t": "Rund 680 € Gewinn in der Saison", "z": 680, "auto": "profit", "e": "€", "f": "2027-08-31"}], ["g5", {"t": "Höchstens 100 € Startkapital ausgeben", "z": 100, "auto": "budget", "e": "€", "f": "2027-02-28"}], ["g6", {"t": "Abi bestehen (geht immer vor)", "z": 1, "ist": 0, "e": "", "f": "2027-07-01"}]], "customers": [], "orders": [], "hours": [], "reviews": [], "checkins": [], "recipes": [], "partners": [], "links": [], "kpis": [], "exps": [], "colors": [["c1", {"t": "Mulled Wine", "h": "#6E1A2D", "u": "Hauptfarbe. Logo, Überschriften, Sammelkarten, Buttons.", "o": 0}], ["c2", {"t": "Strawberry Milk", "h": "#F2C4CC", "u": "Hauptfarbe. Hintergründe, Verpackung, Story-Flächen.", "o": 1}], ["c3", {"t": "Tiefes Weinrot", "h": "#3D0D18", "u": "Text auf hellen Flächen, dunkle Hintergründe.", "o": 2}], ["c4", {"t": "Sahne", "h": "#FBF4F1", "u": "Ruhiger Hintergrund für Shop und Infozettel.", "o": 3}], ["c5", {"t": "Himbeere", "h": "#C9707F", "u": "Akzente, Hervorhebungen, Sticker.", "o": 4}], ["c6", {"t": "Kakao", "h": "#8B5A43", "u": "Cookie-Töne, Fotos, kleine Details.", "o": 5}], ["c7", {"t": "Gold", "h": "#C49A5A", "u": "Nur sparsam: Sammelkarten-Nummer, Belohnung.", "o": 6}]], "mkit": [["m01", {"k": "Bio", "t": "Instagram-Bio", "x": "Vegane Cookies aus Dresden 🍪\nEinmal im Monat ein Drop. Wenn's leer ist, ist's leer.\nWarteliste ↓", "o": 0}], ["m02", {"k": "Hook", "t": "Knappheit", "x": "Nur 8 Boxen. Dann ist Schluss bis nächsten Monat.", "o": 1}], ["m03", {"k": "Hook", "t": "Ehrlichkeit", "x": "Das ging komplett schief. Und so habe ich es gerettet.", "o": 2}], ["m04", {"k": "Hook", "t": "Vegan", "x": "Keine Butter, kein Ei. Und trotzdem der beste Cookie, den du diesen Monat isst.", "o": 3}], ["m05", {"k": "Hook", "t": "Gründen mit 18", "x": "Ich bin 18, mache Abi und gründe nebenbei ein Cookie-Business. Teil 1.", "o": 4}], ["m06", {"k": "Hook", "t": "Abstimmung", "x": "Du entscheidest, was in Drop #2 kommt.", "o": 5}], ["m07", {"k": "Caption", "t": "Drop-Ankündigung", "x": "Drop #[Nummer] ist da.\n[Sorte 1] und [Sorte 2], je 3 Cookies, mit Sammelkarte #[Nummer].\nNur [Anzahl] Boxen, [Preis] € plus Versand.\nBestellfenster: [Datum] bis [Datum]. Link in Bio.\nAlles vegan, alles von Hand in Dresden gebacken.", "o": 6}], ["m08", {"k": "Caption", "t": "Abstimmung", "x": "Hilfe gesucht: Welche Sorte kommt in Drop #[Nummer]?\nA: [Sorte A]\nB: [Sorte B]\nAbstimmen in der Story. Wer abstimmt, erfährt das Ergebnis zuerst.", "o": 7}], ["m09", {"k": "Caption", "t": "Ausverkauft", "x": "Ausverkauft in [Zeit]. Danke! 🥹\nWer leer ausgegangen ist: Trag dich in die Warteliste ein, dann bist du beim nächsten Drop zuerst dran.", "o": 8}], ["m10", {"k": "Caption", "t": "Partner-Vorstellung", "x": "Eine Zutat aus Dresden: [Zutat] von [Partner].\nWarum ich sie mag: [ein Satz].\nSchaut bei @[Partner] vorbei!", "o": 9}], ["m11", {"k": "Hashtags", "t": "Standard-Set", "x": "#vegancookies #veganbacken #dresden #dresdenfood #cookiedrop #smallbusiness #handgemacht #veganedresden #keksliebe #backenmitliebe", "o": 10}], ["m12", {"k": "Story", "t": "Countdown", "x": "Countdown-Sticker „Drop #[Nummer]“ 3 Tage vorher. Täglich eine kleine Vorschau: Teig, Sammelkarte, Verpackung.", "o": 11}], ["m13", {"k": "Story", "t": "Fragen-Sticker", "x": "„Welche Sorte wünschst du dir?“ Antworten sammeln und als Ideen in Rezepte eintragen.", "o": 12}], ["m14", {"k": "Vorlage", "t": "DM an Partner", "x": "Hallo [Name], ich bin Ronja und backe in Dresden vegane Cookies in kleinen monatlichen Drops. Ich würde gern [Zutat] von euch in einem Drop verwenden und euch dabei vorstellen. Hättet ihr Lust? Ich schicke euch gern eine Box zum Probieren.", "o": 13}], ["m15", {"k": "Vorlage", "t": "Infozettel in der Box", "x": "Danke, dass du Drop #[Nummer] probierst!\nZutaten und Allergene: siehe Rückseite.\nMindestens haltbar bis: [Datum].\nSammle 6 Karten für eine Belohnung.\nZeig uns deinen Cookie: @derrigsdelicacies", "o": 14}], ["m16", {"k": "Vorlage", "t": "Grußkarte Geschenk", "x": "Für dich, von [Name]. Lass es dir schmecken! 🍪\nSelbst bestellen: Instagram @derrigsdelicacies", "o": 15}], ["m17", {"k": "Aktion", "t": "Freundinnen-Weitersagen", "x": "Bitte jede Kundin, den Drop an eine Person weiterzuleiten. Wer das macht, bekommt eine Extra-Sammelkarte.", "o": 16}]]};
+const COLS=['tasks','drops','posts','links','kpis','exps','settings','recipes','partners','shoots','goals','customers','orders','hours','reviews','checkins','colors','mkit'];
+const S={};COLS.forEach(c=>S[c]=new Map());
+let canStore=true;
+function saveLocal(){try{localStorage.setItem('dd-planer',JSON.stringify(Object.fromEntries(COLS.map(c=>[c,[...S[c]]]))));canStore=true}catch(e){canStore=false}
+ $('#saveState').textContent=canStore?'Auf diesem Gerät gespeichert':'Speichern geht hier nicht. Öffne die App über den Home-Bildschirm.';$('#saveState2').textContent=canStore?'Founder OS · gespeichert':'Speichern nicht möglich'}
+const settings=()=>S.settings.get('main')||{};
+(function load(){let raw=null;try{raw=localStorage.getItem('dd-planer')}catch(e){canStore=false}
+ let o=null;if(raw){try{o=JSON.parse(raw)}catch(e){}}
+ if(o){COLS.forEach(c=>(o[c]||[]).forEach(([k,v])=>S[c].set(k,v)))}
+ else COLS.forEach(c=>(SEED[c]||[]).forEach(([k,v])=>S[c].set(k,v)));
+ /* neue Startdaten in alte Speicherstände übernehmen, nur einmal */
+ const mig=new Set(settings().mig||[]);let ch=!o;
+ COLS.forEach(c=>(SEED[c]||[]).forEach(([k,v])=>{const key=c+'/'+k;if(mig.has(key))return;mig.add(key);ch=true;
+  if(!S[c].has(k))S[c].set(k,v);else if(c==='posts'){const cur=S[c].get(k);if(!cur.pi)S[c].set(k,Object.assign({},cur,{pi:v.pi,st:cur.st||v.st}))}}));
+ if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
+ saveLocal()})();
+const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
+let ACTIVE='start';
+function put(col,id,data){S[col].set(id,data);saveLocal();renderActive()}
+function del(col,id){S[col].delete(id);saveLocal();renderActive()}
+function setSettings(p){put('settings','main',Object.assign({},settings(),p))}
 
+/* ---------- Konstanten ---------- */
 const PHASES=[['dez','Bis 3. Januar: Start vorbereiten'],['gate','Bis 8. Januar: Die eine Frage klären'],['jan1','4. bis 17. Januar: Testen'],['jan2','18. bis 31. Januar: Reichweite und Shop'],['feb','1. bis 14. Februar: Offiziell werden'],['drop1','Drop #1'],['saison','März bis August: Die Saison'],['entsch','Offene Entscheidungen'],['sonst','Sonstiges']];
 const PSHORT={dez:'Start',gate:'Amt',jan1:'Tests',jan2:'Reichweite',feb:'Offiziell',drop1:'Drop #1',saison:'Saison',entsch:'Entscheidungen',sonst:'Sonstiges'};
+const PILLARS=['Backstube','Produkt','Community','Partner und Dresden','Persönlich'];
+const PCOL=['#6E1A2D','#C9707F','#F2C4CC','#C49A5A','#8B5A43'];
+const PST=['Idee','geplant','gedreht','gepostet'];
 const QS=['Darf ich Cookies für den Versandhandel in meiner Küche zu Hause herstellen? Welche Voraussetzungen gelten?','Wie registriere ich mich als Lebensmittelbetrieb, und wie lange dauert das?','Brauche ich eine Belehrung nach dem Infektionsschutzgesetz oder eine Hygieneschulung?','Muss ich beim Online-Versand eine Nährwerttabelle angeben?','Wie lege ich das Mindesthaltbarkeitsdatum fest?'];
 const DEF={boxes:6,price:23,ship:5.5,cpb:6,ing:0.75,pack:2.5,fee:4,dhl:5.19,fix:20,rent:105,kitchen:'home',sold:0};
 const FIELDS=[['boxes','Geplante Boxen',1],['sold','Verkauft',1],['price','Preis pro Box €',.5],['ship','Versandpauschale €',.1],['cpb','Cookies pro Box',1],['ing','Zutaten/Cookie €',.05],['pack','Verpackung/Box €',.1],['fee','Zahlungsgebühr %',.1],['dhl','DHL Päckchen €',.01],['fix','Fixkosten/Monat €',1],['rent','Mietküche/Tag €',5]];
+const MK=['Bio','Hook','Caption','Hashtags','Story','Vorlage','Aktion','Tonalität'];
+const postSt=p=>p.done?'gepostet':(p.st||'geplant');
 
-/* ---------- Storage ---------- */
-const SEED={"drops": [["d1", {"n": 1, "name": "Drop #1", "d": "2027-02-21", "boxes": 6, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d2", {"n": 2, "name": "Drop #2", "d": "2027-03-21", "boxes": 8, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d3", {"n": 3, "name": "Drop #3", "d": "2027-05-23", "boxes": 8, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d4", {"n": 4, "name": "Drop #4", "d": "2027-06-13", "boxes": 6, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d5", {"n": 5, "name": "Drop #5", "d": "2027-07-11", "boxes": 10, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d6", {"n": 6, "name": "Drop #6", "d": "2027-08-15", "boxes": 10, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}]], "posts": [["p01", {"d": "2027-01-04", "f": "Post", "t": "Ich gründe was: Wer ich bin und was derrigs delicacies wird", "n": "Kurz, ehrlich, mit Foto vom ersten Probebacken. Hinweis: Drops ab Februar.", "done": false}], ["p02", {"d": "2027-01-06", "f": "Umfrage", "t": "Welche Sorte soll ich zuerst testen?", "n": "Story-Umfrage mit deinen 3 Kandidaten.", "done": false}], ["p03", {"d": "2027-01-08", "f": "Reel", "t": "Probebacken im Zeitraffer: Teig bis Ofen", "n": "15–20 Sekunden reichen.", "done": false}], ["p04", {"d": "2027-01-11", "f": "Karussell", "t": "Groß gegen Mini: Was findet ihr besser?", "n": "Fotos beider Größen, Frage in der Caption.", "done": false}], ["p05", {"d": "2027-01-13", "f": "Story", "t": "Fehlversuch zeigen und was du daraus gelernt hast", "n": "Ehrlich schlägt perfekt.", "done": false}], ["p06", {"d": "2027-01-15", "f": "Story", "t": "Testpaket geht auf Reise: Ratet, wo es ankommt", "n": "Gleichzeitig Tag 1 vom Haltbarkeitstest.", "done": false}], ["p07", {"d": "2027-01-18", "f": "Karussell", "t": "So funktionieren Drops: Nummer, Sammelkarte, Abstimmung", "n": "Letzte Folie: Warteliste ist offen, Link in Bio.", "done": false}], ["p08", {"d": "2027-01-20", "f": "Story", "t": "Haltbarkeitstest Tag 7 und Feedback vom Testpaket", "n": "", "done": false}], ["p09", {"d": "2027-01-22", "f": "Umfrage", "t": "Abstimmung: Welche Sorte kommt in Drop #1?", "n": "2 Kandidaten, 24 Stunden.", "done": false}], ["p10", {"d": "2027-01-25", "f": "Reel", "t": "Gewinnersorte ist da: Ergebnis und erstes Backen", "n": "", "done": false}], ["p11", {"d": "2027-01-27", "f": "Post", "t": "Eine Zutat kommt aus Dresden. Ratet, welche.", "n": "Partner-Teaser, Partner markieren sobald zugesagt.", "done": false}], ["p12", {"d": "2027-01-29", "f": "Story", "t": "Hinter den Kulissen: Verpackung und Sammelkarte", "n": "Countdown zu Februar starten.", "done": false}]], "settings": [["main", {"kitchen": "unklar", "amt": ["", "", "", "", ""]}]], "tasks": [["t01", {"t": "Anruf bei der Lebensmittelüberwachung im Kalender eintragen", "d": "2026-12-23", "p": "dez", "n": "Termin zwischen 4. und 8. Januar. Mehr musst du vor Weihnachten nicht tun.", "crit": false, "done": false, "o": 0}], ["t02", {"t": "Name im DPMA-Markenregister prüfen", "d": "2026-12-29", "p": "dez", "n": "register.dpma.de, Suche nach „derrigs delicacies“ und ähnlichen Namen.", "crit": false, "done": false, "o": 1}], ["t03", {"t": "Instagram-Name und Domain prüfen und sichern", "d": "2026-12-30", "p": "dez", "n": "Account gleich anlegen, auch wenn noch nichts gepostet wird.", "crit": false, "done": false, "o": 2}], ["t04", {"t": "3 Rezept-Kandidaten aussuchen", "d": "2026-12-30", "p": "dez", "n": "Mindestens einer davon hitzefest (ohne Schokostücke) für Juli und August.", "crit": false, "done": false, "o": 3}], ["t05", {"t": "Erstes Probebacken, dazu eine Mini-Version (30–35 g)", "d": "2027-01-03", "p": "dez", "n": "Fotos und kurze Videos machen, das ist Material für Instagram.", "crit": false, "done": false, "o": 4}], ["t06", {"t": "Lebensmittelüberwachung Dresden anrufen", "d": "2027-01-08", "p": "gate", "n": "Die 5 Fragen stehen unter Ablage. Antworten direkt dort mitschreiben.", "crit": true, "done": false, "o": 5}], ["t07", {"t": "Ergebnis eintragen: Zuhause backen erlaubt oder nicht", "d": "2027-01-08", "p": "gate", "n": "Auf der Übersicht unter „Wo wird gebacken?“ umstellen.", "crit": true, "done": false, "o": 6}], ["t08", {"t": "Krankenkasse anrufen", "d": "2027-01-08", "p": "gate", "n": "Bleibt die Familienversicherung mit Gewerbe? Welche Einkommensgrenze gilt?", "crit": false, "done": false, "o": 7}], ["t09", {"t": "Nur falls zuhause nicht erlaubt: günstige Küchen anfragen", "d": "2027-01-15", "p": "gate", "n": "Café nach Ladenschluss, Vereins- oder Gemeindeküche. Ziel: unter 50 € pro Backtag.", "crit": false, "done": false, "o": 8}], ["t10", {"t": "Verpackungsmuster besorgen", "d": "2027-01-10", "p": "jan1", "n": "Box, Polster, Einzelverpackung. Gesamtgewicht unter 1 kg halten.", "crit": false, "done": false, "o": 9}], ["t11", {"t": "Rezepte testen: je 2 Kandidaten vergleichen", "d": "2027-01-11", "p": "jan1", "n": "Familie und Freunde bewerten lassen, auch Groß gegen Mini.", "crit": false, "done": false, "o": 10}], ["t12", {"t": "Haltbarkeitstest starten (7 Tage)", "d": "2027-01-11", "p": "jan1", "n": "Testcharge so verpacken wie geplant, jeden Tag kurz notieren.", "crit": false, "done": false, "o": 11}], ["t13", {"t": "Testpaket in eine andere Stadt schicken", "d": "2027-01-12", "p": "jan1", "n": "Montag bis Mittwoch verschicken. Nach Bruch und Frische fragen.", "crit": false, "done": false, "o": 12}], ["t14", {"t": "Feedback zum Testpaket eintragen", "d": "2027-01-16", "p": "jan1", "n": "Was ist gebrochen? Wie frisch war es?", "crit": false, "done": false, "o": 13}], ["t15", {"t": "Echte Preise für Zutaten und Verpackung eintragen", "d": "2027-01-17", "p": "jan1", "n": "In der Kalkulation bei Drop #1 die Annahmen ersetzen.", "crit": false, "done": false, "o": 14}], ["t16", {"t": "Haltbarkeitstest auswerten, MHD-Vorschlag festhalten", "d": "2027-01-18", "p": "jan1", "n": "Mit dem Amt absprechen.", "crit": false, "done": false, "o": 15}], ["t17", {"t": "Warteliste öffnen", "d": "2027-01-18", "p": "jan2", "n": "Instagram-Kanal oder E-Mail-Liste. Link in die Bio.", "crit": false, "done": false, "o": 16}], ["t18", {"t": "Abstimmung über Sorte für Drop #1 starten", "d": "2027-01-22", "p": "jan2", "n": "Story-Umfrage mit 2 Kandidaten.", "crit": false, "done": false, "o": 17}], ["t19", {"t": "Ersten regionalen Partner ansprechen", "d": "2027-01-24", "p": "jan2", "n": "Rösterei, Nüsse, vegane Schokolade oder Hafer aus Dresden oder Sachsen. Bei jeder Zutat fragen: ist sie vegan?", "crit": false, "done": false, "o": 18}], ["t20", {"t": "Nährwerte für beide Sorten berechnen", "d": "2027-01-26", "p": "jan2", "n": "Online-Rechner, Werte aus dem Rezept.", "crit": false, "done": false, "o": 19}], ["t21", {"t": "Shop auswählen (Preise vergleichen)", "d": "2027-01-27", "p": "jan2", "n": "", "crit": false, "done": false, "o": 20}], ["t22", {"t": "Rechtstexte-Service auswählen", "d": "2027-01-28", "p": "jan2", "n": "Impressum, Datenschutz, AGB, Hinweis: kein Widerrufsrecht bei verderblichen Lebensmitteln.", "crit": false, "done": false, "o": 21}], ["t23", {"t": "Pflichtangaben je Sorte vorbereiten", "d": "2027-01-29", "p": "jan2", "n": "Bezeichnung, Zutaten mit hervorgehobenen Allergenen, Menge, Name und Anschrift.", "crit": false, "done": false, "o": 22}], ["t24", {"t": "Angebote für Betriebshaftpflicht mit Produkthaftung einholen", "d": "2027-01-30", "p": "jan2", "n": "Mindestens 2 vergleichen.", "crit": false, "done": false, "o": 23}], ["t25", {"t": "Ziel-Check: 150 Follower erreicht?", "d": "2027-01-31", "p": "jan2", "n": "Wenn nicht: Drop #1 kleiner planen, nicht verschieben.", "crit": false, "done": false, "o": 24}], ["t26", {"t": "Gewerbe anmelden (60 €)", "d": "2027-02-02", "p": "feb", "n": "Beim Gewerbeamt Dresden, online möglich.", "crit": true, "done": false, "o": 25}], ["t27", {"t": "Als Lebensmittelbetrieb registrieren", "d": "2027-02-03", "p": "feb", "n": "Bei der Lebensmittelüberwachung Dresden.", "crit": true, "done": false, "o": 26}], ["t28", {"t": "LUCID-Registrierung und Verpackung beim dualen System lizenzieren", "d": "2027-02-05", "p": "feb", "n": "", "crit": false, "done": false, "o": 27}], ["t29", {"t": "Betriebshaftpflicht abschließen", "d": "2027-02-05", "p": "feb", "n": "", "crit": false, "done": false, "o": 28}], ["t30", {"t": "ELSTER: Fragebogen zur steuerlichen Erfassung", "d": "2027-02-10", "p": "feb", "n": "Kleinunternehmerregelung wählen.", "crit": false, "done": false, "o": 29}], ["t31", {"t": "Krankenkasse über das Gewerbe informieren", "d": "2027-02-10", "p": "feb", "n": "", "crit": false, "done": false, "o": 30}], ["t32", {"t": "Shop online, mit allen Pflichtangaben und Rechtstexten", "d": "2027-02-12", "p": "feb", "n": "Vor der Ankündigung fertig.", "crit": true, "done": false, "o": 31}], ["t33", {"t": "Tag −14: Partner-Zutat fixieren, Sorten final", "d": "2027-02-07", "p": "drop1", "n": "", "crit": false, "done": false, "o": 32}], ["t34", {"t": "Tag −7: Drop #1 ankündigen", "d": "2027-02-14", "p": "drop1", "n": "Sorte, Datum, Stückzahl (6–8 Boxen), Preis. Warteliste informieren.", "crit": false, "done": false, "o": 33}], ["t35", {"t": "Tag −3: Bestellfenster öffnen (nur Vorkasse)", "d": "2027-02-18", "p": "drop1", "n": "Schließt, wenn alles weg ist.", "crit": false, "done": false, "o": 34}], ["t36", {"t": "Tag 0: Einkaufen und Backtag", "d": "2027-02-21", "p": "drop1", "n": "Zutaten erst kaufen, wenn bezahlt ist.", "crit": false, "done": false, "o": 35}], ["t37", {"t": "Tag +1: Verpacken und verschicken", "d": "2027-02-22", "p": "drop1", "n": "Sammelkarte und Infozettel dazu. Nur Montag bis Mittwoch.", "crit": false, "done": false, "o": 36}], ["t38", {"t": "Tag +3: Fotos, Feedback, Zahlen eintragen, 10 Minuten Rückblick", "d": "2027-02-24", "p": "drop1", "n": "", "crit": false, "done": false, "o": 37}], ["t39", {"t": "Drop #2 (Preis und Menge nach Drop #1 anpassen)", "d": "2027-03-21", "p": "saison", "n": "", "crit": false, "done": false, "o": 38}], ["t40", {"t": "April: Kein Drop, Abiturprüfungen", "d": "2027-04-01", "p": "saison", "n": "Nur 1–2 Stories pro Woche.", "crit": false, "done": false, "o": 39}], ["t41", {"t": "Drop #3", "d": "2027-05-23", "p": "saison", "n": "", "crit": false, "done": false, "o": 40}], ["t42", {"t": "Drop #4 an einem prüfungsfreien Tag", "d": "2027-06-13", "p": "saison", "n": "Datum an deinen Prüfungsplan anpassen. Lieber kleiner als gestresst.", "crit": false, "done": false, "o": 41}], ["t43", {"t": "Drop #5 mit hitzefester Sorte", "d": "2027-07-11", "p": "saison", "n": "Bei über 30 °C Versand verschieben.", "crit": false, "done": false, "o": 42}], ["t44", {"t": "Drop #6: Saisonfinale, Belohnung für 6 Karten", "d": "2027-08-15", "p": "saison", "n": "", "crit": false, "done": false, "o": 43}], ["t45", {"t": "Saisonbilanz und Entscheidung: Gewerbe ruhen lassen oder abmelden", "d": "2027-08-31", "p": "saison", "n": "Finanzamt oder IHK fragen.", "crit": false, "done": false, "o": 44}], ["t46", {"t": "Welche zwei Sorten kommen in Drop #1?", "d": "2027-01-25", "p": "entsch", "n": "Rezepttest und Abstimmung.", "crit": false, "done": false, "o": 45}], ["t47", {"t": "Mini-Box als zweite Variante, ja oder nein?", "d": "2027-01-17", "p": "entsch", "n": "Nach dem Vergleich beim Probebacken.", "crit": false, "done": false, "o": 46}], ["t48", {"t": "Wo wird gebacken?", "d": "2027-01-08", "p": "entsch", "n": "Hängt vom Amt ab.", "crit": false, "done": false, "o": 47}], ["t49", {"t": "Welcher Shop und welcher Rechtstexte-Service?", "d": "2027-01-28", "p": "entsch", "n": "", "crit": false, "done": false, "o": 48}], ["t50", {"t": "Was passiert im August mit dem Gewerbe?", "d": "2027-08-31", "p": "entsch", "n": "", "crit": false, "done": false, "o": 49}]]};
-const COLS=['tasks','drops','posts','links','kpis','exps','settings','recipes','partners'];
-const S={};COLS.forEach(c=>S[c]=new Map());
-let canStore=true;
-function saveLocal(){try{localStorage.setItem('dd-planer',JSON.stringify(Object.fromEntries(COLS.map(c=>[c,[...S[c]]]))));canStore=true}catch(e){canStore=false}setSaveState()}
-function setSaveState(){const t=canStore?'Auf diesem Gerät gespeichert':'Achtung: Speichern geht hier nicht. Öffne die App über den Home-Bildschirm oder Safari.';$('#saveState').textContent=t;$('#saveState2').textContent=canStore?'Planer · gespeichert':'Speichern nicht möglich'}
-(function load(){let raw=null;try{raw=localStorage.getItem('dd-planer')}catch(e){canStore=false}
- if(raw){try{const o=JSON.parse(raw);COLS.forEach(c=>(o[c]||[]).forEach(([k,v])=>S[c].set(k,v)))}catch(e){}}
- else{COLS.forEach(c=>(SEED[c]||[]).forEach(([k,v])=>S[c].set(k,v)));saveLocal()}})();
-const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
-const settings=()=>S.settings.get('main')||{};
-[['tveg1',{t:'Alle Zutaten auf vegan prüfen (Zucker, Schokolade, Margarine, Aromen)',d:'2027-01-11',p:'jan1',n:'Auch Spuren und Verarbeitung prüfen. Nur rein pflanzliche Zutaten kaufen.',crit:false,done:false,o:100}],
- ['tveg2',{t:'Vegan-Hinweis im Shop und auf dem Infozettel formulieren',d:'2027-01-29',p:'jan2',n:'Mit dem Rechtstexte-Service klären, wie „vegan“ korrekt angegeben wird.',crit:false,done:false,o:101}]].forEach(([k,v])=>{if(!S.tasks.has(k)&&!(settings().mig||[]).includes(k)){S.tasks.set(k,v)}});
-S.settings.set('main',Object.assign({},settings(),{mig:['tveg1','tveg2']}));saveLocal();
-
-function put(col,id,data){S[col].set(id,data);saveLocal();renderAll()}
-function del(col,id){S[col].delete(id);saveLocal();renderAll()}
-function setSettings(p){put('settings','main',Object.assign({},settings(),p))}
-
-/* ---------- Render guard ---------- */
-const pend=new Set();
-function guarded(fn){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!a.closest('form.add')&&a.type!=='checkbox'&&a.type!=='search'){pend.add(fn);return}fn()}
-document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(pend.size&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){const f=[...pend];pend.clear();f.forEach(x=>safe(x))}},60));
-function safe(fn){try{fn()}catch(e){console.error(e);$('#saveState').textContent='Fehler: '+e.message;$('#saveState2').textContent='Fehler: '+e.message}}
-function renderAll(){[renderStart,renderTasks,renderCal,renderCalc,renderPosts,renderRecipes,renderPartners,renderFin,renderKpi,renderAblage].forEach(f=>guarded(()=>safe(f)))}
-
-/* ---------- Charts ---------- */
-function ring(p,size=64,col='var(--blush)'){const r=size/2-6,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));
- return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--p2)" stroke-width="8"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`}
-function lineChart(series,opt={}){/* series:[{pts:[[x,y]],col,lab}] x numeric */
- const W=640,H=opt.h||260,L=54,R=opt.r||100,T=16,B=40;const all=series.flatMap(s=>s.pts);if(!all.length)return '<div class="empty">Noch keine Daten.</div>';
- let xs=all.map(p=>p[0]),ys=all.map(p=>p[1]).concat(opt.y||[]);let x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1)x1=x0+1;let y0=Math.min(0,...ys),y1=Math.max(1,...ys);
- const step=niceStep((y1-y0)/4);y0=Math.floor(y0/step)*step;y1=Math.ceil(y1/step)*step;
- const X=x=>L+(W-L-R)*(x-x0)/(x1-x0),Y=y=>T+(H-T-B)*(y1-y)/((y1-y0)||1);
- let g='';for(let v=y0;v<=y1+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fbeef0" opacity="${v===0?.45:.1}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="15" fill="#c79ea6">${Math.round(v)}</text>`;
- (opt.xt||[]).forEach(([x,l])=>g+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle" font-size="15" fill="#c79ea6">${esc(l)}</text>`);
- (opt.marks||[]).forEach(m=>g+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${H-B}" stroke="${m.col}" stroke-dasharray="5 5" stroke-width="2"/>`);
- (opt.hl||[]).forEach(h=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.col}" stroke-dasharray="6 6" stroke-width="2"/><text x="${W-R+8}" y="${Y(h.y)+5}" font-size="15" font-weight="700" fill="${h.col}">${esc(h.lab)}</text>`);
- series.forEach(s=>{if(!s.pts.length)return;g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.col}" stroke-width="3.5" stroke-linejoin="round"/>`;
-  if(s.dots)s.pts.forEach(p=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${s.col}"/>`);const lp=s.pts[s.pts.length-1];if(s.lab)g+=`<text x="${X(lp[0])+10}" y="${Y(lp[1])+5}" font-size="16" font-weight="700" fill="${s.col}">${esc(s.lab)}</text>`});
- return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||'Diagramm')}">${g}</svg>`}
-function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r||1)));const n=r/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
-function barChart(items,opt={}){/* items [{l,v,col}] vertical bars, can be negative */
- const W=640,H=opt.h||240,L=54,R=10,T=26,B=40;if(!items.length)return '<div class="empty">Noch keine Daten.</div>';
- let y0=Math.min(0,...items.map(i=>i.v)),y1=Math.max(1,...items.map(i=>i.v));const step=niceStep((y1-y0)/4);y0=Math.floor(y0/step)*step;y1=Math.ceil(y1/step)*step;
- const Y=y=>T+(H-T-B)*(y1-y)/((y1-y0)||1),bw=(W-L-R)/items.length;let g='';
- for(let v=y0;v<=y1+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fbeef0" opacity="${v===0?.45:.1}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="15" fill="#c79ea6">${Math.round(v)}</text>`;
- items.forEach((it,i)=>{const x=L+i*bw+bw*.18,w=bw*.64,ya=Y(Math.max(0,it.v)),yb=Y(Math.min(0,it.v));
-  g+=`<rect x="${x}" y="${ya}" width="${w}" height="${Math.max(1,yb-ya)}" rx="6" fill="${it.col||'var(--blush)'}"/><text x="${x+w/2}" y="${H-12}" text-anchor="middle" font-size="15" fill="#c79ea6">${esc(it.l)}</text>`;
-  if(opt.val)g+=`<text x="${x+w/2}" y="${(it.v>=0?ya-7:yb+18)}" text-anchor="middle" font-size="14" font-weight="700" fill="#fbeef0">${esc(opt.val(it.v))}</text>`});
- return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||'Balkendiagramm')}">${g}</svg>`}
-
-/* ---------- Task rows ---------- */
-const sortT=a=>a.sort((x,y)=>(x.d||'9999').localeCompare(y.d||'9999')||(x.o||0)-(y.o||0));
+/* ---------- Generische Listen ---------- */
+/* Feld: [key,label,typ,optionen,breit,pflicht]  typ: t d n s c a */
+const CONF={
+ tasks:{done:1,f:[['t','Aufgabe','t',0,1,1],['d','Termin','d'],['p','Phase','s',PHASES.map(p=>[p[0],p[1]])],['crit','entscheidend','c'],['n','Notiz','a',0,1]],
+  row:x=>({t:x.t,sub:dateSub(x)+(x.crit?'<span class="pill w">entscheidend</span>':''),n:x.n})},
+ posts:{done:1,f:[['t','Idee','t',0,1,1],['d','Datum','d',0,0,1],['f','Format','s',['Story','Reel','Post','Karussell','Umfrage']],['pi','Thema','s',PILLARS],['st','Status','s',PST.slice(0,3)],['n','Text, Hook, Notiz','a',0,1]],
+  row:x=>({t:x.t,sub:dateSub(x)+`<span class="pill">${esc(x.f||'')}</span><span class="pill o">${esc(x.pi||'')}</span><span class="pill ${postSt(x)==='gepostet'?'g':''}">${esc(postSt(x))}</span>`,n:x.n})},
+ shoots:{f:[['t','Shooting','t',0,1,1],['d','Datum','d'],['st','Status','s',['Idee','geplant','fotografiert','bearbeitet']],['ort','Ort','t'],['licht','Licht','t'],['props','Requisiten','a',0,1],['shots','Shotlist (eine Zeile pro Motiv)','a',0,1],['fuer','Für welche Posts','t',0,1]],
+  row:x=>({t:x.t,sub:dateSub(x)+`<span class="pill ${x.st==='bearbeitet'?'g':x.st==='fotografiert'?'o':''}">${esc(x.st||'Idee')}</span>${x.ort?esc(x.ort):''}`,n:[x.props?'Requisiten: '+x.props:'',x.shots?'Shots:\n• '+String(x.shots).split('\n').filter(Boolean).join('\n• '):'',x.fuer?'Für: '+x.fuer:''].filter(Boolean).join('\n')})},
+ partners:{f:[['t','Name','t',0,0,1],['z','Zutat','t'],['k','Kontakt','t'],['s','Status','s',['Idee','angefragt','zugesagt','abgesagt']],['dr','Für Drop','s',[['','offen'],'1','2','3','4','5','6']],['n','Notiz','a',0,1]],
+  row:x=>({t:x.t,sub:`<span class="pill ${x.s==='zugesagt'?'g':x.s==='abgesagt'?'w':''}">${esc(x.s||'Idee')}</span>${x.z?esc(x.z):''}${x.dr?` · Drop #${esc(x.dr)}`:''}${x.k?' · '+esc(x.k):''}`,n:x.n})},
+ recipes:{f:[['t','Sorte','t',0,0,1],['d','Datum','d'],['s','Bewertung','s',[['5','★★★★★'],['4','★★★★'],['3','★★★'],['2','★★'],['1','★']]],['c','Zutaten pro Cookie €','n'],['v','alle Zutaten vegan geprüft','c'],['h','hitzefest (Juli/August)','c'],['n','Notizen','a',0,1]],
+  row:x=>({t:x.t,sub:`<span class="stars">${'★'.repeat(num(x.s))}</span>${x.d?esc(fdate(x.d)):''}${x.v?'<span class="pill g">vegan</span>':'<span class="pill w">vegan prüfen</span>'}${x.h?'<span class="pill o">hitzefest</span>':''}${has(x.c)?`<span class="pill">${esc(eur(num(x.c)))}/Cookie</span>`:''}`,n:x.n})},
+ customers:{f:[['t','Name','t',0,0,1],['ort','Stadt','t'],['ka','Kanal','s',['Instagram','Freunde und Familie','Schule','Partner','Geschenk erhalten','Sonstiges']],['karten','Sammelkarten','n'],['n','Notiz (Lieblingssorte, Allergien)','a',0,1]],
+  row:x=>({t:x.t,sub:`${x.ort?esc(x.ort)+' · ':''}${esc(x.ka||'')}<span class="dots6" aria-label="${num(x.karten)} von 6 Karten">${[0,1,2,3,4,5].map(i=>`<i class="${i<num(x.karten)?'f':''}"></i>`).join('')}</span>`,n:x.n})},
+ orders:{f:[['k','Kundin','t',0,0,1],['dr','Drop','s',['1','2','3','4','5','6']],['b','Boxen','n'],['pay','bezahlt','c'],['sent','verschickt','c'],['gift','als Geschenk','c'],['n','Notiz (Adresse, Grußkarte)','a',0,1]],
+  row:x=>({t:x.k,sub:`<span class="pill w">Drop #${esc(x.dr||'?')}</span>${num(x.b)||1} Box${num(x.b)>1?'en':''}${x.pay?'<span class="pill g">bezahlt</span>':'<span class="pill">offen</span>'}${x.sent?'<span class="pill g">verschickt</span>':''}${x.gift?'<span class="pill o">Geschenk</span>':''}`,n:x.n})},
+ exps:{f:[['t','Wofür','t',0,1,1],['a','Betrag €','n',0,0,1],['d','Datum','d'],['c','Kategorie','s',['Zutaten','Verpackung','Versand','Gebühren und Amt','Shop und Rechtstexte','Versicherung','Sonstiges']]],
+  row:x=>({t:x.t,sub:`${x.d?esc(fdate(x.d)):''}<span class="pill">${esc(x.c||'Sonstiges')}</span>`,r:eur(num(x.a))})},
+ kpis:{f:[['d','Datum','d',0,0,1],['f','Follower','n'],['w','Warteliste','n'],['n','Notiz','t']],row:x=>({t:fdate(x.d),sub:`Follower ${has(x.f)?esc(x.f):'–'} · Warteliste ${has(x.w)?esc(x.w):'–'}`,n:x.n})},
+ hours:{f:[['d','Datum','d',0,0,1],['h','Stunden','n',0,0,1],['b','Bereich','s',['Backen','Instagram und Content','Admin und Amt','Verpacken und Versand','Planung']],['n','Notiz','t']],row:x=>({t:`${num(x.h)} h · ${x.b||''}`,sub:esc(fdate(x.d)),n:x.n})},
+ reviews:{f:[['d','Datum (Freitag)','d',0,0,1],['e','Energie 1 bis 5','s',['5','4','3','2','1']],['sx','Stress 1 bis 5','s',['1','2','3','4','5']],['g','Was lief gut?','a',0,1],['z','Was war zu viel?','a',0,1],['nx','Wichtigstes für nächste Woche','t',0,1]],
+  row:x=>({t:'Woche bis '+fdate(x.d),sub:`Energie ${esc(x.e)}/5 · Stress ${esc(x.sx)}/5`,n:[x.g?'Gut: '+x.g:'',x.z?'Zu viel: '+x.z:'',x.nx?'Nächste Woche: '+x.nx:''].filter(Boolean).join('\n')})},
+ checkins:{f:[['d','Datum','d',0,0,1],['m','Stimmung','s',[['5','sehr gut'],['4','gut'],['3','okay'],['2','müde'],['1','schlecht']]],['w','Ein Erfolg heute','t',0,1],['nx','Der nächste kleine Schritt','t',0,1]],
+  row:x=>({t:fdate(x.d),sub:`Stimmung ${esc(x.m)}/5`,n:[x.w?'Erfolg: '+x.w:'',x.nx?'Nächster Schritt: '+x.nx:''].filter(Boolean).join('\n')})},
+ links:{f:[['t','Titel','t',0,0,1],['u','Link (https://…)','t',0,0,1],['c','Kategorie','s',['Amt und Recht','Rezepte','Verpackung','Shop','Partner','Fotos','Marke','Sonstiges']]],
+  row:x=>({t:x.t,tl:/^https:\/\//i.test(x.u||'')?x.u:'',sub:`<span class="pill">${esc(x.c||'')}</span>`})},
+ colors:{f:[['t','Name','t',0,0,1],['h','HEX (z. B. #6E1A2D)','t',0,0,1],['o','Reihenfolge (1 und 2 = Hauptfarben)','n'],['u','Wofür','a',0,1]],
+  row:x=>({t:x.t,sub:`<span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${/^#[0-9a-f]{6}$/i.test(x.h||'')?x.h:'#fff'};border:1px solid var(--line)"></span>${esc(x.h||'')}`,n:x.u})},
+ mkit:{f:[['t','Titel','t',0,0,1],['k','Art','s',MK],['x','Text','a',0,1,1]],
+  row:x=>({t:x.t,sub:`<span class="pill w">${esc(x.k||'')}</span><button type="button" class="sm" data-copy="${esc(x.x||'')}">Kopieren</button>`,n:x.x})},
+ goals:{f:[['t','Ziel','t',0,1,1],['z','Zielwert','n',0,0,1],['ist','Aktueller Wert (bei automatischen Zielen leer lassen)','n'],['e','Einheit','t'],['f','Frist','d']],row:x=>({t:x.t,sub:x.f?'bis '+esc(fdate(x.f)):''})}
+};
+function dateSub(x){if(!x.d)return 'ohne Termin';const dd=days(x.d);if(!x.done&&dd<0)return `<span class="late">überfällig · ${esc(fdate(x.d))}</span>`;return dd===0?'<b>heute</b>':dd===1?'morgen':esc(fdate(x.d))}
+function opt(o){return Array.isArray(o)?o:[o,o]}
+function fieldHTML(f,val,mode){const [k,l,ty,o,w,req]=f,cls=w?' class="w"':'',at=mode==='add'?`data-f="${k}"${req?' required':''}`:`data-k="${k}"`;
+ if(ty==='c')return `<label class="ck${w?' w':''}"><input type="checkbox" ${at} ${val?'checked':''}> ${esc(l)}</label>`;
+ if(ty==='s')return `<label${cls}>${esc(l)}<select ${at}>${o.map(x=>{const [v,t]=opt(x);return `<option value="${esc(v)}" ${String(val??'')===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
+ if(ty==='a')return `<label${cls}>${esc(l)}<textarea ${at}>${esc(val??'')}</textarea></label>`;
+ return `<label${cls}>${esc(l)}<input ${ty==='d'?'type="date"':ty==='n'?'type="number" step="any" inputmode="decimal"':''} ${at} value="${esc(val??'')}"></label>`}
+function addForm(col,label,defs={}){return `<details class="adder"${defs._open?' open':''}><summary>+ ${esc(label)}</summary><form class="add" data-add="${col}">${CONF[col].f.map(f=>fieldHTML(f,f[2]==='d'&&!defs[f[0]]?today():defs[f[0]],'add')).join('')}<button class="main">Speichern</button></form></details>`}
 const openRows=new Set();
-function taskRow(t,col='tasks'){
- const late=!t.done&&t.d&&days(t.d)<0,dd=t.d?days(t.d):null,open=openRows.has(col+t.id);
- const when=t.d?(late?`<span class="late">überfällig · ${esc(fdate(t.d))}</span>`:dd===0?'<b style="color:var(--gold)">heute</b>':dd===1?'morgen':esc(fdate(t.d))):'ohne Termin';
- return `<li class="${t.done?'done':''}" data-id="${esc(t.id)}" data-col="${col}"><div class="row"><input type="checkbox" class="chk" aria-label="Erledigt" ${t.done?'checked':''}>
- <div class="tx"><div class="tt">${esc(t.t)}</div><div class="sub">${when}${t.crit?'<span class="tag crit">entscheidend</span>':''}${t.f?`<span class="tag">${esc(t.f)}</span>`:''}</div>${t.n&&!open?`<div class="note">${esc(t.n)}</div>`:''}</div>
- <button class="more" data-more aria-expanded="${open}">${open?'Fertig':'Bearbeiten'}</button></div>
- ${open?`<div class="edit"><label>Titel<input data-k="t" value="${esc(t.t)}"></label><label>Termin<input type="date" data-k="d" value="${esc(t.d||'')}"></label>
- ${col==='tasks'?`<label>Phase<select data-k="p">${PHASES.map(([k,l])=>`<option value="${k}" ${t.p===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-k="crit" ${t.crit?'checked':''}> entscheidend</label>`
- :`<label>Format<select data-k="f">${['Story','Reel','Post','Karussell','Umfrage'].map(f=>`<option ${t.f===f?'selected':''}>${f}</option>`).join('')}</select></label>`}
- <label>Notiz<textarea data-k="n">${esc(t.n||'')}</textarea></label><div><button type="button" class="sm" data-del>Löschen</button></div></div>`:''}</li>`}
+function rowHTML(col,x){const c=CONF[col],r=c.row(x),k=col+'/'+x.id,open=openRows.has(k);
+ return `<li class="${x.done?'done':''}" data-id="${esc(x.id)}" data-col="${col}"><div class="row">${c.done?`<input type="checkbox" class="chk" aria-label="Erledigt" ${x.done?'checked':''}>`:''}
+ <div class="tx">${r.tl?`<a class="tt" href="${esc(r.tl)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:`<div class="tt">${esc(r.t)}</div>`}<div class="sub">${r.sub||''}</div>${r.n&&!open?`<div class="note">${esc(r.n)}</div>`:''}</div>
+ ${r.r?`<b style="padding-top:4px">${esc(r.r)}</b>`:''}<button class="more" data-more aria-expanded="${open}">${open?'Fertig':'Bearbeiten'}</button></div>
+ ${open?`<div class="edit">${c.f.map(f=>fieldHTML(f,x[f[0]],'edit')).join('')}<div class="w"><button type="button" class="sm" data-del>Löschen</button></div></div>`:''}</li>`}
+const listHTML=(col,arr,empty)=>arr.length?`<ul class="list">${arr.map(x=>rowHTML(col,x)).join('')}</ul>`:`<div class="card empty">${esc(empty)}</div>`;
 document.addEventListener('click',e=>{const li=e.target.closest('li[data-col]');if(!li)return;const id=li.dataset.id,col=li.dataset.col;
- if(e.target.closest('[data-more]')){const k=col+id;openRows.has(k)?openRows.delete(k):openRows.add(k);renderAll();return}
- if(e.target.closest('[data-del]')){const b=e.target.closest('[data-del]');if(b.dataset.c){openRows.delete(col+id);del(col,id);toast('Gelöscht')}else{b.dataset.c=1;b.textContent='Wirklich löschen?'}}});
+ if(e.target.closest('[data-more]')){const k=col+'/'+id;openRows.has(k)?openRows.delete(k):openRows.add(k);renderActive();return}
+ const b=e.target.closest('[data-del]');if(b){if(b.dataset.c){openRows.delete(col+'/'+id);del(col,id);toast('Gelöscht')}else{b.dataset.c=1;b.textContent='Wirklich löschen?'}}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;e.stopPropagation();const t=b.dataset.copy;try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(err){toast('Kopieren geht hier nicht. Text lange drücken.')}},true);
 document.addEventListener('change',e=>{const li=e.target.closest('li[data-col]');if(!li)return;const id=li.dataset.id,col=li.dataset.col,cur=S[col].get(id);if(!cur)return;
  if(e.target.classList.contains('chk')){put(col,id,Object.assign({},cur,{done:e.target.checked}));if(e.target.checked)toast('Erledigt. Stark.');return}
- const k=e.target.dataset.k;if(!k)return;put(col,id,Object.assign({},cur,{[k]:e.target.type==='checkbox'?e.target.checked:e.target.value}))});
+ const k=e.target.dataset.k;if(!k)return;const f=CONF[col].f.find(x=>x[0]===k);let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f&&f[2]==='n')v=v===''?null:num(v);
+ const nx=Object.assign({},cur,{[k]:v});if(col==='posts'&&k==='st')nx.done=false;put(col,id,nx)});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-add]');if(!f)return;e.preventDefault();const col=f.dataset.add,o={};
+ CONF[col].f.forEach(([k,,ty])=>{const el=f.querySelector(`[data-f="${k}"]`);if(!el)return;o[k]=ty==='c'?el.checked:ty==='n'?(el.value===''?null:num(el.value)):el.value.trim()});
+ if(col==='links'&&!/^https:\/\//i.test(o.u||'')){toast('Bitte einen Link mit https:// angeben.');return}
+ if(CONF[col].done)o.done=false;if(col==='tasks')o.o=Date.now();
+ put(col,rid(),o);f.reset();f.querySelectorAll('input[type=date]').forEach(i=>i.value=today());toast('Gespeichert')});
 
-/* ---------- Übersicht ---------- */
-function renderStart(){
- const tasks=sortT(list('tasks')),open=tasks.filter(t=>!t.done),st=settings(),kc=st.kitchen||'unklar';
- const nx=(kc==='unklar'&&open.find(t=>t.crit))||open[0];
- const drops=list('drops').sort((a,b)=>(a.n||0)-(b.n||0)),nd=drops.find(d=>(d.d||'')>=today());
- $('#hero').innerHTML=`<div><div class="k">Dein nächster Schritt</div><div class="t">${nx?esc(nx.t):'Alles erledigt.'}</div>
- <div class="m">${nx&&nx.d?(days(nx.d)<0?'Überfällig seit '+esc(fdate(nx.d)):'Bis '+esc(fdate(nx.d))):''}${nx&&nx.n?'<br>'+esc(nx.n):''}</div>
- ${nx?'<button class="main" id="nxDone">Erledigt</button>':''}</div>
- <div class="cd"><b>${nd?days(nd.d):'–'}</b><span>Tage bis ${nd?esc(nd.name||'Drop #'+nd.n):'zum nächsten Drop'}</span></div>`;
- const b=$('#nxDone');if(b)b.onclick=()=>{put('tasks',nx.id,Object.assign({},S.tasks.get(nx.id),{done:true}));toast('Erledigt. Weiter so.')};
- const dn=tasks.length-open.length,late=open.filter(t=>t.d&&days(t.d)<0).length;
- const spent=list('exps').reduce((s,e)=>s+num(e.a),0);
- const k=list('kpis').filter(x=>x.f!=null&&x.f!=='').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),fol=k.length?num(k[k.length-1].f):0;
- const ps=list('posts'),pd=ps.filter(p=>p.done).length;
- $('#kpis').innerHTML=[
-  [ring(tasks.length?dn/tasks.length:0),`${dn}/${tasks.length}`,'Aufgaben erledigt'+(late?` · <span class="late">${late} überfällig</span>`:'')],
-  [ring(fol/150,64,'var(--gold)'),fol,'Follower · Ziel 150'],
-  [ring(spent/100,64,spent>100?'var(--red)':'var(--blush)'),eur(spent).replace(',00',''),'von 100 € Budget'],
-  [ring(ps.length?pd/ps.length:0,64,'var(--gold)'),`${pd}/${ps.length}`,'Posts im Januar']].map(([r,n,l])=>`<div class="card kpi">${r}<div><div class="n">${n}</div><div class="l">${l}</div></div></div>`).join('');
- $('#phaseBars').innerHTML=PHASES.filter(([p])=>tasks.some(t=>t.p===p)).map(([p])=>{const a=tasks.filter(t=>t.p===p),d=a.filter(t=>t.done).length;
-  return `<div class="r"><span>${esc(PSHORT[p])}</span><span class="fine">${d}/${a.length}</span><div class="tr"><i class="${d===a.length?'g':''}" style="width:${a.length?d/a.length*100:0}%"></i></div></div>`}).join('');
- const wk=open.filter(t=>t.d&&days(t.d)<=7);
- $('#week').innerHTML=wk.length?wk.map(t=>taskRow(t)).join(''):'<li class="empty">Nichts fällig. Genieß die Pause.</li>';
- $$('#kitchen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===kc));
- $('#kitchenText').innerHTML={unklar:'<div class="truth bad"><b>Harte Wahrheit:</b> Solange das offen ist, gibst du kein Geld aus. Ruf bis 8. Januar an. Alles andere wartet.</div>',
-  zuhause:'<div class="truth good"><b>Gute Nachricht:</b> Ab etwa 2 Boxen pro Drop machst du Gewinn. Jetzt zählt nur noch Reichweite.</div>',
-  miete:'<div class="truth bad"><b>Harte Wahrheit:</b> Mit 105 € pro Backtag brauchst du etwa 9 Boxen pro Drop, nur um bei null zu landen. Such eine Küche unter 50 € (Café nach Ladenschluss, Verein, Gemeinde) oder starte erst, wenn Vorbestellungen den Backtag decken.</div>'}[kc];
- const M=[['Dez',2026,11],['Jan',2027,0],['Feb',2027,1],['Mär',2027,2],['Apr',2027,3],['Mai',2027,4],['Jun',2027,5],['Jul',2027,6],['Aug',2027,7]],now=new Date();
- $('#tl').innerHTML=M.map(([m,y,i])=>{const dr=drops.find(d=>d.d&&parse(d.d).getMonth()===i&&parse(d.d).getFullYear()===y);
-  const lab=dr?'#'+dr.n:(i===3?'Abi':i===11?'Start':i===0?'Tests':'');return `<div class="${dr?'d':i===3?'pa':''}${now.getMonth()===i&&now.getFullYear()===y?' now':''}"><b>${m}</b><span>${esc(lab)}</span></div>`}).join('');
-}
-$('#kitchen').onclick=e=>{const k=e.target.dataset.k;if(k)setSettings({kitchen:k})};
+/* ---------- Diagramme ---------- */
+function ring(p,size=70,col='#6E1A2D',label=''){const r=size/2-7,c=2*Math.PI*r,v=clamp(p);
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="flex:none"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#F7E6E9" stroke-width="9"/>${v>0?`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}${label?`<text x="50%" y="54%" text-anchor="middle" font-size="${size/4.6}" font-family="Fraunces,serif" fill="#2B0D14">${esc(label)}</text>`:''}</svg>`}
+function donut(items,size=150){const tot=items.reduce((s,i)=>s+i.v,0);if(!tot)return '<div class="empty">Noch keine Daten.</div>';const r=size/2-14,c=2*Math.PI*r;let off=0,g='';
+ items.forEach(i=>{if(!i.v)return;const l=c*i.v/tot;g+=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${i.col}" stroke-width="22" stroke-dasharray="${l.toFixed(1)} ${(c-l).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=l});
+ return `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Verteilung">${g}<text x="50%" y="53%" text-anchor="middle" font-size="26" font-family="Fraunces,serif" fill="#2B0D14">${tot}</text></svg><div class="legend" style="flex-direction:column;gap:6px;margin:0">${items.map(i=>`<span><i style="background:${i.col}"></i>${esc(i.l)}: <b style="color:var(--ink)">${i.v}</b></span>`).join('')}</div></div>`}
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r||1)));const n=r/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
+function grid(y0,y1,step,Y,L,W,R){let g='';for(let v=y0;v<=y1+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2B0D14" opacity="${Math.abs(v)<1e-9?.35:.08}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="15" fill="#7D5F64">${Math.round(v)}</text>`;return g}
+function lineChart(series,o={}){const W=640,H=o.h||250,L=50,R=o.r||100,T=16,B=40;const all=series.flatMap(s=>s.pts);if(!all.length)return '<div class="empty">Noch keine Daten.</div>';
+ let x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));if(x0===x1)x1=x0+1;let ys=all.map(p=>p[1]).concat(o.y||[]),y0=Math.min(0,...ys),y1=Math.max(1,...ys);const st=niceStep((y1-y0)/4);y0=Math.floor(y0/st)*st;y1=Math.ceil(y1/st)*st;
+ const X=x=>L+(W-L-R)*(x-x0)/(x1-x0),Y=y=>T+(H-T-B)*(y1-y)/((y1-y0)||1);let g=grid(y0,y1,st,Y,L,W,R);
+ (o.band||[]).forEach(b=>g+=`<rect x="${L}" y="${Y(b.hi)}" width="${W-L-R}" height="${Y(b.lo)-Y(b.hi)}" fill="${b.col}" opacity=".35"/>`);
+ (o.xt||[]).forEach(([x,l])=>g+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle" font-size="15" fill="#7D5F64">${esc(l)}</text>`);
+ (o.marks||[]).forEach(m=>g+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${H-B}" stroke="${m.col}" stroke-dasharray="5 5" stroke-width="2"/>`);
+ (o.hl||[]).forEach(h=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.col}" stroke-dasharray="6 6" stroke-width="2"/><text x="${W-R+8}" y="${Y(h.y)+5}" font-size="15" font-weight="700" fill="${h.col}">${esc(h.lab)}</text>`);
+ series.forEach(s=>{if(!s.pts.length)return;g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.col}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(s.dots)s.pts.forEach(p=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${s.col}"/>`);const lp=s.pts[s.pts.length-1];if(s.lab)g+=`<text x="${X(lp[0])+10}" y="${Y(lp[1])+5}" font-size="15" font-weight="700" fill="${s.col}">${esc(s.lab)}</text>`});
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'Liniendiagramm')}">${g}</svg>`}
+function barChart(items,o={}){const W=640,H=o.h||230,L=50,R=10,T=28,B=40;if(!items.length)return '<div class="empty">Noch keine Daten.</div>';
+ let y0=Math.min(0,...items.map(i=>i.v)),y1=Math.max(o.max||1,...items.map(i=>i.v));const st=niceStep((y1-y0)/4);y0=Math.floor(y0/st)*st;y1=Math.ceil(y1/st)*st;
+ const Y=y=>T+(H-T-B)*(y1-y)/((y1-y0)||1),bw=(W-L-R)/items.length;let g=grid(y0,y1,st,Y,L,W,R);
+ (o.band||[]).forEach(b=>g+=`<rect x="${L}" y="${Y(b.hi)}" width="${W-L-R}" height="${Y(b.lo)-Y(b.hi)}" fill="${b.col}" opacity=".45"/>`);
+ items.forEach((it,i)=>{const x=L+i*bw+bw*.18,w=bw*.64,ya=Y(Math.max(0,it.v)),yb=Y(Math.min(0,it.v));
+  g+=`<rect x="${x}" y="${ya}" width="${w}" height="${Math.max(1,yb-ya)}" rx="6" fill="${it.col||'#6E1A2D'}"/><text x="${x+w/2}" y="${H-12}" text-anchor="middle" font-size="${items.length>8?13:15}" fill="#7D5F64">${esc(it.l)}</text>`;
+  if(o.val)g+=`<text x="${x+w/2}" y="${it.v>=0?ya-7:yb+18}" text-anchor="middle" font-size="14" font-weight="700" fill="#2B0D14">${esc(o.val(it.v))}</text>`});
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'Balkendiagramm')}">${g}</svg>`}
+const hbars=(rows,max)=>`<div class="bars">${rows.map(r=>`<div class="r"><span>${esc(r.l)}</span><span class="fine">${esc(r.t??r.v)}</span><div class="tr"><i style="width:${(max||Math.max(1,...rows.map(x=>x.v)))?clamp(r.v/(max||Math.max(1,...rows.map(x=>x.v))))*100:0}%;background:${r.col||'#6E1A2D'}"></i></div></div>`).join('')}</div>`;
+const tile=(lab,val,sub='',extra='')=>`<div class="card tile" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><div class="lbl">${lab}</div><div class="v">${val}</div>${sub?`<div class="s">${sub}</div>`:''}</div>${extra}</div>`;
 
-/* ---------- Aufgaben ---------- */
-let tf='open';
-function renderTasks(){
- $$('#tfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===tf));
- const q=($('#tsearch').value||'').toLowerCase(),all=sortT(list('tasks'));
- const show=all.filter(t=>(tf==='all'||(tf==='done'?t.done:tf==='week'?(!t.done&&t.d&&days(t.d)<=7):!t.done))&&(!q||(t.t+' '+(t.n||'')).toLowerCase().includes(q)));
- $('#tasks').innerHTML=PHASES.map(([k,l])=>{const ph=show.filter(t=>(PHASES.some(p=>p[0]===t.p)?t.p:'sonst')===k);if(!ph.length)return '';
-  const tot=all.filter(t=>t.p===k),d=tot.filter(t=>t.done).length;
-  return `<div class="phase"><h3>${esc(l)}</h3><small>${d} von ${tot.length} erledigt</small></div><ul class="list">${ph.map(t=>taskRow(t)).join('')}</ul>`}).join('')||'<div class="empty">Nichts in dieser Ansicht.</div>';
-}
-$('#tfilter').onclick=e=>{if(e.target.dataset.f){tf=e.target.dataset.f;renderTasks()}};
-$('#tsearch').oninput=()=>renderTasks();
-$('#nt-p').innerHTML=PHASES.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
-$('#addTask').onsubmit=e=>{e.preventDefault();put('tasks',rid(),{t:$('#nt-t').value.trim(),d:$('#nt-d').value,p:$('#nt-p').value,done:false,o:Date.now()});e.target.reset();toast('Aufgabe angelegt')};
-
-/* ---------- Kalender ---------- */
-let calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),selDay=today();
-function itemsOn(ds){return [...list('tasks').filter(t=>t.d===ds).map(t=>({...t,_c:'tasks'})),...list('posts').filter(p=>p.d===ds).map(p=>({...p,_c:'posts'})),...list('drops').filter(d=>d.d===ds).map(d=>({...d,_c:'drops'}))]}
-function renderCal(){
- const y=calM.getFullYear(),m=calM.getMonth();$('#calTitle').textContent=MOL[m]+' '+y;
- const first=new Date(y,m,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
- let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="h">${d}</div>`).join('');
- for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==m)break;const ds=iso(d),it=itemsOn(ds);
-  const dots=it.slice(0,6).map(x=>`<i class="${x._c==='tasks'?'dt':x._c==='posts'?'dp':'dd'}"></i>`).join('');
-  h+=`<button data-day="${ds}" class="${d.getMonth()!==m?'o':''}${ds===today()?' td':''}${ds===selDay?' sel':''}" aria-label="${esc(fdate(ds))}, ${it.length} Einträge">${d.getDate()}<span class="dots">${dots}</span></button>`}
- $('#cal').innerHTML=h;
- const it=itemsOn(selDay);$('#dayTitle').textContent=fdate(selDay);
- $('#dayList').innerHTML=it.length?it.map(x=>x._c==='drops'?`<li><div class="row"><div class="tx"><div class="tt">${esc(x.name||'Drop #'+x.n)}: Backtag</div><div class="sub"><span class="tag gold">Drop</span>${esc(x.status||'')}</div></div><a class="more" href="#drops" style="text-decoration:none;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px">Öffnen</a></div></li>`:taskRow(x,x._c)).join(''):'<li class="empty">Nichts an diesem Tag.</li>';
-}
-$('#cal').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selDay=b.dataset.day;renderCal()}};
-$('#calPrev').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal()};
-$('#calNext').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()};
-
-/* ---------- Drops ---------- */
-let curDrop=null;
-const dv=(d,k)=>d&&d[k]!==undefined&&d[k]!==''&&d[k]!==null?d[k]:DEF[k];
+/* ---------- Berechnungen ---------- */
+const sortD=a=>a.sort((x,y)=>(x.d||'9999').localeCompare(y.d||'9999')||(x.o||0)-(y.o||0));
+const dv=(d,k)=>d&&has(d[k])?d[k]:DEF[k];
 function calc(d){const g=k=>num(dv(d,k));const rev=g('price')+g('ship'),cb=rev-g('cpb')*g('ing')-g('pack')-rev*g('fee')/100-g('dhl'),fh=g('fix'),fr=g('fix')+g('rent'),n=g('sold')>0?g('sold'):g('boxes'),fixed=dv(d,'kitchen')==='rent'?fr:fh;
  return {rev,cb,fh,fr,n,profit:n*cb-fixed,beH:cb>0?Math.ceil(fh/cb):Infinity,beR:cb>0?Math.ceil(fr/cb):Infinity,ing:n*g('cpb')*g('ing')}}
-const dropsSorted=()=>list('drops').sort((a,b)=>(a.n||0)-(b.n||0));
-function renderCalc(){
- const ds=dropsSorted();if(!ds.length){$('#calcForm').innerHTML='<div class="empty">Keine Drops angelegt.</div>';return}
- if(!curDrop||!S.drops.has(curDrop))curDrop=(ds.find(d=>!(num(d.sold)>0))||ds[0]).id;
- $('#dropChips').innerHTML=ds.map(d=>`<button data-id="${esc(d.id)}" aria-pressed="${d.id===curDrop}">${esc(d.name||'Drop #'+d.n)}</button>`).join('');
- const d=S.drops.get(curDrop);$('#dTitle').textContent=(d.name||'Drop #'+d.n)+(d.d?' · '+fdate(d.d):'');
- $('#calcForm').innerHTML=FIELDS.map(([k,l,s])=>`<label>${l}<input type="number" inputmode="decimal" step="${s}" min="0" data-c="${k}" value="${esc(dv(d,k))}"></label>`).join('');
- $$('#dKitchen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===dv(d,'kitchen')));
- $('#dDetails').innerHTML=[['name','Name'],['d','Backtag','date'],['s1','Drop-Sorte (Abstimmung)'],['s2','Zweite Sorte'],['partner','Partner und Zutat'],['status','Status','sel'],['review','Rückblick: Was hat Spaß gemacht, was war zu viel?','ta']].map(([k,l,t])=>
-  t==='ta'?`<label>${l}<textarea data-c="${k}">${esc(d[k]||'')}</textarea></label>`:t==='sel'?`<label>${l}<select data-c="${k}">${['geplant','Abstimmung läuft','angekündigt','Bestellfenster offen','gebacken und verschickt','abgeschlossen'].map(o=>`<option ${d[k]===o?'selected':''}>${o}</option>`).join('')}</select></label>`:`<label>${l}<input ${t==='date'?'type="date"':''} data-c="${k}" value="${esc(d[k]||'')}"></label>`).join('');
- renderOut();renderSeason();
-}
-function renderOut(){const d=S.drops.get(curDrop);if(!d)return;const c=calc(d),be=x=>isFinite(x)?x+' Boxen':'nie';
- $('#calcOut').innerHTML=`<h3>Bei ${c.n} ${num(dv(d,'sold'))>0?'verkauften':'geplanten'} Boxen</h3><div class="big ${c.profit>=0?'pos':'neg'}">${eur0(c.profit)}</div><p class="fine">Gewinn dieses Drops mit ${dv(d,'kitchen')==='rent'?'Mietküche':'Küche zu Hause'}</p>
- <table><tbody><tr><td>Bleibt pro Box</td><td class="r"><b>${eur(c.cb)}</b></td></tr><tr><td>Break-even zu Hause</td><td class="r"><b>${be(c.beH)}</b></td></tr><tr><td>Break-even Mietküche</td><td class="r"><b class="${c.beR>c.n?'neg':''}">${be(c.beR)}</b></td></tr><tr><td>Einnahmen</td><td class="r">${eur(c.n*c.rev)}</td></tr><tr><td>Zutaten einkaufen</td><td class="r">${eur(c.ing)}</td></tr></tbody></table>
- ${c.beR>c.n?`<div class="truth bad">Mit Mietküche fehlen dir ${isFinite(c.beR)?c.beR-c.n:'viele'} Boxen bis null.</div>`:''}`;
- const N=16,P=f=>Array.from({length:N+1},(_,n)=>[n,n*c.cb-f]);
- $('#profitChart').innerHTML=lineChart([{pts:P(c.fh),col:'var(--ok)',lab:'Zuhause'},{pts:P(c.fr),col:'var(--red)',lab:'Mietküche'}],{xt:[0,2,4,6,8,10,12,14,16].map(n=>[n,n]),marks:[{x:Math.min(c.n,N),col:'var(--gold)'}],aria:'Gewinn nach Boxen'})+'<p class="fine">Waagerecht: verkaufte Boxen. Gelbe Linie: dein Plan.</p>';
-}
-function renderSeason(){const ds=dropsSorted();let sum=0;const items=ds.map(d=>{const c=calc(d);sum+=c.profit;return {l:'#'+d.n,v:Math.round(c.profit),col:c.profit>=0?'var(--blush)':'var(--red)'}});
- const spent=list('exps').reduce((s,e)=>s+num(e.a),0);
- $('#seasonChart').innerHTML=barChart(items,{val:v=>v+' €',aria:'Gewinn pro Drop'});
- $('#seasonSum').innerHTML=`<table><tbody><tr><td>Summe Drops</td><td class="r"><b>${eur0(sum)}</b></td></tr><tr><td>Minus Ausgaben bisher</td><td class="r">${eur(spent)}</td></tr><tr><td>Bleibt</td><td class="r"><b class="${sum-spent>=0?'pos':'neg'}">${eur0(sum-spent)}</b></td></tr></tbody></table><p class="fine">Verkaufte Boxen zählen, sobald du sie einträgst, sonst die geplanten.</p>`}
-$('#dropChips').onclick=e=>{const id=e.target.dataset.id;if(id){curDrop=id;renderCalc()}};
-$('#calcForm').addEventListener('input',e=>{const d=S.drops.get(curDrop),k=e.target.dataset.c;if(!d||!k)return;S.drops.set(curDrop,Object.assign({},d,{[k]:num(e.target.value)}));renderOut();renderSeason()});
-$('#calcForm').addEventListener('change',()=>{saveLocal();renderAll()});
-$('#dKitchen').onclick=e=>{const k=e.target.dataset.k,d=S.drops.get(curDrop);if(k&&d)put('drops',curDrop,Object.assign({},d,{kitchen:k}))};
-$('#dDetails').addEventListener('change',e=>{const d=S.drops.get(curDrop),k=e.target.dataset.c;if(d&&k)put('drops',curDrop,Object.assign({},d,{[k]:e.target.value}))});
+const drops=()=>list('drops').sort((a,b)=>(a.n||0)-(b.n||0));
+const spent=()=>list('exps').reduce((s,e)=>s+num(e.a),0);
+const kpiLast=k=>{const r=list('kpis').filter(x=>has(x[k])).sort((a,b)=>(a.d||'').localeCompare(b.d||''));return r.length?num(r[r.length-1][k]):0};
+const realProfit=()=>drops().filter(d=>num(d.sold)>0).reduce((s,d)=>s+calc(d).profit,0)-spent();
+function goalIst(g){switch(g.auto){case'drops':return drops().filter(d=>num(d.sold)>0||d.status==='abgeschlossen').length;case'followers':return kpiLast('f');case'waitlist':return kpiLast('w');case'profit':return Math.round(realProfit());case'budget':return Math.round(spent());default:return num(g.ist)}}
+const goalP=g=>g.auto==='budget'?clamp(1-Math.max(0,goalIst(g)-num(g.z))/Math.max(1,num(g.z))):clamp(goalIst(g)/Math.max(1,num(g.z)));
+function hoursWeek(wk){return list('hours').filter(h=>h.d&&weekKey(h.d)===wk).reduce((s,h)=>s+num(h.h),0)}
+function balance(){const rv=list('reviews').sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0],h=hoursWeek(weekKey(today())),late=list('tasks').filter(t=>!t.done&&t.d&&days(t.d)<0).length,ck=list('checkins').sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0];
+ const parts=[['Energie',rv?clamp((num(rv.e)-1)/4):.5,rv?'aus deinem letzten Rückblick':'noch kein Rückblick'],['Wenig Stress',rv?clamp((5-num(rv.sx))/4):.5,rv?'aus deinem letzten Rückblick':'noch kein Rückblick'],['Zeit im Rahmen',h<=6?1:clamp(1-(h-6)/6),`${h} h diese Woche, Ziel höchstens 6 h`],['Nichts überfällig',clamp(1-late/6),`${late} Aufgaben überfällig`],['Stimmung',ck?clamp((num(ck.m)-1)/4):.5,ck?'aus deinen 2 Minuten':'noch kein Eintrag']];
+ return {score:Math.round(parts.reduce((s,p)=>s+p[1],0)/parts.length*100),parts}}
+function items7(start){const out=[];for(let i=0;i<7;i++){const ds=addD(start,i);out.push({ds,ev:evOn(ds)})}return out}
+function evOn(ds){return [...list('drops').filter(d=>d.d===ds).map(d=>({c:'drop',t:(d.name||'Drop #'+d.n)+': Backtag',h:'#drops'})),...list('shoots').filter(s=>s.d===ds).map(s=>({c:'shoot',t:s.t,s:'Shooting',h:'#content'})),...list('posts').filter(p=>p.d===ds).map(p=>({c:'post',t:p.t,s:p.f,done:p.done,h:'#content'})),...list('tasks').filter(t=>t.d===ds).map(t=>({c:'task',t:t.t,done:t.done,crit:t.crit,h:'#aufgaben'}))]}
+const evHTML=e=>`<a class="ev ${e.c}${e.done?' done':''}${e.crit&&!e.done?' crit':''}" href="${e.h}">${esc(e.t)}${e.s?`<small>${esc(e.s)}</small>`:''}</a>`;
 
-/* ---------- Instagram ---------- */
-function weekKey(s){const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
-function renderPosts(){
- const ps=list('posts').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),W=new Map();ps.forEach(p=>{const k=weekKey(p.d||today());if(!W.has(k))W.set(k,[]);W.get(k).push(p)});
- $('#igChart').innerHTML=barChart([...W].map(([w,a])=>({l:parse(w).getDate()+'.'+(parse(w).getMonth()+1)+'.',v:a.filter(p=>p.done).length,col:'var(--blush)'})),{val:v=>v+' von 3',aria:'Erledigte Posts pro Woche'})+'<p class="fine">Erledigte Posts pro Woche (Wochenbeginn).</p>';
- const k=list('kpis').filter(x=>x.f!=null&&x.f!=='').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),fol=k.length?num(k[k.length-1].f):0,dn=ps.filter(p=>p.done).length;
- $('#igStat').innerHTML=`<div class="kpi">${ring(fol/150,84,'var(--gold)')}<div><div class="n">${fol} / 150</div><div class="l">Follower</div></div></div><div class="kpi mt">${ring(ps.length?dn/ps.length:0,84)}<div><div class="n">${dn} / ${ps.length}</div><div class="l">Posts erledigt</div></div></div>`;
- $('#posts').innerHTML=[...W].map(([w,a])=>`<div class="phase"><h3>Woche ab ${esc(fdate(w))}</h3><small>${a.filter(p=>p.done).length} von ${a.length}</small></div><ul class="list">${a.map(p=>taskRow(p,'posts')).join('')}</ul>`).join('')||'<div class="empty">Noch keine Posts.</div>';
-}
-$('#addPost').onsubmit=e=>{e.preventDefault();put('posts',rid(),{d:$('#np-d').value,f:$('#np-f').value,t:$('#np-t').value.trim(),done:false});e.target.reset();toast('Post geplant')};
+/* ---------- Seiten ---------- */
+const NAV=[['Heute',[['start','Übersicht'],['kalender','Kalender'],['woche','Diese Woche planen'],['wartet','Wartet auf dich'],['rueckblick','Freitags-Rückblick']]],
+ ['Wachsen',[['marketing','Marketing'],['content','Content und Shootings'],['partner','Partner und Pipeline'],['mkit','Marketing-Kit']]],
+ ['Betrieb',[['aufgaben','Aufgaben'],['drops','Drops und Kalkulation'],['bestellungen','Bestellungen'],['kundinnen','Kundinnen'],['produkte','Produkte und Rezepte'],['finanzen','Geld']]],
+ ['Du',[['kapazitaet','Deine Kapazität'],['ziele','Ziele für das Jahr'],['balance','Balance-Score'],['minuten','Deine 2 Minuten'],['marke','Marken-Kit'],['bibliothek','Bibliothek']]]];
+const VIEWS=NAV.flatMap(g=>g[1].map(p=>p[0]));
+const head=(lab,title,intro,right='')=>`<div class="ph"><div><div class="lbl">${lab}</div><h2>${title}</h2>${intro?`<p>${intro}</p>`:''}</div>${right}</div>`;
+const P={};
 
-/* ---------- Rezepte ---------- */
-function renderRecipes(){const rs=list('recipes').sort((a,b)=>num(b.s)-num(a.s)||(b.d||'').localeCompare(a.d||''));
- $('#recipes').innerHTML=rs.length?rs.map(r=>`<div class="card" data-rid="${esc(r.id)}"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">${esc(r.t)}</h3><span class="stars" aria-label="${num(r.s)} von 5">${'★'.repeat(num(r.s))}<span style="opacity:.25">${'★'.repeat(5-num(r.s))}</span></span></div>
- <div class="sub" style="margin:6px 0 8px">${esc(r.d?fdate(r.d):'')}${r.h?'<span class="tag gold">hitzefest</span>':''}${r.v?'<span class="tag">vegan</span>':'<span class="tag crit">vegan prüfen</span>'}${r.c?`<span class="tag">${esc(eur(num(r.c)))} / Cookie</span>`:''}</div>${r.n?`<div class="note">${esc(r.n)}</div>`:''}<div class="mt"><button class="sm" data-rdel>Löschen</button></div></div>`).join('')
-  :'<div class="card empty">Noch kein Testlauf. Dein erstes Probebacken bis 3. Januar gehört hier rein.</div>'}
-$('#recipes').onclick=e=>{const b=e.target.closest('[data-rdel]');if(!b)return;const id=b.closest('[data-rid]').dataset.rid;if(b.dataset.c)del('recipes',id);else{b.dataset.c=1;b.textContent='Wirklich löschen?'}};
-$('#addRec').onsubmit=e=>{e.preventDefault();put('recipes',rid(),{t:$('#nr-t').value.trim(),d:$('#nr-d').value,s:num($('#nr-s').value),c:$('#nr-c').value===''?null:num($('#nr-c').value),h:$('#nr-h').checked,v:$('#nr-v').checked,n:$('#nr-n').value.trim()});e.target.reset();$('#nr-d').value=today();toast('Testlauf gespeichert')};
+P.start={html:()=>`<div id="st-head"></div><div class="hero" id="st-hero"></div><div class="grid g4 mt" id="st-tiles"></div>
+ <div class="card mt"><div class="ph" style="margin-bottom:10px"><div><h3 style="margin:0">Die nächsten <em>sieben Tage</em></h3><p class="fine" style="margin:4px 0 0">Alles, was ansteht, eingefärbt nach Art. Gestrichelter Rand: entscheidend.</p></div></div>
+ <div class="legend" style="margin:0 0 10px"><span><i class="c-task"></i>Aufgabe</span><span><i class="c-post"></i>Instagram</span><span><i class="c-shoot"></i>Shooting</span><span><i class="c-drop"></i>Drop</span></div><div class="scroll"><div class="week" id="st-week"></div></div></div>
+ <div class="grid g2 mt"><div class="card"><h3>Fortschritt nach <em>Phase</em></h3><div id="st-phase"></div></div>
+ <div class="card"><h3>Wo wird <em>gebacken?</em></h3><p class="fine">Umstellen, sobald das Amt geantwortet hat.</p><div class="seg" id="kitchen"><button data-k="unklar">Noch unklar</button><button data-k="zuhause">Zuhause erlaubt</button><button data-k="miete">Nur Mietküche</button></div><div id="st-kitchen"></div></div></div>
+ <div class="card mt"><h3>Die <em>Saison</em></h3><div class="tl" id="st-tl"></div><div class="legend"><span><i style="background:var(--wine)"></i>Drop</span><span><i style="background:var(--soft)"></i>Vorbereitung</span><span><i style="background:#efe6e3"></i>Abi-Pause</span></div></div>`,
+ render(){const tasks=sortD(list('tasks')),open=tasks.filter(t=>!t.done),st=settings(),kc=st.kitchen||'unklar',nx=(kc==='unklar'&&open.find(t=>t.crit))||open[0],nd=drops().find(d=>(d.d||'')>=today());
+  const h=new Date().getHours();$('#st-head').innerHTML=head(fdate(today()),`${h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend'}, <em>Ronja</em>`,'Hier ist, was heute zählt.');
+  $('#st-hero').innerHTML=`<div><div class="lbl">Dein nächster Schritt</div><div class="t">${nx?esc(nx.t):'Alles erledigt.'}</div><div class="m">${nx&&nx.d?(days(nx.d)<0?'Überfällig seit '+esc(fdate(nx.d)):'Bis '+esc(fdate(nx.d))):''}${nx&&nx.n?'<br>'+esc(nx.n):''}</div>${nx?`<button class="main" data-done="${esc(nx.id)}">Erledigt</button>`:''}</div><div class="cd"><b>${nd?days(nd.d):'–'}</b><span>Tage bis ${nd?esc(nd.name||'Drop #'+nd.n):'zum nächsten Drop'}</span></div>`;
+  const dn=tasks.length-open.length,late=open.filter(t=>t.d&&days(t.d)<0).length,fol=kpiLast('f'),sp=spent(),b=balance();
+  $('#st-tiles').innerHTML=tile('Aufgaben',`${dn}<small> / ${tasks.length}</small>`,late?`<span class="pill w">${late} überfällig</span>`:'<span class="pill g">nichts überfällig</span>',ring(tasks.length?dn/tasks.length:0,70,'#6E1A2D',Math.round(tasks.length?dn/tasks.length*100:0)+'%'))
+   +tile('Follower',`${fol}<small> / 150</small>`,'Ziel bis Februar',ring(fol/150,70,'#C9707F'))
+   +tile('Budget',`${Math.round(sp)}<small> / 100 €</small>`,sp>100?'<span class="pill w">überzogen</span>':'ausgegeben',ring(sp/100,70,sp>100?'#b3263c':'#C49A5A'))
+   +tile('Balance-Score',`${b.score}<small> / 100</small>`,'<a href="#balance">Details</a>',ring(b.score/100,70,'#6F8466'));
+  const ws=weekKey(today());$('#st-week').innerHTML=items7(today()).map(({ds,ev})=>`<div class="day${ds===today()?' td':''}"><div class="dh">${WD[parse(ds).getDay()]}<b>${parse(ds).getDate()}</b>${ev.length} Einträge</div>${ev.map(evHTML).join('')||'<span class="fine">frei</span>'}</div>`).join('');
+  $('#st-phase').innerHTML=hbars(PHASES.filter(([p])=>tasks.some(t=>t.p===p)).map(([p])=>{const a=tasks.filter(t=>t.p===p),d=a.filter(t=>t.done).length;return {l:PSHORT[p],v:a.length?d/a.length:0,t:d+'/'+a.length,col:d===a.length?'#6F8466':'#6E1A2D'}}),1);
+  $$('#kitchen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===kc));
+  $('#st-kitchen').innerHTML={unklar:'<div class="truth"><b>Harte Wahrheit:</b> Solange das offen ist, gibst du kein Geld aus. Ruf bis 8. Januar an. Alles andere wartet.</div>',zuhause:'<div class="truth good"><b>Gute Nachricht:</b> Ab etwa 2 Boxen pro Drop machst du Gewinn. Jetzt zählt nur noch Reichweite.</div>',miete:'<div class="truth"><b>Harte Wahrheit:</b> Mit 105 € pro Backtag brauchst du etwa 9 Boxen pro Drop, nur um bei null zu landen. Such eine Küche unter 50 € oder starte erst, wenn Vorbestellungen den Backtag decken.</div>'}[kc];
+  const M=[['Dez',2026,11],['Jan',2027,0],['Feb',2027,1],['Mär',2027,2],['Apr',2027,3],['Mai',2027,4],['Jun',2027,5],['Jul',2027,6],['Aug',2027,7]],now=new Date(),ds=drops();
+  $('#st-tl').innerHTML=M.map(([m,y,i])=>{const dr=ds.find(d=>d.d&&parse(d.d).getMonth()===i&&parse(d.d).getFullYear()===y);return `<div class="${dr?'d':i===3?'pa':''}${now.getMonth()===i&&now.getFullYear()===y?' now':''}"><b>${m}</b><span>${dr?'#'+dr.n:i===3?'Abi':i===11?'Start':i===0?'Tests':''}</span></div>`}).join('')}};
 
-/* ---------- Partner ---------- */
-const PST=['Idee','angefragt','zugesagt','abgesagt'];
-function renderPartners(){const ps=list('partners').sort((a,b)=>PST.indexOf(a.s)-PST.indexOf(b.s)||(a.t||'').localeCompare(b.t||''));
- $('#pipe').innerHTML=PST.map(s=>{const n=ps.filter(p=>p.s===s).length;return `<div class="r"><span>${s}</span><span class="fine">${n}</span><div class="tr"><i class="${s==='zugesagt'?'g':s==='abgesagt'?'r':''}" style="width:${ps.length?n/ps.length*100:0}%"></i></div></div>`}).join('')+(ps.filter(p=>p.s==='zugesagt').length?'':'<div class="truth">Noch keine Zusage. Ziel: erster Partner bis 24. Januar angefragt.</div>');
- $('#partners').innerHTML=ps.length?ps.map(p=>`<li data-pid="${esc(p.id)}"><div class="row"><div class="tx"><div class="tt">${esc(p.t)}</div><div class="sub">${p.z?`<span class="tag">${esc(p.z)}</span>`:''}${p.dr?`<span class="tag gold">Drop #${esc(p.dr)}</span>`:''}${esc(p.k||'')}</div></div>
- <select data-ps style="width:auto;min-height:38px;padding:4px 8px;font-size:14px" aria-label="Status">${PST.map(s=>`<option ${p.s===s?'selected':''}>${s}</option>`).join('')}</select><button class="more" data-pdel>×</button></div></li>`).join(''):'<li class="empty">Noch keine Partner. Ideen: Kaffeerösterei, Nüsse, vegane Schokolade, Hafer oder Obst aus Sachsen. Achtung: Honig ist nicht vegan.</li>'}
-$('#partners').onchange=e=>{if(!e.target.hasAttribute('data-ps'))return;const id=e.target.closest('[data-pid]').dataset.pid;put('partners',id,Object.assign({},S.partners.get(id),{s:e.target.value}))};
-$('#partners').onclick=e=>{const b=e.target.closest('[data-pdel]');if(!b)return;const id=b.closest('[data-pid]').dataset.pid;if(b.dataset.c)del('partners',id);else{b.dataset.c=1;b.textContent='Sicher?'}};
-$('#addPar').onsubmit=e=>{e.preventDefault();put('partners',rid(),{t:$('#na-t').value.trim(),z:$('#na-z').value.trim(),k:$('#na-k').value.trim(),s:$('#na-s').value,dr:$('#na-d').value});e.target.reset();toast('Partner gespeichert')};
+let calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),selDay=today();
+P.kalender={html:()=>head('Heute','Dein <em>Kalender</em>','Aufgaben, Posts, Shootings und Drops. Tipp auf einen Tag.')+`<div class="grid g4" id="ka-tiles"></div><div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><button id="calPrev" aria-label="Vorheriger Monat">‹</button><h3 id="calTitle" style="margin:0"></h3><button id="calNext" aria-label="Nächster Monat">›</button></div><div class="cal" id="cal"></div><div class="legend"><span><i class="c-task"></i>Aufgabe</span><span><i class="c-post"></i>Instagram</span><span><i class="c-shoot"></i>Shooting</span><span><i class="c-drop"></i>Drop</span></div></div><h3 class="mt2" id="dayTitle"></h3><div id="dayList"></div>`,
+ init(){$('#cal').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selDay=b.dataset.day;this.render()}};$('#calPrev').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);this.render()};$('#calNext').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);this.render()}},
+ render(){const y=calM.getFullYear(),m=calM.getMonth();$('#calTitle').innerHTML=`${MOL[m]} <em>${y}</em>`;
+  const inM=s=>s&&parse(s).getMonth()===m&&parse(s).getFullYear()===y,tm=list('tasks').filter(t=>inM(t.d)),pm=list('posts').filter(p=>inM(p.d));
+  $('#ka-tiles').innerHTML=tile('Aufgaben im Monat',tm.length,`${tm.filter(t=>t.done).length} erledigt`,ring(tm.length?tm.filter(t=>t.done).length/tm.length:0,60))+tile('Posts im Monat',pm.length,`${pm.filter(p=>p.done).length} gepostet`,ring(pm.length?pm.filter(p=>p.done).length/pm.length:0,60,'#C9707F'))+tile('Shootings',list('shoots').filter(s=>inM(s.d)).length,'in diesem Monat')+tile('Drops',list('drops').filter(d=>inM(d.d)).length,'Backtage in diesem Monat');
+  const first=new Date(y,m,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="h">${d}</div>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==m)break;const ds=iso(d),ev=evOn(ds);
+   h+=`<button data-day="${ds}" class="${d.getMonth()!==m?'o':''}${ds===today()?' td':''}${ds===selDay?' sel':''}" aria-label="${esc(fdate(ds))}, ${ev.length} Einträge">${d.getDate()}<span class="dts">${ev.slice(0,6).map(e=>`<i class="c-${e.c}"></i>`).join('')}</span></button>`}
+  $('#cal').innerHTML=h;$('#dayTitle').textContent=fdate(selDay);
+  const t=list('tasks').filter(x=>x.d===selDay),p=list('posts').filter(x=>x.d===selDay),s=list('shoots').filter(x=>x.d===selDay),dr=list('drops').filter(x=>x.d===selDay);
+  $('#dayList').innerHTML=(t.length||p.length||s.length||dr.length)?`<ul class="list">${dr.map(d=>`<li><div class="row"><div class="tx"><div class="tt">${esc(d.name||'Drop #'+d.n)}: Backtag</div><div class="sub"><span class="pill w">Drop</span>${esc(d.status||'')}</div></div><a class="more" href="#drops" style="text-decoration:none;border:1.5px solid var(--line);border-radius:12px;display:flex;align-items:center">Öffnen</a></div></li>`).join('')}${[...t.map(x=>rowHTML('tasks',x)),...p.map(x=>rowHTML('posts',x)),...s.map(x=>rowHTML('shoots',x))].join('')}</ul>`:'<div class="card empty">Nichts an diesem Tag.</div>'}};
 
-/* ---------- Finanzen ---------- */
-function renderFin(){const ex=list('exps').sort((a,b)=>(b.d||'').localeCompare(a.d||'')),spent=ex.reduce((s,e)=>s+num(e.a),0);
- $('#budget').innerHTML=`<div class="kpi">${ring(spent/100,96,spent>100?'var(--red)':'var(--blush)')}<div><div class="big" style="font-size:40px">${eur(spent)}</div><div class="l">ausgegeben, noch ${eur(Math.max(0,100-spent))} frei</div></div></div>${(settings().kitchen||'unklar')==='unklar'?'<div class="truth bad">Nichts ausgeben, bevor das Amt geantwortet hat. Ausnahme: Zutaten fürs Probebacken.</div>':''}`;
- const cats={};ex.forEach(e=>cats[e.c||'Sonstiges']=(cats[e.c||'Sonstiges']||0)+num(e.a));const mx=Math.max(1,...Object.values(cats));
- $('#catBars').innerHTML=Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="r"><span>${esc(c)}</span><span class="fine">${eur(v)}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div></div>`).join(''):'<div class="empty">Noch keine Ausgaben.</div>';
- let sum=0;dropsSorted().forEach(d=>sum+=calc(d).profit);
- $('#finSeason').innerHTML=`<div class="big ${sum-spent>=0?'pos':'neg'}" style="font-size:40px">${eur0(sum-spent)}</div><p class="fine">erwartet für die ganze Saison: ${eur0(sum)} aus den Drops minus ${eur(spent)} Ausgaben.</p><a href="#drops">Zur Kalkulation</a>`;
- $('#exps').innerHTML=ex.length?ex.map(e=>`<li data-eid="${esc(e.id)}"><div class="row"><div class="tx"><div class="tt">${esc(e.t)}</div><div class="sub">${esc(e.d?fdate(e.d):'')}<span class="tag">${esc(e.c||'Sonstiges')}</span></div></div><b style="padding-top:8px">${eur(num(e.a))}</b><button class="more" data-edel>×</button></div></li>`).join(''):'<li class="empty">Noch keine Ausgaben eingetragen.</li>'}
-$('#exps').onclick=e=>{const b=e.target.closest('[data-edel]');if(!b)return;const id=b.closest('[data-eid]').dataset.eid;if(b.dataset.c)del('exps',id);else{b.dataset.c=1;b.textContent='Sicher?'}};
-$('#addExp').onsubmit=e=>{e.preventDefault();put('exps',rid(),{t:$('#ne-t').value.trim(),a:num($('#ne-a').value),d:$('#ne-d').value,c:$('#ne-c').value});e.target.reset();$('#ne-d').value=today();toast('Ausgabe eingetragen')};
+P.woche={html:()=>head('Heute','Diese Woche <em>planen</em>','Drei Dinge, die diese Woche wirklich zählen. Der Rest ist Bonus.')+`<div class="grid g4" id="wo-tiles"></div><div class="grid g2 mt"><div class="card pink"><h3>Deine <em>Top 3</em></h3><div class="grid" id="wo-focus"></div></div><div class="card"><h3>Stunden <em>diese Woche</em></h3><div id="wo-hours"></div></div></div><div class="phase"><h3>Aufgaben der Woche</h3><small id="wo-n"></small></div><div id="wo-tasks"></div><div class="phase"><h3>Posts und Shootings</h3></div><div id="wo-posts"></div>`,
+ init(){$('#wo-focus').addEventListener('change',e=>{const i=+e.target.dataset.fi;if(isNaN(i))return;const wk=weekKey(today()),all=Object.assign({},settings().focus||{}),cur=(all[wk]||['','','',false,false,false]).slice();if(e.target.type==='checkbox')cur[3+i]=e.target.checked;else cur[i]=e.target.value;all[wk]=cur;setSettings({focus:all})})},
+ render(){const wk=weekKey(today()),end=addD(wk,6),inW=d=>d&&d>=wk&&d<=end,t=sortD(list('tasks').filter(x=>inW(x.d)||(!x.done&&x.d&&x.d<wk))),p=list('posts').filter(x=>inW(x.d)),s=list('shoots').filter(x=>inW(x.d)),f=(settings().focus||{})[wk]||['','','',false,false,false],h=hoursWeek(wk);
+  $('#wo-tiles').innerHTML=tile('Aufgaben',`${t.filter(x=>x.done).length}<small> / ${t.length}</small>`,'inkl. Überfälliges',ring(t.length?t.filter(x=>x.done).length/t.length:0,60))+tile('Posts',`${p.filter(x=>x.done).length}<small> / ${p.length}</small>`,'diese Woche',ring(p.length?p.filter(x=>x.done).length/p.length:0,60,'#C9707F'))+tile('Top 3',`${[3,4,5].filter(i=>f[i]).length}<small> / 3</small>`,'erledigt',ring([3,4,5].filter(i=>f[i]).length/3,60,'#C49A5A'))+tile('Stunden',`${h}<small> h</small>`,'Rahmen 4 bis 6 h',ring(h/6,60,h>6?'#b3263c':'#6F8466'));
+  $('#wo-focus').innerHTML=[0,1,2].map(i=>`<div style="display:flex;gap:10px;align-items:center"><input type="checkbox" class="chk" data-fi="${i}" ${f[3+i]?'checked':''} aria-label="Erledigt"><input data-fi="${i}" value="${esc(f[i])}" placeholder="${['Das Wichtigste','Das Zweitwichtigste','Wenn noch Zeit ist'][i]}"></div>`).join('');
+  const days7=[0,1,2,3,4,5,6].map(i=>addD(wk,i));$('#wo-hours').innerHTML=barChart(days7.map(d=>({l:WD[parse(d).getDay()],v:list('hours').filter(x=>x.d===d).reduce((s,x)=>s+num(x.h),0),col:d===today()?'#C9707F':'#6E1A2D'})),{val:v=>v?v+' h':'',max:2,aria:'Stunden pro Tag'})+`<p class="fine">Stunden trägst du unter <a href="#kapazitaet">Deine Kapazität</a> ein.</p>`;
+  $('#wo-n').textContent=`${fdate(wk)} bis ${fdate(end)}`;$('#wo-tasks').innerHTML=listHTML('tasks',t,'Diese Woche ist nichts fällig.');
+  $('#wo-posts').innerHTML=(p.length||s.length)?`<ul class="list">${[...p.map(x=>rowHTML('posts',x)),...s.map(x=>rowHTML('shoots',x))].join('')}</ul>`:'<div class="card empty">Keine Posts oder Shootings diese Woche.</div>'}};
 
-/* ---------- Kennzahlen ---------- */
-function renderKpi(){const k=list('kpis').sort((a,b)=>(a.d||'').localeCompare(b.d||''));
- const t0=k.length?parse(k[0].d).getTime():0,X=s=>(parse(s).getTime()-t0)/864e5;
- const f=k.filter(r=>r.f!=null&&r.f!=='').map(r=>[X(r.d),num(r.f)]),w=k.filter(r=>r.w!=null&&r.w!=='').map(r=>[X(r.d),num(r.w)]);
- const xt=k.length?[k[0],k[k.length-1]].map(r=>[X(r.d),parse(r.d).getDate()+'.'+(parse(r.d).getMonth()+1)+'.']):[];
- $('#kpiChart').innerHTML=k.length<2?'<div class="empty">Ab zwei Einträgen siehst du hier die Kurve. Trag deinen Startwert heute ein, auch wenn er klein ist.</div>':lineChart([{pts:f,col:'var(--blush)',lab:'Follower',dots:true},{pts:w,col:'var(--gold)',lab:'Warteliste',dots:true}],{xt,hl:[{y:150,col:'var(--red)',lab:'Ziel'}],y:[150],aria:'Follower und Warteliste'});
- const r=[...k].reverse();
- $('#kpiTable').innerHTML=r.length?`<div class="card"><table class="stack"><thead><tr><th>Datum</th><th class="r">Follower</th><th class="r">Warteliste</th><th>Notiz</th><th></th></tr></thead><tbody>${r.map((x,i)=>{const p=r[i+1],df=p&&x.f!=null&&p.f!=null?num(x.f)-num(p.f):0;return `<tr data-kid="${esc(x.id)}"><td>${esc(fdate(x.d))}</td><td class="r">${esc(x.f??'')}${df?` <span class="${df>0?'pos':'neg'}">(${df>0?'+':''}${df})</span>`:''}</td><td class="r">${esc(x.w??'')}</td><td>${esc(x.n||'')}</td><td><button class="sm" data-kdel>Löschen</button></td></tr>`}).join('')}</tbody></table></div>`:''}
-$('#kpiTable').onclick=e=>{const b=e.target.closest('[data-kdel]');if(!b)return;const id=b.closest('[data-kid]').dataset.kid;if(b.dataset.c)del('kpis',id);else{b.dataset.c=1;b.textContent='Sicher?'}};
-$('#addKpi').onsubmit=e=>{e.preventDefault();put('kpis',rid(),{d:$('#nk-d').value,f:$('#nk-f').value===''?null:num($('#nk-f').value),w:$('#nk-w').value===''?null:num($('#nk-w').value),n:$('#nk-n').value.trim()});e.target.reset();$('#nk-d').value=today();toast('Eingetragen')};
+P.wartet={html:()=>head('Heute','Wartet auf <em>dich</em>','Alles, was liegen geblieben ist oder eine Entscheidung braucht.')+`<div class="grid g4" id="wa-tiles"></div><div class="card mt"><h3>Was am meisten <em>drückt</em></h3><div id="wa-chart"></div></div><div id="wa-lists"></div>`,
+ render(){const late=sortD(list('tasks').filter(t=>!t.done&&t.d&&days(t.d)<0)),dec=sortD(list('tasks').filter(t=>!t.done&&t.p==='entsch')),pl=list('posts').filter(p=>!p.done&&p.d&&days(p.d)<0),ou=list('orders').filter(o=>!o.pay||!o.sent),sh=list('shoots').filter(s=>s.d&&days(s.d)<0&&(s.st==='Idee'||s.st==='geplant'));
+  const rows=[['Überfällige Aufgaben',late,'tasks'],['Offene Entscheidungen',dec,'tasks'],['Posts nicht gepostet',pl,'posts'],['Bestellungen offen',ou,'orders'],['Shootings nachholen',sh,'shoots']];
+  $('#wa-tiles').innerHTML=rows.slice(0,4).map(([l,a])=>tile(l,a.length,a.length?'<span class="pill w">braucht dich</span>':'<span class="pill g">alles gut</span>')).join('');
+  $('#wa-chart').innerHTML=hbars(rows.map(([l,a])=>({l,v:a.length,col:a.length?'#6E1A2D':'#6F8466'})),Math.max(5,...rows.map(r=>r[1].length)));
+  $('#wa-lists').innerHTML=rows.map(([l,a,c])=>a.length?`<div class="phase"><h3>${esc(l)}</h3><small>${a.length}</small></div>${listHTML(c,a,'')}`:'').join('')||'<div class="card empty mt">Nichts wartet auf dich. Genieß es.</div>'}};
 
-/* ---------- Ablage ---------- */
-function renderAblage(){const st=settings(),am=st.amt||[];
- $('#amt').innerHTML=QS.map((q,i)=>`<label style="color:var(--ink);font-weight:500">${i+1}. ${esc(q)}<textarea data-ai="${i}" placeholder="Antwort …">${esc(am[i]||'')}</textarea></label>`).join('');
- $('#freeNote').value=st.note||'';
- $('#lastBk').textContent=st.lastBackup?'Letzte Sicherung: '+fdate(st.lastBackup):'Noch keine Sicherung heruntergeladen.';
- const ls=list('links').sort((a,b)=>(a.c||'').localeCompare(b.c||'')||(a.t||'').localeCompare(b.t||''));
- $('#links').innerHTML=ls.length?ls.map(l=>`<li data-lid="${esc(l.id)}"><div class="row"><div class="tx">${/^https:\/\//i.test(l.u||'')?`<a class="tt" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:`<span class="tt">${esc(l.t)}</span>`}<div class="sub"><span class="tag">${esc(l.c||'Sonstiges')}</span></div></div><button class="more" data-ldel>×</button></div></li>`).join(''):'<li class="empty">Noch nichts abgelegt.</li>'}
-$('#amt').addEventListener('change',e=>{const i=+e.target.dataset.ai;const am=(settings().amt||[]).slice();while(am.length<5)am.push('');am[i]=e.target.value;setSettings({amt:am});toast('Antwort gespeichert')});
-$('#freeNote').addEventListener('change',e=>{setSettings({note:e.target.value});toast('Notiz gespeichert')});
-$('#links').onclick=e=>{const b=e.target.closest('[data-ldel]');if(!b)return;const id=b.closest('[data-lid]').dataset.lid;if(b.dataset.c)del('links',id);else{b.dataset.c=1;b.textContent='Sicher?'}};
-$('#addLink').onsubmit=e=>{e.preventDefault();const u=$('#nl-u').value.trim();if(!/^https:\/\//i.test(u)){toast('Bitte einen Link mit https:// angeben.');return}put('links',rid(),{t:$('#nl-t').value.trim(),u,c:$('#nl-c').value});e.target.reset();toast('Abgelegt')};
-$('#bkDown').onclick=()=>{const b=new Blob([JSON.stringify(Object.fromEntries(COLS.map(c=>[c,[...S[c]]])),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='derrigs-planer-sicherung-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setSettings({lastBackup:today()})};
-$('#bkUp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());COLS.forEach(c=>{S[c]=new Map(o[c]||[])});saveLocal();renderAll();toast('Sicherung geladen')}catch(err){toast('Datei konnte nicht gelesen werden.')}e.target.value=''};
+P.rueckblick={html:()=>head('Heute','Freitags-<em>Rückblick</em>','10 Minuten pro Woche. So merkst du früh, wenn es zu viel wird, bevor du aufgibst.')+`<div class="grid g2"><div class="card"><h3>Energie und <em>Stress</em></h3><div id="rv-chart"></div><div class="legend"><span><i style="background:var(--wine)"></i>Energie</span><span><i style="background:var(--rasp)"></i>Stress</span></div></div><div class="card" id="rv-stat"></div></div>${addForm('reviews','Rückblick für diese Woche',{_open:1})}<div id="rv-list"></div>`,
+ render(){const r=list('reviews').sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+  $('#rv-chart').innerHTML=r.length<2?'<div class="empty">Ab zwei Rückblicken siehst du hier deine Kurve.</div>':lineChart([{pts:r.map((x,i)=>[i,num(x.e)]),col:'#6E1A2D',lab:'Energie',dots:1},{pts:r.map((x,i)=>[i,num(x.sx)]),col:'#C9707F',lab:'Stress',dots:1}],{xt:r.map((x,i)=>[i,sdate(x.d)]).filter((_,i)=>r.length<8||i%2===0),y:[5],aria:'Energie und Stress'});
+  const last=r[r.length-1],thisFri=r.some(x=>weekKey(x.d)===weekKey(today()));
+  $('#rv-stat').innerHTML=`<h3>Stand</h3><div style="display:flex;gap:16px;align-items:center">${ring(r.length/26,90,'#6E1A2D',String(r.length))}<div><div class="tile"><div class="v">${r.length}<small> Rückblicke</small></div></div><div class="fine">Ziel: jede Woche einer bis August</div></div></div>${thisFri?'<div class="truth good">Diese Woche ist erledigt.</div>':'<div class="truth">Diese Woche fehlt noch. Freitag, 10 Minuten.</div>'}${last&&num(last.sx)>=4?'<div class="truth"><b>Harte Wahrheit:</b> Dein Stress ist hoch. Streich diese Woche eine Aufgabe, statt mehr zu machen.</div>':''}`;
+  $('#rv-list').innerHTML=listHTML('reviews',[...r].reverse(),'Noch kein Rückblick.')}};
 
-/* ---------- Routing ---------- */
-['#ne-d','#nk-d','#nr-d'].forEach(s=>$(s).value=today());
-const VIEWS=PAGES.map(p=>p[0]);
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';
- $$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
- $$('#sideNav a,#tabbar a,#sheetNav a').forEach(a=>a.dataset.t===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const mb=$('#moreBtn');if(VIEWS.indexOf(v)>=4)mb.setAttribute('aria-current','page');else mb.removeAttribute('aria-current');
- $('#sheet').classList.remove('open')}
-$('#moreBtn').onclick=()=>$('#sheet').classList.add('open');
-$('#sheet').onclick=e=>{if(e.target===$('#sheet'))$('#sheet').classList.remove('open')};
+P.marketing={html:()=>head('Wachsen','<em>Marketing</em>','Aus Follower werden Warteliste, aus Warteliste werden Kundinnen. Hier siehst du, wo es hakt.')+`<div class="grid g4" id="mk-tiles"></div><div class="grid g2 mt"><div class="card"><h3>Dein <em>Trichter</em></h3><div id="mk-funnel"></div></div><div class="card"><h3>Woher kommen <em>Kundinnen?</em></h3><div id="mk-chan"></div></div></div><div class="card mt"><h3>Follower und <em>Warteliste</em></h3><div id="mk-line"></div><div class="legend"><span><i style="background:var(--wine)"></i>Follower</span><span><i style="background:var(--gold)"></i>Warteliste</span><span><i style="background:var(--rasp)"></i>Ziel 150</span></div></div>${addForm('kpis','Werte eintragen (einmal pro Woche)')}<div id="mk-list"></div>`,
+ render(){const k=list('kpis').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),fol=kpiLast('f'),wl=kpiLast('w'),cu=list('customers'),stamm=cu.filter(c=>num(c.karten)>=2).length;
+  const f=k.filter(r=>has(r.f)),prev=f.length>1?num(f[f.length-2].f):null;
+  $('#mk-tiles').innerHTML=tile('Follower',fol,prev!=null?`<span class="pill ${fol-prev>=0?'g':'w'}">${fol-prev>=0?'+':''}${fol-prev} seit letztem Eintrag</span>`:'Ziel 150',ring(fol/150,60,'#C9707F'))+tile('Warteliste',wl,'Ziel 60 bis Drop #1',ring(wl/60,60,'#C49A5A'))+tile('Kundinnen',cu.length,`${stamm} kommen wieder`)+tile('Partner',list('partners').filter(p=>p.s==='zugesagt').length,'zugesagt');
+  $('#mk-funnel').innerHTML=hbars([{l:'Follower',v:fol},{l:'Warteliste',v:wl,col:'#C49A5A'},{l:'Kundinnen',v:cu.length,col:'#C9707F'},{l:'Stammkundinnen (2+ Karten)',v:stamm,col:'#6F8466'}],Math.max(1,fol))+(fol&&wl/fol<.3?'<div class="truth">Weniger als jede dritte Followerin ist auf der Warteliste. Erwähne sie in jeder Story.</div>':'');
+  const ch={};cu.forEach(c=>ch[c.ka||'Sonstiges']=(ch[c.ka||'Sonstiges']||0)+1);$('#mk-chan').innerHTML=donut(Object.entries(ch).map(([l,v],i)=>({l,v,col:PCOL[i%5]})));
+  const t0=k.length?parse(k[0].d).getTime():0,X=s=>(parse(s).getTime()-t0)/864e5;
+  $('#mk-line').innerHTML=k.length<2?'<div class="empty">Ab zwei Einträgen siehst du hier die Kurve. Trag deinen Startwert heute ein, auch wenn er klein ist.</div>':lineChart([{pts:f.map(r=>[X(r.d),num(r.f)]),col:'#6E1A2D',lab:'Follower',dots:1},{pts:k.filter(r=>has(r.w)).map(r=>[X(r.d),num(r.w)]),col:'#C49A5A',lab:'Warteliste',dots:1}],{xt:[k[0],k[k.length-1]].map(r=>[X(r.d),sdate(r.d)]),hl:[{y:150,col:'#C9707F',lab:'Ziel'}],y:[150],aria:'Follower und Warteliste'});
+  $('#mk-list').innerHTML=listHTML('kpis',[...k].reverse(),'Noch keine Werte.')}};
+
+P.content={html:()=>head('Wachsen','Content und <em>Shootings</em>','Dein Plan für Januar und Februar. Erst shooten, dann posten: Ein Shooting liefert Material für mehrere Posts.')+`<div class="grid g4" id="co-tiles"></div><div class="grid g2 mt"><div class="card"><h3>Posts pro <em>Woche</em></h3><div id="co-week"></div><p class="fine">Dunkel: gepostet. Rosa: noch offen. Ziel: 3 pro Woche.</p></div><div class="card"><h3>Themen-<em>Mix</em></h3><div id="co-pil"></div></div></div>
+ <div class="card mt"><h3>Status der <em>Posts</em></h3><div id="co-st"></div></div>
+ <div class="phase"><h3>Shootings</h3><small id="co-sn"></small></div>${addForm('shoots','Neues Shooting planen')}<div id="co-shoots"></div>
+ <div class="phase"><h3>Contentplan</h3><div class="chips" id="co-filter"><button data-m="all">Alle</button><button data-m="0">Januar</button><button data-m="1">Februar</button><button data-m="open">Offen</button></div></div>${addForm('posts','Neuer Post')}<div id="co-posts"></div>`,
+ init(){$('#co-filter').onclick=e=>{if(e.target.dataset.m){this.m=e.target.dataset.m;this.render()}}},m:'all',
+ render(){const ps=list('posts').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),sh=sortD(list('shoots')),dn=ps.filter(p=>p.done).length,wk=weekKey(today());
+  $('#co-tiles').innerHTML=tile('Posts',`${dn}<small> / ${ps.length}</small>`,'gepostet',ring(ps.length?dn/ps.length:0,60,'#C9707F'))+tile('Diese Woche',ps.filter(p=>weekKey(p.d||'')===wk).length,'geplant, Ziel 3')+tile('Shootings',`${sh.filter(s=>s.st==='bearbeitet'||s.st==='fotografiert').length}<small> / ${sh.length}</small>`,'fotografiert',ring(sh.length?sh.filter(s=>s.st==='bearbeitet'||s.st==='fotografiert').length/sh.length:0,60,'#C49A5A'))+tile('Nächstes Shooting',(()=>{const n=sh.find(s=>s.d&&s.d>=today());return n?sdate(n.d):'–'})(),(()=>{const n=sh.find(s=>s.d&&s.d>=today());return n?esc(n.t):'nichts geplant'})());
+  const W=new Map();ps.forEach(p=>{const k=weekKey(p.d||today());if(!W.has(k))W.set(k,{d:0,o:0});p.done?W.get(k).d++:W.get(k).o++});
+  $('#co-week').innerHTML=stackBars([...W].map(([w,v])=>({l:sdate(w),a:v.d,b:v.o})));
+  $('#co-pil').innerHTML=donut(PILLARS.map((l,i)=>({l,v:ps.filter(p=>p.pi===l).length,col:PCOL[i]})));
+  $('#co-st').innerHTML=hbars(PST.map((s,i)=>({l:s,v:ps.filter(p=>postSt(p)===s).length,col:['#EBDCD8','#C9707F','#C49A5A','#6F8466'][i]})),ps.length);
+  $('#co-sn').textContent=`${sh.length} geplant`;$('#co-shoots').innerHTML=listHTML('shoots',sh,'Noch kein Shooting geplant.');
+  $$('#co-filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===this.m));
+  const fl=ps.filter(p=>this.m==='all'||(this.m==='open'?!p.done:p.d&&parse(p.d).getMonth()===+this.m)),G=new Map();fl.forEach(p=>{const k=weekKey(p.d||today());if(!G.has(k))G.set(k,[]);G.get(k).push(p)});
+  $('#co-posts').innerHTML=[...G].map(([w,a])=>`<div class="phase" style="margin-top:16px"><h3 style="font-size:18px">Woche ab ${esc(fdate(w))}</h3><small>${a.filter(p=>p.done).length} von ${a.length}</small></div>${listHTML('posts',a,'')}`).join('')||'<div class="card empty">Keine Posts in dieser Ansicht.</div>'}};
+function stackBars(items){if(!items.length)return '<div class="empty">Noch keine Posts.</div>';const W=640,H=220,L=40,R=10,T=14,B=40,mx=Math.max(3,...items.map(i=>i.a+i.b)),Y=v=>T+(H-T-B)*(1-v/mx),bw=(W-L-R)/items.length;let g=grid(0,mx,1,Y,L,W,R);
+ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(3)}" y2="${Y(3)}" stroke="#C49A5A" stroke-width="2" stroke-dasharray="6 6"/>`;
+ items.forEach((it,i)=>{const x=L+i*bw+bw*.2,w=bw*.6;g+=`<rect x="${x}" y="${Y(it.a)}" width="${w}" height="${Y(0)-Y(it.a)}" fill="#6E1A2D" rx="4"/><rect x="${x}" y="${Y(it.a+it.b)}" width="${w}" height="${Y(it.a)-Y(it.a+it.b)}" fill="#F2C4CC" rx="4"/><text x="${x+w/2}" y="${H-12}" text-anchor="middle" font-size="${items.length>8?12:14}" fill="#7D5F64">${esc(it.l)}</text>`});
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Posts pro Woche">${g}</svg>`}
+
+let mkF='all';
+P.mkit={html:()=>head('Wachsen','Marketing-<em>Kit</em>','Fertige Hooks, Captions, Hashtags und Vorlagen. Antippen, kopieren, anpassen. Alles kannst du selbst ändern und ergänzen.')+`<div class="grid g4" id="mx-tiles"></div><div class="card mt"><h3>Was du <em>schon hast</em></h3><div id="mx-donut"></div></div><div class="phase"><h3>Bausteine</h3><div class="chips" id="mx-f"></div></div>${addForm('mkit','Neuer Baustein')}<div id="mx-list"></div>`,
+ init(){$('#mx-f').onclick=e=>{if(e.target.dataset.k){mkF=e.target.dataset.k;this.render()}}},
+ render(){const all=list('mkit').sort((a,b)=>MK.indexOf(a.k)-MK.indexOf(b.k)||num(a.o)-num(b.o)),cnt=k=>all.filter(x=>x.k===k).length;
+  $('#mx-tiles').innerHTML=tile('Bausteine',all.length)+tile('Hooks',cnt('Hook'),'für Reels und Posts')+tile('Captions',cnt('Caption'),'Vorlagen')+tile('Vorlagen',cnt('Vorlage'),'DMs, Karten, Zettel');
+  $('#mx-donut').innerHTML=donut(MK.map((k,i)=>({l:k,v:cnt(k),col:['#6E1A2D','#C9707F','#F2C4CC','#C49A5A','#8B5A43','#3D0D18','#6F8466','#EBDCD8'][i]})).filter(x=>x.v));
+  $('#mx-f').innerHTML=['all',...MK.filter(k=>cnt(k))].map(k=>`<button data-k="${esc(k)}" aria-pressed="${k===mkF}">${k==='all'?'Alle':esc(k)}</button>`).join('');
+  $('#mx-list').innerHTML=listHTML('mkit',all.filter(x=>mkF==='all'||x.k===mkF),'Noch keine Bausteine.')}};
+
+P.partner={html:()=>head('Wachsen','Partner und <em>Pipeline</em>','Pro Drop eine Zutat aus Dresden oder Sachsen, rein pflanzlich. Der Partner teilt den Drop mit seinem Publikum.')+`<div class="grid g4" id="pa-tiles"></div><div class="card mt"><h3>Deine <em>Pipeline</em></h3><div id="pa-pipe"></div></div>${addForm('partners','Partner hinzufügen')}<div id="pa-list"></div>`,
+ render(){const ps=list('partners'),S4=['Idee','angefragt','zugesagt','abgesagt'];
+  $('#pa-tiles').innerHTML=S4.map(s=>tile(s,ps.filter(p=>(p.s||'Idee')===s).length)).join('');
+  $('#pa-pipe').innerHTML=hbars(S4.map((s,i)=>({l:s,v:ps.filter(p=>(p.s||'Idee')===s).length,col:['#EBDCD8','#C49A5A','#6F8466','#6E1A2D'][i]})),Math.max(1,ps.length))+(ps.some(p=>p.s==='zugesagt')?'':'<div class="truth">Noch keine Zusage. Ziel: erster Partner bis 24. Januar angefragt. Ideen: Kaffeerösterei, Nüsse, vegane Schokolade, Hafer oder Obst aus Sachsen. Honig ist nicht vegan.</div>');
+  $('#pa-list').innerHTML=listHTML('partners',ps.sort((a,b)=>S4.indexOf(a.s)-S4.indexOf(b.s)),'Noch keine Partner eingetragen.')}};
+
+let tf='open';
+P.aufgaben={html:()=>head('Betrieb','<em>Aufgaben</em>','In der Reihenfolge, in der sie dran sind. Rot markiert: ohne das geht nichts weiter.')+`<div class="grid g4" id="ta-tiles"></div><div class="grid g2 mt"><div class="chips" id="tfilter"><button data-f="open">Offen</button><button data-f="week">Diese Woche</button><button data-f="all">Alle</button><button data-f="done">Erledigt</button></div><input id="tsearch" type="search" placeholder="Suchen …" aria-label="Aufgaben durchsuchen"></div>${addForm('tasks','Neue Aufgabe')}<div id="ta-list"></div>`,
+ init(){$('#tfilter').onclick=e=>{if(e.target.dataset.f){tf=e.target.dataset.f;this.render()}};$('#tsearch').oninput=()=>this.render()},
+ render(){$$('#tfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===tf));const q=($('#tsearch').value||'').toLowerCase(),all=sortD(list('tasks')),dn=all.filter(t=>t.done).length;
+  $('#ta-tiles').innerHTML=tile('Erledigt',`${dn}<small> / ${all.length}</small>`,'',ring(all.length?dn/all.length:0,60))+tile('Überfällig',all.filter(t=>!t.done&&t.d&&days(t.d)<0).length,'')+tile('Diese Woche',all.filter(t=>!t.done&&t.d&&days(t.d)>=0&&days(t.d)<=7).length,'fällig')+tile('Entscheidend offen',all.filter(t=>!t.done&&t.crit).length,'');
+  const show=all.filter(t=>(tf==='all'||(tf==='done'?t.done:tf==='week'?(!t.done&&t.d&&days(t.d)<=7):!t.done))&&(!q||(t.t+' '+(t.n||'')).toLowerCase().includes(q)));
+  $('#ta-list').innerHTML=PHASES.map(([k,l])=>{const ph=show.filter(t=>(PHASES.some(p=>p[0]===t.p)?t.p:'sonst')===k);if(!ph.length)return '';const tot=all.filter(t=>t.p===k);return `<div class="phase"><h3>${esc(l)}</h3><small>${tot.filter(t=>t.done).length} von ${tot.length} erledigt</small></div>${listHTML('tasks',ph,'')}`}).join('')||'<div class="card empty">Nichts in dieser Ansicht.</div>'}};
+
+let curDrop=null;
+P.drops={html:()=>head('Betrieb','Drops und <em>Kalkulation</em>','Jeder Drop hat eigene Zahlen. Ersetze die Annahmen durch echte Preise, sobald du sie hast.')+`<div style="display:flex;gap:8px;align-items:center"><div class="chips" id="dropChips" style="flex:1"></div><button class="sm" id="dropAdd">+ Drop</button><button class="sm" id="dropDel">Löschen</button></div><div class="grid g2 mt"><div class="card"><h3 id="dTitle"></h3><div class="calc" id="calcForm"></div><div class="seg mt" id="dKitchen"><button data-k="home">Küche zu Hause</button><button data-k="rent">Mietküche</button></div><div id="dOrders" class="mt"></div></div><div class="card" id="calcOut"></div></div><div class="card mt"><h3>Gewinn je nach <em>Anzahl Boxen</em></h3><div id="profitChart"></div></div><div class="grid g2 mt"><div class="card"><h3>Details zu diesem <em>Drop</em></h3><div class="grid" id="dDetails"></div></div><div class="card"><h3>Gewinn pro Drop, <em>ganze Saison</em></h3><div id="seasonChart"></div><div id="seasonSum"></div></div></div>`,
+ init(){$('#dropChips').onclick=e=>{const id=e.target.dataset.id;if(id){curDrop=id;this.render()}};
+  $('#calcForm').addEventListener('input',e=>{const d=S.drops.get(curDrop),k=e.target.dataset.c;if(!d||!k)return;S.drops.set(curDrop,Object.assign({},d,{[k]:num(e.target.value)}));this.out();this.season()});
+  $('#calcForm').addEventListener('change',()=>saveLocal());
+  $('#dKitchen').onclick=e=>{const k=e.target.dataset.k,d=S.drops.get(curDrop);if(k&&d)put('drops',curDrop,Object.assign({},d,{kitchen:k}))};
+  $('#dDetails').addEventListener('change',e=>{const d=S.drops.get(curDrop),k=e.target.dataset.c;if(d&&k)put('drops',curDrop,Object.assign({},d,{[k]:e.target.value}))});
+  $('#dropAdd').onclick=()=>{const n=Math.max(0,...drops().map(d=>num(d.n)))+1,id='d'+rid();curDrop=id;put('drops',id,Object.assign({},DEF,{n,name:'Drop #'+n,d:'',status:'geplant'}));toast('Drop #'+n+' angelegt')};
+  $('#dropDel').onclick=e=>{const b=e.target;if(b.dataset.c){del('drops',curDrop);curDrop=null;b.dataset.c='';b.textContent='Löschen'}else{b.dataset.c=1;b.textContent='Wirklich löschen?'}};
+  $('#dOrders').onclick=e=>{if(e.target.dataset.take){const d=S.drops.get(curDrop);put('drops',curDrop,Object.assign({},d,{sold:+e.target.dataset.take}));toast('Übernommen')}}},
+ render(){const ds=drops();if(!ds.length)return;if(!curDrop||!S.drops.has(curDrop))curDrop=(ds.find(d=>!(num(d.sold)>0))||ds[0]).id;
+  $('#dropChips').innerHTML=ds.map(d=>`<button data-id="${esc(d.id)}" aria-pressed="${d.id===curDrop}">${esc(d.name||'Drop #'+d.n)}</button>`).join('');
+  const d=S.drops.get(curDrop);$('#dTitle').innerHTML=`${esc(d.name||'Drop #'+d.n)} <em>${esc(d.d?fdate(d.d):'')}</em>`;
+  $('#calcForm').innerHTML=FIELDS.map(([k,l,s])=>`<label>${l}<input type="number" inputmode="decimal" step="${s}" min="0" data-c="${k}" value="${esc(dv(d,k))}"></label>`).join('');
+  $$('#dKitchen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===dv(d,'kitchen')));
+  const ob=list('orders').filter(o=>String(o.dr)===String(d.n)).reduce((s,o)=>s+(num(o.b)||1),0);
+  $('#dOrders').innerHTML=`<div class="fine">Aus <a href="#bestellungen">Bestellungen</a>: <b>${ob} Boxen</b> für diesen Drop.</div>${ob&&ob!==num(d.sold)?`<button class="sm mt" data-take="${ob}">Als „verkauft“ übernehmen</button>`:''}`;
+  $('#dDetails').innerHTML=[['name','Name'],['d','Backtag','date'],['s1','Drop-Sorte (Abstimmung)'],['s2','Zweite Sorte'],['partner','Partner und Zutat'],['status','Status','sel'],['review','Rückblick: Was hat Spaß gemacht, was war zu viel?','ta']].map(([k,l,t])=>t==='ta'?`<label>${l}<textarea data-c="${k}">${esc(d[k]||'')}</textarea></label>`:t==='sel'?`<label>${l}<select data-c="${k}">${['geplant','Abstimmung läuft','angekündigt','Bestellfenster offen','gebacken und verschickt','abgeschlossen'].map(o=>`<option ${d[k]===o?'selected':''}>${o}</option>`).join('')}</select></label>`:`<label>${l}<input ${t==='date'?'type="date"':''} data-c="${k}" value="${esc(d[k]||'')}"></label>`).join('');
+  this.out();this.season()},
+ out(){const d=S.drops.get(curDrop);if(!d)return;const c=calc(d),be=x=>isFinite(x)?x+' Boxen':'nie';
+  $('#calcOut').innerHTML=`<div class="lbl">Bei ${c.n} ${num(dv(d,'sold'))>0?'verkauften':'geplanten'} Boxen</div><div class="big ${c.profit>=0?'pos':'neg'}" style="margin-top:8px">${eur0(c.profit)}</div><p class="fine">Gewinn mit ${dv(d,'kitchen')==='rent'?'Mietküche':'Küche zu Hause'}</p><table><tbody><tr><td>Bleibt pro Box</td><td class="r"><b>${eur(c.cb)}</b></td></tr><tr><td>Break-even zu Hause</td><td class="r"><b>${be(c.beH)}</b></td></tr><tr><td>Break-even Mietküche</td><td class="r"><b class="${c.beR>c.n?'neg':''}">${be(c.beR)}</b></td></tr><tr><td>Einnahmen</td><td class="r">${eur(c.n*c.rev)}</td></tr><tr><td>Zutaten einkaufen</td><td class="r">${eur(c.ing)}</td></tr></tbody></table>${c.beR>c.n?`<div class="truth">Mit Mietküche fehlen dir ${isFinite(c.beR)?c.beR-c.n:'viele'} Boxen bis null.</div>`:''}`;
+  const N=16,Pp=f=>Array.from({length:N+1},(_,n)=>[n,n*c.cb-f]);$('#profitChart').innerHTML=lineChart([{pts:Pp(c.fh),col:'#6F8466',lab:'Zuhause'},{pts:Pp(c.fr),col:'#6E1A2D',lab:'Mietküche'}],{xt:[0,2,4,6,8,10,12,14,16].map(n=>[n,n]),marks:[{x:Math.min(c.n,N),col:'#C49A5A'}],aria:'Gewinn nach Boxen'})+'<p class="fine">Waagerecht: verkaufte Boxen. Goldene Linie: dein Plan.</p>'},
+ season(){const ds=drops();let sum=0;const it=ds.map(d=>{const c=calc(d);sum+=c.profit;return {l:'#'+d.n,v:Math.round(c.profit),col:c.profit>=0?'#6E1A2D':'#C9707F'}}),sp=spent();
+  $('#seasonChart').innerHTML=barChart(it,{val:v=>v+' €',aria:'Gewinn pro Drop'});$('#seasonSum').innerHTML=`<table><tbody><tr><td>Summe Drops</td><td class="r"><b>${eur0(sum)}</b></td></tr><tr><td>Minus Ausgaben bisher</td><td class="r">${eur(sp)}</td></tr><tr><td>Bleibt</td><td class="r"><b class="${sum-sp>=0?'pos':'neg'}">${eur0(sum-sp)}</b></td></tr></tbody></table>`}};
+
+let ordF='all';
+P.bestellungen={html:()=>head('Betrieb','<em>Bestellungen</em>','Nur mit Vorkasse. Zutaten kaufst du erst, wenn alles bezahlt ist.')+`<div class="grid g4" id="or-tiles"></div><div class="grid g2 mt"><div class="card"><h3>Boxen pro <em>Drop</em></h3><div id="or-chart"></div></div><div class="card"><h3>Ablauf</h3><div id="or-flow"></div></div></div><div class="phase"><h3>Alle Bestellungen</h3><div class="chips" id="or-f"><button data-o="all">Alle</button>${[1,2,3,4,5,6].map(n=>`<button data-o="${n}">#${n}</button>`).join('')}</div></div>${addForm('orders','Bestellung eintragen')}<div id="or-list"></div>`,
+ init(){$('#or-f').onclick=e=>{if(e.target.dataset.o){ordF=e.target.dataset.o;this.render()}}},
+ render(){const all=list('orders'),os=all.filter(o=>ordF==='all'||String(o.dr)===ordF),bx=os.reduce((s,o)=>s+(num(o.b)||1),0),pay=os.filter(o=>o.pay).length,sent=os.filter(o=>o.sent).length,price=num(dv(drops()[0],'price'))+num(dv(drops()[0],'ship'));
+  $$('#or-f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ordF));
+  $('#or-tiles').innerHTML=tile('Boxen',bx,ordF==='all'?'alle Drops':'Drop #'+ordF)+tile('Umsatz ca.',eur(bx*price).replace(',00',''),'inkl. Versandpauschale')+tile('Bezahlt',`${pay}<small> / ${os.length}</small>`,'',ring(os.length?pay/os.length:0,60,'#6F8466'))+tile('Verschickt',`${sent}<small> / ${os.length}</small>`,'',ring(os.length?sent/os.length:0,60,'#C49A5A'));
+  $('#or-chart').innerHTML=barChart(drops().map(d=>({l:'#'+d.n,v:all.filter(o=>String(o.dr)===String(d.n)).reduce((s,o)=>s+(num(o.b)||1),0),col:'#6E1A2D'})),{val:v=>v||'',max:8,aria:'Boxen pro Drop'});
+  $('#or-flow').innerHTML=hbars([{l:'Bestellt',v:os.length,col:'#C9707F'},{l:'Bezahlt',v:pay,col:'#C49A5A'},{l:'Verschickt',v:sent,col:'#6F8466'},{l:'Als Geschenk',v:os.filter(o=>o.gift).length,col:'#6E1A2D'}],Math.max(1,os.length));
+  $('#or-list').innerHTML=listHTML('orders',os,'Noch keine Bestellungen. Die erste kommt mit Drop #1.')}};
+
+P.kundinnen={html:()=>head('Betrieb','<em>Kundinnen</em>','Wer bestellt, wer wiederkommt, wer schon wie viele Sammelkarten hat. 6 Karten bedeuten eine Belohnung.')+`<div class="grid g4" id="ku-tiles"></div><div class="grid g2 mt"><div class="card"><h3>Sammelkarten-<em>Stand</em></h3><div id="ku-cards"></div></div><div class="card"><h3>Woher sie <em>kommen</em></h3><div id="ku-chan"></div></div></div>${addForm('customers','Kundin hinzufügen')}<div id="ku-list"></div>`,
+ render(){const cu=list('customers').sort((a,b)=>num(b.karten)-num(a.karten)||(a.t||'').localeCompare(b.t||''));
+  $('#ku-tiles').innerHTML=tile('Kundinnen',cu.length)+tile('Kommen wieder',cu.filter(c=>num(c.karten)>=2).length,'2 oder mehr Karten')+tile('Belohnung fällig',cu.filter(c=>num(c.karten)>=6).length,'6 Karten')+tile('Durch Geschenke',cu.filter(c=>c.ka==='Geschenk erhalten').length,'neue Leute');
+  $('#ku-cards').innerHTML=barChart([1,2,3,4,5,6].map(n=>({l:n+' Karte'+(n>1?'n':''),v:cu.filter(c=>num(c.karten)===n||(n===6&&num(c.karten)>6)).length,col:n>=6?'#C49A5A':'#6E1A2D'})),{val:v=>v||'',max:3,aria:'Kundinnen nach Sammelkarten'});
+  const ch={};cu.forEach(c=>ch[c.ka||'Sonstiges']=(ch[c.ka||'Sonstiges']||0)+1);$('#ku-chan').innerHTML=donut(Object.entries(ch).map(([l,v],i)=>({l,v,col:PCOL[i%5]})));
+  $('#ku-list').innerHTML=listHTML('customers',cu,'Noch keine Kundinnen. Trag nach Drop #1 alle ein, die bestellt haben.')}};
+
+P.produkte={html:()=>head('Betrieb','Produkte und <em>Rezepte</em>','Deine Box und jeder Testlauf. So entscheidest du mit Zahlen, welche Sorten in die Drops kommen.')+`<div class="grid g3"><div class="card pink"><div class="lbl">Produkt</div><h3 style="margin-top:8px">Die <em>Drop-Box</em></h3><div id="pr-box"></div></div><div class="card"><h3>Bewertungen</h3><div id="pr-rate"></div></div><div class="card"><h3>Bereit für den <em>Verkauf</em></h3><div id="pr-ready"></div></div></div>${addForm('recipes','Testlauf eintragen',{_open:1,s:'3'})}<div id="pr-list"></div>`,
+ render(){const rs=list('recipes').sort((a,b)=>num(b.s)-num(a.s)||(b.d||'').localeCompare(a.d||'')),d=drops()[0]||{};
+  $('#pr-box').innerHTML=`<p>6 große vegane Cookies (je ca. 90 g), 3 + 3 aus 2 Sorten, mit Sammelkarte und Infozettel.</p><div class="tile"><div class="v">${eur(num(dv(d,'price'))).replace(',00','')}<small> + ${eur(num(dv(d,'ship')))} Versand</small></div></div><div class="sub mt"><span class="pill g">vegan</span><span class="pill">DHL Päckchen</span><span class="pill o">limitiert</span></div>`;
+  const by={};rs.forEach(r=>{(by[r.t]=by[r.t]||[]).push(num(r.s))});
+  $('#pr-rate').innerHTML=Object.keys(by).length?hbars(Object.entries(by).map(([l,a])=>({l,v:a.reduce((s,x)=>s+x,0)/a.length,t:(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' ★'})).sort((a,b)=>b.v-a.v),5):'<div class="empty">Noch keine Testläufe.</div>';
+  const v=rs.filter(r=>r.v).length,h=rs.filter(r=>r.h).length,top=rs.filter(r=>num(r.s)>=4).length;
+  $('#pr-ready').innerHTML=hbars([{l:'vegan geprüft',v,t:v+'/'+rs.length,col:'#6F8466'},{l:'4 oder 5 Sterne',v:top,t:top+'/'+rs.length,col:'#C49A5A'},{l:'hitzefest für den Sommer',v:h,t:h+'/'+rs.length,col:'#C9707F'}],Math.max(1,rs.length))+(rs.length&&!h?'<div class="truth">Noch keine hitzefeste Sorte. Die brauchst du für Juli und August.</div>':'');
+  $('#pr-list').innerHTML=listHTML('recipes',rs,'Noch kein Testlauf. Dein erstes Probebacken bis 3. Januar gehört hier rein.')}};
+
+P.finanzen={html:()=>head('Betrieb','<em>Geld</em>','Startbudget höchstens 100 €. Zutaten für Drops kaufst du erst, wenn die Bestellungen bezahlt sind.')+`<div class="grid g4" id="fi-tiles"></div><div class="grid g2 mt"><div class="card"><h3>Ausgaben nach <em>Kategorie</em></h3><div id="fi-cat"></div></div><div class="card"><h3>Ausgaben über die <em>Zeit</em></h3><div id="fi-line"></div></div></div>${addForm('exps','Ausgabe eintragen')}<div id="fi-list"></div>`,
+ render(){const ex=list('exps').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),sp=spent();let plan=0;drops().forEach(d=>plan+=calc(d).profit);
+  $('#fi-tiles').innerHTML=tile('Ausgegeben',eur(sp).replace(',00',''),`noch ${eur(Math.max(0,100-sp))} frei`,ring(sp/100,60,sp>100?'#b3263c':'#6E1A2D'))+tile('Echter Gewinn',eur0(realProfit()),'aus Drops mit verkauften Boxen')+tile('Erwartet Saison',eur0(plan-sp),'alle Drops minus Ausgaben')+tile('Küche',({unklar:'unklar',zuhause:'zu Hause',miete:'Mietküche'})[settings().kitchen||'unklar'],'<a href="#start">ändern</a>');
+  const cats={};ex.forEach(e=>cats[e.c||'Sonstiges']=(cats[e.c||'Sonstiges']||0)+num(e.a));$('#fi-cat').innerHTML=Object.keys(cats).length?hbars(Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v,t:eur(v)}))):'<div class="empty">Noch keine Ausgaben.</div>';
+  let cum=0;const t0=ex.length?parse(ex[0].d||today()).getTime():0;$('#fi-line').innerHTML=ex.length?lineChart([{pts:ex.map(e=>[(parse(e.d||today()).getTime()-t0)/864e5,cum+=num(e.a)]),col:'#6E1A2D',lab:'Summe',dots:1}],{hl:[{y:100,col:'#C9707F',lab:'100 €'}],y:[100],xt:[[0,sdate(ex[0].d||today())]],aria:'Ausgaben kumuliert'}):'<div class="empty">Noch keine Ausgaben.</div>';
+  $('#fi-list').innerHTML=(sp===0&&(settings().kitchen||'unklar')==='unklar'?'<div class="truth" style="margin-bottom:12px">Nichts ausgeben, bevor das Amt geantwortet hat. Ausnahme: Zutaten fürs Probebacken.</div>':'')+listHTML('exps',[...ex].reverse(),'Noch keine Ausgaben eingetragen.')}};
+
+P.kapazitaet={html:()=>head('Du','Deine <em>Kapazität</em>','Dein Rahmen sind 4 bis 6 Stunden pro Woche. Im April ist Abi-Pause, im Juni weniger.')+`<div class="grid g4" id="kp-tiles"></div><div class="grid g2 mt"><div class="card"><h3>Stunden der letzten <em>8 Wochen</em></h3><div id="kp-weeks"></div><p class="fine">Grüner Bereich: 4 bis 6 Stunden.</p></div><div class="card"><h3>Wofür die Zeit <em>draufgeht</em></h3><div id="kp-area"></div></div></div>${addForm('hours','Stunden eintragen',{h:1})}<div id="kp-list"></div>`,
+ render(){const hs=list('hours').sort((a,b)=>(b.d||'').localeCompare(a.d||'')),wk=weekKey(today()),ws=[7,6,5,4,3,2,1,0].map(i=>addD(wk,-7*i)),now=hoursWeek(wk),avg=ws.slice(4).reduce((s,w)=>s+hoursWeek(w),0)/4;
+  $('#kp-tiles').innerHTML=tile('Diese Woche',`${now}<small> h</small>`,now>6?'<span class="pill w">zu viel</span>':now>=4?'<span class="pill g">im Rahmen</span>':'unter 4 h',ring(now/6,60,now>6?'#b3263c':'#6F8466'))+tile('Schnitt 4 Wochen',`${avg.toFixed(1)}<small> h</small>`)+tile('Gesamt',`${hs.reduce((s,h)=>s+num(h.h),0)}<small> h</small>`,'seit Start')+tile('Abi',(()=>{const d=days('2027-04-01');return d>0?d+'<small> Tage</small>':'jetzt'})(),'bis zur April-Pause');
+  $('#kp-weeks').innerHTML=barChart(ws.map(w=>{const v=hoursWeek(w);return {l:sdate(w),v,col:v>6?'#b3263c':'#6E1A2D'}}),{band:[{lo:4,hi:6,col:'#cfe0c8'}],max:8,val:v=>v?v+'':'',aria:'Stunden pro Woche'});
+  const ar={};hs.forEach(h=>ar[h.b||'Sonstiges']=(ar[h.b||'Sonstiges']||0)+num(h.h));$('#kp-area').innerHTML=donut(Object.entries(ar).map(([l,v],i)=>({l,v:Math.round(v*10)/10,col:PCOL[i%5]})))+(now>6?'<div class="truth"><b>Harte Wahrheit:</b> Mehr als 6 Stunden pro Woche hältst du neben dem Abi nicht lange durch. Streich etwas.</div>':'');
+  $('#kp-list').innerHTML=listHTML('hours',hs.slice(0,30),'Noch keine Stunden eingetragen.')}};
+
+P.ziele={html:()=>head('Du','Ziele für das <em>Jahr</em>','Aus deinem Businessplan. Viele Werte füllen sich automatisch aus den anderen Seiten.')+`<div class="grid g4" id="zi-tiles"></div><div class="grid g3 mt" id="zi-cards"></div>${addForm('goals','Neues Ziel')}<div id="zi-list"></div>`,
+ render(){const gs=list('goals').sort((a,b)=>(a.f||'').localeCompare(b.f||''));const avg=gs.length?gs.reduce((s,g)=>s+goalP(g),0)/gs.length:0;
+  $('#zi-tiles').innerHTML=tile('Ziele',gs.length)+tile('Erreicht',gs.filter(g=>goalP(g)>=1&&g.auto!=='budget').length+gs.filter(g=>g.auto==='budget'&&goalIst(g)<=num(g.z)&&days(g.f||today())<0).length)+tile('Fortschritt',Math.round(avg*100)+'<small> %</small>','im Schnitt',ring(avg,60));
+  $('#zi-cards').innerHTML=gs.map(g=>{const ist=goalIst(g),p=goalP(g);return `<div class="card"><div class="lbl">${g.f?'bis '+esc(fdate(g.f)):'ohne Frist'}${g.auto?' · automatisch':''}</div><h3 style="margin-top:8px">${esc(g.t)}</h3><div style="display:flex;gap:14px;align-items:center">${ring(p,76,g.auto==='budget'&&ist>num(g.z)?'#b3263c':'#6E1A2D',Math.round(p*100)+'%')}<div class="tile"><div class="v">${esc(ist)}<small> / ${esc(g.z)} ${esc(g.e||'')}</small></div></div></div></div>`}).join('');
+  $('#zi-list').innerHTML='<div class="phase"><h3>Bearbeiten</h3></div>'+listHTML('goals',gs,'Noch keine Ziele.')}};
+
+P.balance={html:()=>head('Du','Balance-<em>Score</em>','Wie gut passt das Business gerade in dein Leben? Berechnet aus Rückblick, Stunden, Überfälligem und Stimmung.')+`<div class="grid g2"><div class="card pink" id="ba-ring" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"></div><div class="card"><h3>Woraus er <em>besteht</em></h3><div id="ba-parts"></div></div></div><div class="card mt"><h3>Was du jetzt tun kannst</h3><div id="ba-tips"></div></div>`,
+ render(){const b=balance();$('#ba-ring').innerHTML=`${ring(b.score/100,160,b.score>=70?'#6F8466':b.score>=45?'#C49A5A':'#b3263c',String(b.score))}<div><div class="lbl">Dein Score</div><div class="v tile"><div class="v">${b.score>=70?'Gut im <em>Gleichgewicht</em>':b.score>=45?'Okay, aber <em>aufpassen</em>':'Zu viel <em>gerade</em>'}</div></div></div>`;
+  $('#ba-parts').innerHTML=hbars(b.parts.map(([l,v,t])=>({l,v,t:Math.round(v*100)+' %',col:v>=.7?'#6F8466':v>=.45?'#C49A5A':'#b3263c'})),1)+`<p class="fine mt">${b.parts.map(p=>esc(p[0])+': '+esc(p[2])).join(' · ')}</p>`;
+  const tips=[];b.parts.forEach(([l,v])=>{if(v<.5)tips.push({Energie:'Plan diese Woche einen Abend ohne Business.','Wenig Stress':'Streich eine Aufgabe oder schieb sie eine Woche.','Zeit im Rahmen':'Du bist über 6 Stunden. Kürze Instagram auf Stories.','Nichts überfällig':'Geh auf „Wartet auf dich“ und verschieb, was nicht zählt.',Stimmung:'Mach heute nur einen kleinen Schritt. Das reicht.'}[l])});
+  $('#ba-tips').innerHTML=tips.length?'<ul>'+tips.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'<p>Alles im grünen Bereich. Mach weiter so, nicht mehr.</p>'}};
+
+P.minuten={html:()=>head('Du','Deine <em>2 Minuten</em>','Jeden Tag ganz kurz: ein Erfolg, ein nächster Schritt. Das hält dich dran, ohne zu überfordern.')+`<div class="grid g4" id="mi-tiles"></div><div class="card mt"><h3>Stimmung der letzten <em>14 Tage</em></h3><div id="mi-chart"></div></div>${addForm('checkins','Heute eintragen',{_open:1,m:'4'})}<div id="mi-list"></div>`,
+ render(){const c=list('checkins').sort((a,b)=>(b.d||'').localeCompare(a.d||'')),ds=new Set(c.map(x=>x.d));let st=0,d=today();if(!ds.has(d))d=addD(d,-1);while(ds.has(d)){st++;d=addD(d,-1)}
+  const l14=[...Array(14)].map((_,i)=>addD(today(),i-13)),m30=c.filter(x=>days(x.d)>-30).length;
+  $('#mi-tiles').innerHTML=tile('Serie',`${st}<small> Tage</small>`,st?'am Stück':'heute anfangen')+tile('Letzte 30 Tage',m30,'Einträge',ring(m30/30,60,'#C9707F'))+tile('Heute',ds.has(today())?'erledigt':'offen','',ring(ds.has(today())?1:0,60,'#6F8466'))+tile('Stimmung',c[0]?c[0].m+'<small> / 5</small>':'–','zuletzt');
+  $('#mi-chart').innerHTML=barChart(l14.map(x=>{const e=c.find(y=>y.d===x);return {l:parse(x).getDate()+'.',v:e?num(e.m):0,col:e?(num(e.m)>=4?'#6F8466':num(e.m)>=3?'#C49A5A':'#C9707F'):'#EBDCD8'}}),{max:5,aria:'Stimmung pro Tag'});
+  $('#mi-list').innerHTML=listHTML('checkins',c.slice(0,30),'Noch kein Eintrag. Zwei Minuten, jetzt.')}};
+
+const BRAND=[['Mulled Wine','#6E1A2D','Hauptfarbe. Logo, Überschriften, Sammelkarten, Buttons.'],['Strawberry Milk','#F2C4CC','Hauptfarbe. Hintergründe, Verpackung, Story-Flächen.'],['Tiefes Weinrot','#3D0D18','Text auf hellen Flächen, dunkle Hintergründe.'],['Sahne','#FBF4F1','Ruhiger Hintergrund für Shop und Infozettel.'],['Himbeere','#C9707F','Akzente, Hervorhebungen, Sticker.'],['Kakao','#8B5A43','Cookie-Töne, Fotos, kleine Details.'],['Gold','#C49A5A','Nur sparsam: Sammelkarten-Nummer, Belohnung.']];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const cmyk=h=>{const [r,g,b]=rgb(h).map(x=>x/255),k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];return [r,g,b].map(x=>Math.round((1-x-k)/(1-k)*100)).concat(Math.round(k*100))};
+const lum=h=>{const a=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+P.marke={html:()=>head('Du','Marken-<em>Kit</em>','Deine zwei Hauptfarben, die passenden Begleitfarben, Schriften und wie alles zusammen aussieht.')+`<div class="check"><span>derrigs delicacies</span></div>
+ <div class="grid g2 mt" id="br-main"></div>
+ <h3 class="mt2">Passende <em>Begleitfarben</em></h3><div class="minis" id="br-minis"></div>
+ <div class="grid g2 mt2"><div class="card"><h3>Verteilung <em>60 · 30 · 10</em></h3><div class="ratio"><div style="flex:60;background:#F2C4CC;color:#3D0D18">60 % Strawberry Milk</div><div style="flex:30;background:#6E1A2D;color:#F2C4CC">30 %</div><div style="flex:10;background:#C49A5A;color:#3D0D18">10</div></div><p class="fine mt">Strawberry Milk als Fläche, Mulled Wine für Schrift und Logo, Akzente (Himbeere, Gold) ganz sparsam.</p></div>
+ <div class="card"><h3>Lesbarkeit</h3><div id="mk-contrast"></div></div></div>
+ <div class="grid g2 mt"><div class="card"><div class="lbl">Überschriften</div><p style="font-family:var(--serif);font-size:40px;line-height:1.05;margin:8px 0">Fraunces, <em style="color:var(--wine)">kursiv für Akzente</em></p><div class="lbl mt">Fließtext</div><p style="margin-top:6px">DM Sans für alles, was man lesen muss: Shop, Infozettel, Captions. Klar und freundlich.</p><p class="fine">Regel: Ein kursives Wort pro Überschrift, nie mehr.</p></div>
+ <div class="card"><h3>Tonalität</h3><div class="bars">${[['Ehrlich','Wir zeigen auch Fehlversuche.'],['Nahbar','Du statt Sie, wie eine Freundin.'],['Verspielt-elegant','Kleine Wortspiele, nie albern.'],['Knapp','Kurze Sätze, keine Werbesprache.']].map(([a,b])=>`<div><b>${a}</b><div class="fine">${b}</div></div>`).join('')}</div>
+ <div class="grid g2 mt"><div class="truth good"><b>So:</b> „Drop #1 ist da. 8 Boxen, dann ist Schluss.“</div><div class="truth"><b>Nicht so:</b> „Die besten Cookies der Welt!!! Jetzt zuschlagen!!!“</div></div></div></div>
+ <h3 class="mt2">Logo-<em>Varianten</em></h3><div class="grid g4">${[['#6E1A2D','#F2C4CC'],['#F2C4CC','#6E1A2D'],['#FBF4F1','#6E1A2D'],['#3D0D18','#F2C4CC']].map(([b,c])=>`<div class="logo" style="background:${b};color:${c};border:1px solid var(--line)"><div><b>derrigs</b><i>delicacies</i></div></div>`).join('')}</div>
+ <div class="grid g4 mt"><div class="logo" style="background:#fff;border:1px solid var(--line)"><div class="mono" style="background:#6E1A2D;color:#F2C4CC">dd</div></div><div class="logo" style="background:#fff;border:1px solid var(--line)"><div class="mono" style="background:#F2C4CC;color:#6E1A2D">dd</div></div></div>
+ <h3 class="mt2">So sieht es <em>angewendet</em> aus</h3><div class="grid g3"><div class="card" style="display:grid;place-items:center"><div class="cardmock"><span style="font-size:12px;letter-spacing:.14em">SAMMELKARTE</span><b>#1</b><span style="font-family:var(--serif);font-style:italic">derrigs delicacies</span></div><p class="fine mt">Sammelkarte: Mulled Wine mit Strawberry-Milk-Rand, Nummer groß.</p></div>
+ <div class="igm" style="background:#F2C4CC;color:#6E1A2D"><span class="lbl" style="color:#6E1A2D">Drop #1</span><b>Ab Sonntag. <em>8 Boxen.</em> Dann ist Schluss.</b></div>
+ <div class="igm" style="background:#6E1A2D;color:#F2C4CC"><span class="lbl" style="color:#F2C4CC">Abstimmung</span><b>Zimt oder <em>Kaffee-Walnuss?</em></b></div></div>
+ <div class="phase"><h3>Farben <em>bearbeiten</em></h3><small>Namen, HEX-Werte und Verwendung kannst du selbst ändern.</small></div>${addForm('colors','Farbe hinzufügen')}<div id="br-list"></div>
+ <div class="card mt"><h3>Bildstil</h3><div class="grid g4">${[['Licht','Tageslicht, seitlich, keine harten Schatten.'],['Hintergrund','Strawberry-Milk-Karton oder Sahne, weinroter Stoff als Akzent.'],['Motive','Nahaufnahmen von Bruchkanten, Hände, echte Küche.'],['Vermeiden','Blitz, kühle Blautöne, vollgestellte Hintergründe.']].map(([a,b])=>`<div><b>${a}</b><p class="fine" style="margin-top:4px">${b}</p></div>`).join('')}</div></div>`,
+ render(){const cs=list('colors').filter(c=>/^#[0-9a-f]{6}$/i.test(c.h||'')).sort((a,b)=>num(a.o)-num(b.o)),fg=h=>lum(h)>.35?'#3D0D18':'#F2C4CC';
+  $('#br-main').innerHTML=cs.slice(0,2).map(c=>`<div class="sw" style="background:${c.h};color:${fg(c.h)}"><div><h3>${esc(c.t)}</h3><p style="margin:6px 0 0;opacity:.85">${esc(c.u||'')}</p></div><dl><div><dt>HEX</dt><dd>${esc(c.h.toUpperCase())}</dd></div><div><dt>RGB</dt><dd>${rgb(c.h).join(' ')}</dd></div><div><dt>CMYK</dt><dd>${cmyk(c.h).join(', ')}</dd></div></dl><div><button class="sm" data-copy="${esc(c.h)}">HEX kopieren</button></div></div>`).join('');
+  $('#br-minis').innerHTML=cs.slice(2).map(c=>`<div class="mini"><div style="background:${c.h}"></div><p><b>${esc(c.t)}</b><br>${esc(c.h.toUpperCase())} · RGB ${rgb(c.h).join(' ')}<br><span class="fine">${esc(c.u||'')}</span></p><p style="padding-top:0"><button class="sm" data-copy="${esc(c.h)}">Kopieren</button></p></div>`).join('');
+  $('#br-list').innerHTML=listHTML('colors',list('colors').sort((a,b)=>num(a.o)-num(b.o)),'Keine Farben.');
+  $('#mk-contrast').innerHTML=hbars([['Mulled Wine auf Strawberry Milk','#6E1A2D','#F2C4CC'],['Tiefes Weinrot auf Sahne','#3D0D18','#FBF4F1'],['Strawberry Milk auf Mulled Wine','#F2C4CC','#6E1A2D'],['Himbeere auf Sahne','#C9707F','#FBF4F1']].map(([l,a,b])=>{const c=contrast(a,b);return {l,v:c,t:c.toFixed(1)+' : 1 '+(c>=4.5?'gut lesbar':'nur für große Schrift'),col:c>=4.5?'#6F8466':'#C49A5A'}}),10)}};
+
+P.bibliothek={html:()=>head('Du','<em>Bibliothek</em>','Antworten vom Amt, Links zu Dateien, freie Notizen und deine Sicherung.')+`<div class="grid g2"><div class="card"><h3>Anruf bei der <em>Lebensmittelüberwachung</em></h3><p class="fine">Antworten direkt beim Telefonat mitschreiben.</p><div class="grid" id="bi-amt"></div></div><div class="card"><h3>Sicherung</h3><p class="fine">Deine Einträge liegen nur auf diesem Gerät. Lade einmal pro Woche eine Sicherung herunter.</p><div class="seg"><button type="button" class="main" id="bkDown">Sicherung herunterladen</button><label style="display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;min-height:46px;cursor:pointer;color:var(--ink);font-weight:700;background:#fff">Sicherung laden<input type="file" id="bkUp" accept=".json,application/json" style="display:none"></label></div><div id="bi-bk" class="mt"></div></div></div>
+ <div class="card mt"><h3>Notizen</h3><textarea id="freeNote" style="min-height:160px" placeholder="Ideen, Gedanken, alles was nirgends reinpasst …"></textarea></div>
+ <div class="phase"><h3>Links und Dateien</h3><small>Dateien in Google Drive oder iCloud ablegen, Link hier speichern.</small></div>${addForm('links','Link speichern')}<div id="bi-links"></div>`,
+ init(){$('#bi-amt').addEventListener('change',e=>{const i=+e.target.dataset.ai;const am=(settings().amt||[]).slice();while(am.length<5)am.push('');am[i]=e.target.value;setSettings({amt:am});toast('Antwort gespeichert')});
+  $('#freeNote').addEventListener('change',e=>{setSettings({note:e.target.value});toast('Notiz gespeichert')});
+  $('#bkDown').onclick=()=>{const b=new Blob([JSON.stringify(Object.fromEntries(COLS.map(c=>[c,[...S[c]]])),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='derrigs-sicherung-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setSettings({lastBackup:today()})};
+  $('#bkUp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());COLS.forEach(c=>{S[c]=new Map(o[c]||[])});saveLocal();renderActive();toast('Sicherung geladen')}catch(err){toast('Datei konnte nicht gelesen werden.')}e.target.value=''}},
+ render(){const st=settings(),am=st.amt||[];$('#bi-amt').innerHTML=QS.map((q,i)=>`<label style="color:var(--ink);font-weight:500">${i+1}. ${esc(q)}<textarea data-ai="${i}" placeholder="Antwort …">${esc(am[i]||'')}</textarea></label>`).join('');
+  $('#freeNote').value=st.note||'';const ago=st.lastBackup?-days(st.lastBackup):null;
+  $('#bi-bk').innerHTML=`<div style="display:flex;gap:14px;align-items:center">${ring(ago==null?0:clamp(1-ago/7),60,ago!=null&&ago<=7?'#6F8466':'#b3263c')}<div>${ago==null?'Noch keine Sicherung.':ago===0?'Heute gesichert.':`Letzte Sicherung vor ${ago} Tagen.`}</div></div>${ago==null||ago>7?'<div class="truth">Sichere jetzt. Wenn das Handy kaputtgeht, ist sonst alles weg.</div>':''}`;
+  $('#bi-links').innerHTML=listHTML('links',list('links').sort((a,b)=>(a.c||'').localeCompare(b.c||'')),'Noch nichts abgelegt.')}};
+
+/* ---------- Aufbau und Navigation ---------- */
+const ICON={start:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',woche:'<path d="M4 6h16M4 12h10M4 18h7"/>',content:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+function navHTML(){const wa=list('tasks').filter(t=>!t.done&&t.d&&days(t.d)<0).length+list('posts').filter(p=>!p.done&&p.d&&days(p.d)<0).length,wk=weekKey(today()),wo=list('tasks').filter(t=>!t.done&&t.d&&weekKey(t.d)===wk).length;const bd={wartet:wa,woche:wo};
+ return NAV.map(([g,ps])=>`<div class="navg"><span class="lbl">${g}</span>${ps.map(([k,l])=>`<a href="#${k}" data-t="${k}">${l}${bd[k]?`<span class="bd">${bd[k]}</span>`:''}</a>`).join('')}</div>`).join('')}
+$('#main').innerHTML=VIEWS.map(v=>`<section data-v="${v}">${P[v].html()}</section>`).join('');
+VIEWS.forEach(v=>P[v].init&&P[v].init());
+$('#tabbar').innerHTML=[['start','Übersicht'],['kalender','Kalender'],['woche','Woche'],['content','Content']].map(([k,l])=>`<a href="#${k}" data-t="${k}">${svgI(k)}${l}</a>`).join('')+`<button type="button" id="menuBtn">${svgI('menu')}Menü</button>`;
+$('#menuBtn').onclick=()=>$('#sheet').classList.add('open');$('#sheetX').onclick=()=>$('#sheet').classList.remove('open');
+$('#st-hero').addEventListener('click',e=>{const id=e.target.dataset.done;if(id){put('tasks',id,Object.assign({},S.tasks.get(id),{done:true}));toast('Erledigt. Weiter so.')}});
+$('#kitchen').onclick=e=>{const k=e.target.dataset.k;if(k)setSettings({kitchen:k})};
+const pend=new Set();
+function renderActive(){const a=document.activeElement;const nav=()=>{$('#sideNav').innerHTML=navHTML();$('#sheetNav').innerHTML=navHTML();markNav()};
+ if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!a.closest('form.add')&&a.type!=='checkbox'&&a.type!=='search'){pend.add(ACTIVE);return}
+ try{P[ACTIVE].render()}catch(e){console.error(e);$('#saveState').textContent='Fehler: '+e.message;$('#saveState2').textContent='Fehler: '+e.message}nav()}
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(pend.size&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){pend.clear();renderActive()}},60));
+function markNav(){$$('#sideNav a,#sheetNav a,#tabbar a').forEach(a=>a.dataset.t===ACTIVE?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const mb=$('#menuBtn');if(['start','kalender','woche','content'].includes(ACTIVE))mb.removeAttribute('aria-current');else mb.setAttribute('aria-current','page')}
+function route(){ACTIVE=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';$$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===ACTIVE));$('#sheet').classList.remove('open');renderActive()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-route();setSaveState();renderAll();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+route();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-}catch(e){var x=document.getElementById('saveState');if(x)x.textContent='Fehler: '+(e&&e.message||e);var y=document.getElementById('saveState2');if(y)y.textContent='Fehler: '+(e&&e.message||e);var s=document.querySelector('section[data-v]');if(s)s.classList.add('on');console.error(e)}
+}catch(e){var x=document.getElementById('saveState');if(x)x.textContent='Fehler: '+(e&&e.message||e);var y=document.getElementById('saveState2');if(y)y.textContent='Fehler: '+(e&&e.message||e);console.error(e)}
 </script>
 </body>
 </html>
