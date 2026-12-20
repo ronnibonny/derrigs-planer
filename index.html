@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a2a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<title>Planer derrigs delicacies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#24170f;--mute:#6e5a4d;--line:#eadfd6;--card:#fbf7f4;--cocoa:#4a2a1a;--pink:#ffd6de;--onp:#4a1f2a;--ok:#2f7a4b;--onc:#fff3ea;--acc:#e5482f;--barc:#4a2a1a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16100c;--ink:#f3ebe3;--mute:#b9a798;--line:#3a2b22;--card:#211812;--cocoa:#2b1810;--pink:#5b2b37;--onp:#ffe4ea;--ok:#7fd39d;--barc:#d9a27f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16100c;--ink:#f3ebe3;--mute:#b9a798;--line:#3a2b22;--card:#211812;--cocoa:#2b1810;--pink:#5b2b37;--onp:#ffe4ea;--ok:#7fd39d;--barc:#d9a27f}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px}
+.scroll{overflow-x:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:600;background:var(--pink);color:var(--onp)}
+button.main{background:var(--acc);color:#fff}
+button.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button.small{min-height:36px;padding:4px 10px;font-size:14px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:500}
+label input,label select,label textarea{margin-top:4px;color:var(--ink)}
+header{background:var(--cocoa);color:var(--onc);padding:calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.brand h1{font-size:clamp(30px,6vw,48px);letter-spacing:-.5px}
+.brand small{opacity:.8;font-size:14px}
+#sync{font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;color:var(--onc);opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:28px 16px 100px}
+section[data-v]{display:none}
+section[data-v].on{display:block}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.hero{background:var(--pink);color:var(--onp);border:0;border-radius:20px;padding:20px}
+.hero .k{font-size:14px;font-weight:600;opacity:.8}
+.hero .t{font-family:Rubik,sans-serif;font-size:clamp(24px,4.5vw,36px);line-height:1.1;margin:6px 0 10px}
+.hero .meta{font-size:15px;margin-bottom:14px}
+.stat .n{font-family:Rubik,sans-serif;font-size:34px;line-height:1}
+.stat .l{font-size:14px;color:var(--mute);margin-top:4px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--cocoa)}
+:root .bar i{background:var(--barc)}
+.bar i.warn{background:var(--acc)}
+.truth{border-left:5px solid var(--acc);padding:12px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:14px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--cocoa);color:var(--onc);border-color:var(--cocoa)}
+.tl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-top:10px;position:relative}
+.tl div{background:var(--line);border-radius:8px;padding:8px 2px;text-align:center;font-size:13px;min-height:68px}
+.tl div.d{background:var(--cocoa);color:var(--onc)}
+.tl div.p{background:var(--pink);color:var(--onp)}
+.tl div.now{outline:3px solid var(--acc);outline-offset:-3px}
+.tl b{display:block;font-size:13px}
+.tl span{font-size:12px;display:block;margin-top:4px}
+.phase{margin:22px 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.phase h3{margin:0}
+.phase small{color:var(--mute)}
+ul.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+ul.list>li{border-top:1px solid var(--line);background:var(--bg)}
+ul.list>li:first-child{border-top:0}
+.row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px}
+.row .chk{flex:none;width:28px;height:28px;margin:6px 0 0;accent-color:var(--cocoa);min-height:0}
+.row .txt{flex:1;padding-top:4px}
+.row .tt{font-weight:500}
+li.done .tt{text-decoration:line-through;color:var(--mute)}
+.row .sub{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--pink);color:var(--onp)}
+.tag.crit{background:var(--acc);color:#fff}
+.late{color:var(--acc);font-weight:600}
+.row .more{flex:none;background:transparent;color:var(--mute);min-height:40px;padding:4px 10px;border:1.5px solid var(--line)}
+.edit{padding:0 12px 14px 50px;display:grid;gap:10px}
+.edit .btns{display:flex;gap:8px;flex-wrap:wrap}
+.note{white-space:pre-wrap;font-size:14px;color:var(--mute);margin-top:4px}
+form.add{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end;margin:12px 0}
+form.add .wide{grid-column:1/-1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--cocoa);color:var(--onc);border-color:var(--cocoa)}
+.calc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.big{font-family:Rubik,sans-serif;font-size:clamp(34px,6vw,52px);line-height:1}
+.pos{color:var(--ok)}.neg{color:var(--acc)}
+svg{display:block;width:100%}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:15px}
+td.r,th.r{text-align:right}
+.fine{font-size:13px;color:var(--mute)}
+.qa{display:grid;gap:12px;margin-top:8px}
+.qa label{color:var(--ink);font-weight:600}
+.empty{padding:16px;color:var(--mute);text-align:center}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9}
+@media(max-width:700px){
+ nav{position:fixed;bottom:0;left:0;right:0;background:var(--cocoa);margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;justify-content:space-between;gap:2px}
+ nav a{flex:1;border-radius:10px;padding:10px 2px;text-align:center;font-size:13px}
+ header{padding-bottom:16px}
+ .edit{padding-left:12px}
+ .tl div{font-size:12px;min-height:60px}
+ .tl span{font-size:11px}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand"><h1>derrigs delicacies</h1><small>Planer für die erste Saison, Feb bis Aug 2027 · <span id="sync">lädt …</span></small></div>
+  <nav aria-label="Bereiche">
+   <a href="#start" data-t="start">Übersicht</a>
+   <a href="#aufgaben" data-t="aufgaben">Aufgaben</a>
+   <a href="#kalkulation" data-t="kalkulation">Kalkulation</a>
+   <a href="#instagram" data-t="instagram">Instagram</a>
+   <a href="#ablage" data-t="ablage">Ablage</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section data-v="start">
+ <div class="grid g2">
+  <div class="hero" id="next"><div class="k">Dein nächster Schritt</div><div class="t">Lädt …</div></div>
+  <div class="grid g4" id="stats"></div>
+ </div>
+
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card">
+   <h3>Wo wird gebacken?</h3>
+   <p class="fine">Trag hier ein, was die Lebensmittelüberwachung sagt. Davon hängt alles ab.</p>
+   <div class="seg" id="kitchen">
+    <button data-k="unklar">Noch unklar</button>
+    <button data-k="zuhause">Zuhause erlaubt</button>
+    <button data-k="miete">Nur Mietküche</button>
+   </div>
+   <div id="kitchenText"></div>
+  </div>
+  <div class="card">
+   <h3>Saison auf einen Blick</h3>
+   <div class="tl" id="tl"></div>
+   <p class="fine" style="margin-top:8px">Braun: Drop · Rosa: Vorbereitung oder Pause · roter Rahmen: jetzt</p>
+  </div>
+ </div>
+
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card">
+   <h3>Fällig in den nächsten 7 Tagen</h3>
+   <ul class="list" id="week"></ul>
+  </div>
+  <div class="card">
+   <h3>Anruf bei der Lebensmittelüberwachung Dresden</h3>
+   <p class="fine">Antworten direkt beim Telefonat mitschreiben. Wird automatisch gespeichert.</p>
+   <div class="qa" id="amt"></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="aufgaben">
+ <h2>Aufgaben</h2>
+ <p>In der Reihenfolge, in der sie dran sind. Rot markiert: Ohne das geht nichts weiter.</p>
+ <div class="chips" id="tfilter">
+  <button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="done">Erledigt</button>
+ </div>
+ <form class="add" id="addTask">
+  <label class="wide">Neue Aufgabe<input id="nt-t" required placeholder="z. B. Haftpflicht-Angebot von X anfragen"></label>
+  <label>Termin<input id="nt-d" type="date"></label>
+  <label>Phase<select id="nt-p"></select></label>
+  <button class="main">Hinzufügen</button>
+ </form>
+ <div id="tasks"></div>
+</section>
+
+<section data-v="kalkulation">
+ <h2>Kalkulation pro Drop</h2>
+ <p>Alle Zahlen sind änderbar und werden pro Drop gespeichert. Ersetze die Annahmen durch echte Preise, sobald du sie hast.</p>
+ <div class="chips" id="dropChips"></div>
+ <div class="grid g2" style="margin-top:12px">
+  <div class="card">
+   <h3 id="dTitle">Drop</h3>
+   <div class="calc" id="calcForm"></div>
+   <div class="seg" id="dKitchen" style="margin-top:12px">
+    <button data-k="home">Küche zu Hause</button><button data-k="rent">Mietküche</button>
+   </div>
+  </div>
+  <div class="card" id="calcOut"></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Gewinn je nach verkauften Boxen</h3>
+  <svg id="chart" height="260" role="img" aria-label="Gewinn nach Anzahl Boxen, Zuhause und Mietküche"></svg>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card">
+   <h3>Details zu diesem Drop</h3>
+   <div class="grid" id="dDetails"></div>
+  </div>
+  <div class="card">
+   <h3>Saison gesamt</h3>
+   <div id="season"></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="instagram">
+ <h2>Instagram-Plan Januar</h2>
+ <p>3 Posts pro Woche, Montag, Mittwoch und Freitag. Ziel bis Februar: 150 Follower aus Dresden und deinem Umfeld.</p>
+ <div class="truth" id="igTruth"></div>
+ <form class="add" id="addPost">
+  <label>Datum<input id="np-d" type="date" required></label>
+  <label>Format<select id="np-f"><option>Story</option><option>Reel</option><option>Post</option><option>Karussell</option><option>Umfrage</option></select></label>
+  <label class="wide">Idee<input id="np-t" required placeholder="Worum geht es?"></label>
+  <button class="main">Post hinzufügen</button>
+ </form>
+ <div id="posts"></div>
+</section>
+
+<section data-v="ablage">
+ <h2>Ablage</h2>
+ <p>Dateien, Links, Kennzahlen und Ausgaben an einem Ort.</p>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Dateien und Links</h3>
+   <form class="add" id="addLink">
+    <label class="wide">Titel<input id="nl-t" required placeholder="z. B. Merkblatt Gewerbe Dresden"></label>
+    <label>Link<input id="nl-u" type="url" placeholder="https://…"></label>
+    <p class="fine wide" style="margin:0">Dateien (PDFs, Fotos) am besten in Google Drive oder iCloud ablegen und hier den Freigabe-Link speichern.</p>
+    <label>Kategorie<select id="nl-c"><option>Amt und Recht</option><option>Rezepte</option><option>Verpackung</option><option>Shop</option><option>Partner</option><option>Fotos</option><option>Sonstiges</option></select></label>
+    <button class="main">Speichern</button>
+   </form>
+   <ul class="list" id="links"></ul>
+  </div>
+  <div class="card">
+   <h3>Budget: höchstens 100 €</h3>
+   <div id="budget"></div>
+   <form class="add" id="addExp">
+    <label class="wide">Wofür<input id="ne-t" required placeholder="z. B. Zutaten Probebacken"></label>
+    <label>Betrag in €<input id="ne-a" type="number" step="0.01" min="0" required inputmode="decimal"></label>
+    <label>Datum<input id="ne-d" type="date"></label>
+    <button class="main">Ausgabe eintragen</button>
+   </form>
+   <ul class="list" id="exps"></ul>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Kennzahlen</h3>
+  <p class="fine">Einmal pro Woche eintragen, am besten sonntags. So siehst du, ob die Reichweite wächst.</p>
+  <form class="add" id="addKpi">
+   <label>Datum<input id="nk-d" type="date" required></label>
+   <label>Follower<input id="nk-f" type="number" min="0" inputmode="numeric"></label>
+   <label>Warteliste<input id="nk-w" type="number" min="0" inputmode="numeric"></label>
+   <label>Notiz<input id="nk-n" placeholder="optional"></label>
+   <button class="main">Eintragen</button>
+  </form>
+  <div id="kpis"></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Sicherung</h3>
+  <p class="fine">Alles wird nur in diesem Browser auf diesem Gerät gespeichert. Lade einmal pro Woche eine Sicherung herunter. Damit kannst du deine Daten auch auf ein anderes Gerät mitnehmen.</p>
+  <div class="seg"><button type="button" id="bkDown">Sicherung herunterladen</button><label class="ghost" style="display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600">Sicherung laden<input type="file" id="bkUp" accept=".json,application/json" style="display:none"></label></div>
+ </div>
+</section>
+
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+try{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const fdate=s=>{if(!s)return '';const d=parse(s);return WD[d.getDay()]+', '+d.getDate()+'. '+MO[d.getMonth()]+(d.getFullYear()!==2027?' '+d.getFullYear():'')};
+const days=s=>Math.round((parse(s)-parse(today()))/864e5);
+const eur=n=>(isFinite(n)?n:0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur0=n=>(n>0?'+':'')+Math.round(n).toLocaleString('de-DE')+' €';
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+
+const PHASES=[
+ ['dez','Bis 3. Januar: Start vorbereiten'],
+ ['gate','Bis 8. Januar: Die eine Frage klären'],
+ ['jan1','4. bis 17. Januar: Testen'],
+ ['jan2','18. bis 31. Januar: Reichweite und Shop'],
+ ['feb','1. bis 14. Februar: Offiziell werden'],
+ ['drop1','Drop #1'],
+ ['saison','März bis August: Die Saison'],
+ ['entsch','Offene Entscheidungen'],
+ ['sonst','Sonstiges']];
+const QS=['Darf ich Cookies für den Versandhandel in meiner Küche zu Hause herstellen? Welche Voraussetzungen gelten?',
+ 'Wie registriere ich mich als Lebensmittelbetrieb, und wie lange dauert das?',
+ 'Brauche ich eine Belehrung nach dem Infektionsschutzgesetz oder eine Hygieneschulung?',
+ 'Muss ich beim Online-Versand eine Nährwerttabelle angeben?',
+ 'Wie lege ich das Mindesthaltbarkeitsdatum fest?'];
+const DEF={boxes:6,price:23,ship:5.5,cpb:6,ing:0.75,pack:2.5,fee:4,dhl:5.19,fix:20,rent:105,kitchen:'home',sold:0};
+const FIELDS=[['boxes','Geplante Boxen',1],['sold','Verkauft (danach)',1],['price','Preis pro Box €',.5],['ship','Versandpauschale €',.1],['cpb','Cookies pro Box',1],['ing','Zutaten pro Cookie €',.05],['pack','Verpackung pro Box €',.1],['fee','Zahlungsgebühr %',.1],['dhl','DHL Päckchen €',.01],['fix','Fixkosten pro Monat €',1],['rent','Mietküche pro Backtag €',5]];
+
+const COLS=['tasks','drops','posts','links','kpis','exps','settings'];
+const S={};COLS.forEach(c=>S[c]=new Map());
+let db=null,assets=null,mode='wait',loaded=new Set();
+const chains={};
+function put(col,id,data){
+ if(mode==='local'){S[col].set(id,data);saveLocal();renderAll();return Promise.resolve()}
+ if(!db){toast('Noch nicht verbunden. Bitte kurz warten.');return Promise.resolve()}
+ const k=col+'/'+id;
+ chains[k]=(chains[k]||Promise.resolve()).then(()=>db.doc(k).set(data)).catch(e=>{toast(e?.code==='quota_exceeded'?'Speicher voll: '+e.message:'Konnte nicht speichern. Bitte nochmal versuchen.')});
+ return chains[k];
+}
+function del(col,id){
+ if(mode==='local'){S[col].delete(id);saveLocal();renderAll();return}
+ db?.doc(col+'/'+id).delete().catch(()=>toast('Löschen hat nicht geklappt.'));
+}
+function saveLocal(){try{localStorage.setItem('dd-planer',JSON.stringify(Object.fromEntries(COLS.map(c=>[c,[...S[c]]]))))}catch{}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem('dd-planer')||'{}');COLS.forEach(c=>(o[c]||[]).forEach(([k,v])=>S[c].set(k,v)))}catch{}}
+const list=c=>[...S[c]].map(([id,v])=>({id,...v}));
+const settings=()=>S.settings.get('main')||{};
+function setSettings(patch){put('settings','main',{...settings(),...patch})}
+
+/* ---------- Rendering with focus protection ---------- */
+let pending=new Set();
+function guarded(sec,fn){
+ const el=$('section[data-v="'+sec+'"]');const a=document.activeElement;
+ if(a&&el.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!a.closest('form.add')){pending.add(fn);return}
+ fn();
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending.size&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){const f=[...pending];pending.clear();f.forEach(x=>x())}},50));
+function renderAll(){guarded('start',renderStart);guarded('aufgaben',renderTasks);guarded('kalkulation',renderCalc);guarded('instagram',renderPosts);guarded('ablage',renderAblage)}
+
+/* ---------- Tasks ---------- */
+const sortTasks=a=>a.sort((x,y)=>(x.d||'9999').localeCompare(y.d||'9999')||(x.o||0)-(y.o||0));
+let tf='open';const openRows=new Set();
+function taskRow(t,col='tasks'){
+ const late=!t.done&&t.d&&days(t.d)<0, dd=t.d?days(t.d):null;
+ const when=t.d?(late?'<span class="late">überfällig · '+esc(fdate(t.d))+'</span>':(dd===0?'<b>heute</b>':dd===1?'morgen':esc(fdate(t.d)))):'ohne Termin';
+ const open=openRows.has(t.id);
+ return `<li class="${t.done?'done':''}" data-id="${esc(t.id)}" data-col="${col}">
+ <div class="row"><input type="checkbox" class="chk" aria-label="Erledigt" ${t.done?'checked':''}>
+ <div class="txt"><div class="tt">${esc(t.t)}</div><div class="sub">${when}${t.crit?' <span class="tag crit">entscheidend</span>':''}${t.f?' <span class="tag">'+esc(t.f)+'</span>':''}</div>${t.n&&!open?'<div class="note">'+esc(t.n)+'</div>':''}</div>
+ <button class="more" aria-expanded="${open}">${open?'Fertig':'Bearbeiten'}</button></div>
+ ${open?`<div class="edit">
+  <label>Titel<input data-k="t" value="${esc(t.t)}"></label>
+  <label>Termin<input type="date" data-k="d" value="${esc(t.d||'')}"></label>
+  ${col==='tasks'?`<label>Phase<select data-k="p">${PHASES.map(([k,l])=>`<option value="${k}" ${t.p===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+  <label><input type="checkbox" data-k="crit" style="width:auto;min-height:0" ${t.crit?'checked':''}> entscheidend (ohne das geht nichts weiter)</label>`:`<label>Format<select data-k="f">${['Story','Reel','Post','Karussell','Umfrage'].map(f=>`<option ${t.f===f?'selected':''}>${f}</option>`).join('')}</select></label>`}
+  <label>Notiz<textarea data-k="n">${esc(t.n||'')}</textarea></label>
+  <div class="btns"><button type="button" class="ghost small" data-del>Löschen</button></div></div>`:''}
+ </li>`;
+}
+function bindList(root){
+ root.onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const id=li.dataset.id,col=li.dataset.col;
+  if(e.target.classList.contains('more')){openRows.has(id)?openRows.delete(id):openRows.add(id);renderAll();return}
+  if(e.target.hasAttribute('data-del')){if(li.dataset.confirm){openRows.delete(id);del(col,id)}else{li.dataset.confirm=1;e.target.textContent='Wirklich löschen?'}}};
+ root.onchange=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const id=li.dataset.id,col=li.dataset.col;const cur=S[col].get(id);if(!cur)return;
+  if(e.target.classList.contains('chk')){put(col,id,{...cur,done:e.target.checked});if(e.target.checked)toast('Erledigt. Gut gemacht.');return}
+  const k=e.target.dataset.k;if(!k)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;put(col,id,{...cur,[k]:v})};
+}
+function renderTasks(){
+ $$('#tfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===tf));
+ const all=sortTasks(list('tasks'));const show=all.filter(t=>tf==='all'||(tf==='done'?t.done:!t.done));
+ if(!all.length){$('#tasks').innerHTML='<div class="empty">'+(loaded.has('tasks')?'Noch keine Aufgaben. Leg oben die erste an.':'Aufgaben werden geladen …')+'</div>';return}
+ $('#tasks').innerHTML=PHASES.map(([k,l])=>{const ph=show.filter(t=>(PHASES.some(p=>p[0]===t.p)?t.p:'sonst')===k);if(!ph.length)return '';
+  const tot=all.filter(t=>t.p===k),dn=tot.filter(t=>t.done).length;
+  return `<div class="phase"><h3>${esc(l)}</h3><small>${dn} von ${tot.length} erledigt</small></div><ul class="list">${ph.map(t=>taskRow(t)).join('')}</ul>`}).join('')||'<div class="empty">Nichts in dieser Ansicht.</div>';
+}
+
+/* ---------- Overview ---------- */
+function renderStart(){
+ const tasks=sortTasks(list('tasks')),open=tasks.filter(t=>!t.done);
+ const st=settings();
+ const nx=open.find(t=>t.crit)&&(st.kitchen||'unklar')==='unklar'?open.find(t=>t.crit):open[0];
+ $('#next').innerHTML=nx?`<div class="k">Dein nächster Schritt</div><div class="t">${esc(nx.t)}</div><div class="meta">${nx.d?(days(nx.d)<0?'Überfällig seit '+esc(fdate(nx.d)):'Bis '+esc(fdate(nx.d))):''}${nx.n?'<br>'+esc(nx.n):''}</div><button class="main" id="nxDone">Erledigt</button> <a href="#aufgaben" style="margin-left:10px;font-weight:600">Alle Aufgaben</a>`
+  :`<div class="k">Dein nächster Schritt</div><div class="t">${loaded.has('tasks')?(tasks.length?'Alles erledigt. Stark.':'Leg deine erste Aufgabe an.'):'Lädt …'}</div>`;
+ const b=$('#nxDone');if(b)b.onclick=()=>{put('tasks',nx.id,{...S.tasks.get(nx.id),done:true});toast('Erledigt. Weiter geht’s.')};
+ const dn=tasks.length-open.length,pct=tasks.length?Math.round(dn/tasks.length*100):0;
+ const d1=list('drops').sort((a,b)=>(a.n||0)-(b.n||0)).find(d=>(d.d||'')>=today());
+ const spent=list('exps').reduce((s,e)=>s+num(e.a),0);
+ const k=list('kpis').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),fol=k.length?num(k[k.length-1].f):0;
+ const late=open.filter(t=>t.d&&days(t.d)<0).length;
+ $('#stats').innerHTML=[
+  `<div class="card stat"><div class="n">${dn}/${tasks.length}</div><div class="l">Aufgaben erledigt${late?' · <span class="late">'+late+' überfällig</span>':''}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`,
+  `<div class="card stat"><div class="n">${d1?days(d1.d):'–'}</div><div class="l">Tage bis ${d1?esc(d1.name||'Drop #'+d1.n):'zum nächsten Drop'}</div></div>`,
+  `<div class="card stat"><div class="n">${eur(spent).replace(',00','')}</div><div class="l">von 100 € Budget ausgegeben</div><div class="bar"><i class="${spent>100?'warn':''}" style="width:${Math.min(100,spent)}%"></i></div></div>`,
+  `<div class="card stat"><div class="n">${fol}</div><div class="l">Follower · Ziel 150</div><div class="bar"><i style="width:${Math.min(100,fol/150*100)}%"></i></div></div>`].join('');
+ const kc=st.kitchen||'unklar';
+ $$('#kitchen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===kc));
+ $('#kitchenText').innerHTML={
+  unklar:'<div class="truth"><b>Harte Wahrheit:</b> Solange das offen ist, gibst du kein Geld aus. Ruf bis 8. Januar an. Alles andere wartet.</div>',
+  zuhause:'<div class="truth" style="border-color:var(--ok)"><b>Gute Nachricht:</b> Ab etwa 2 Boxen pro Drop machst du Gewinn. Jetzt zählt nur noch Reichweite.</div>',
+  miete:'<div class="truth"><b>Harte Wahrheit:</b> Mit 105 € pro Backtag brauchst du etwa 9 Boxen pro Drop, nur um bei null zu landen. Mit 6 bis 8 Boxen machst du Verlust. Such eine Küche unter 50 € pro Backtag (Café nach Ladenschluss, Verein, Gemeinde) oder starte erst, wenn Vorbestellungen den Backtag decken.</div>'}[kc];
+ const months=[['Dez',2026,11],['Jan',2027,0],['Feb',2027,1],['Mär',2027,2],['Apr',2027,3],['Mai',2027,4],['Jun',2027,5],['Jul',2027,6],['Aug',2027,7]];
+ const drops=list('drops'),now=new Date();
+ $('#tl').innerHTML=months.map(([m,y,i])=>{const dr=drops.find(d=>d.d&&parse(d.d).getMonth()===i&&parse(d.d).getFullYear()===y);
+  const lab=dr?'#'+dr.n:(i===3?'Abi':i===11?'Start':i===0?'Tests':'');const cls=(dr?'d':'p')+(now.getMonth()===i&&now.getFullYear()===y?' now':'');
+  return `<div class="${cls}"><b>${m}</b><span>${esc(lab)}</span></div>`}).join('');
+ const wk=open.filter(t=>t.d&&days(t.d)<=7);
+ $('#week').innerHTML=wk.length?wk.map(t=>taskRow(t)).join(''):'<li class="empty">Nichts fällig. Genieß die Pause.</li>';
+ const am=st.amt||[];
+ if(!$('#amt').children.length||!$('#amt').contains(document.activeElement)){
+  $('#amt').innerHTML=QS.map((q,i)=>`<label>${i+1}. ${esc(q)}<textarea data-i="${i}" placeholder="Antwort …">${esc(am[i]||'')}</textarea></label>`).join('');
+ }
+}
+$('#amt').addEventListener('change',e=>{const i=+e.target.dataset.i;const am=[...(settings().amt||[])];while(am.length<5)am.push('');am[i]=e.target.value;setSettings({amt:am});toast('Antwort gespeichert')});
+$('#kitchen').onclick=e=>{const k=e.target.dataset.k;if(k)setSettings({kitchen:k})};
+
+/* ---------- Calculator ---------- */
+let curDrop=null;
+const dv=(d,k)=>d&&d[k]!==undefined&&d[k]!==''?d[k]:DEF[k];
+function calc(d){
+ const g=k=>num(dv(d,k));
+ const rev=g('price')+g('ship');
+ const cb=rev-g('cpb')*g('ing')-g('pack')-rev*g('fee')/100-g('dhl');
+ const fh=g('fix'),fr=g('fix')+g('rent');
+ const n=g('sold')>0?g('sold'):g('boxes');
+ const fixed=dv(d,'kitchen')==='rent'?fr:fh;
+ return {rev,cb,fh,fr,n,profit:n*cb-fixed,beH:cb>0?Math.ceil(fh/cb):Infinity,beR:cb>0?Math.ceil(fr/cb):Infinity,ingTotal:n*g('cpb')*g('ing')};
+}
+function drops(){return list('drops').sort((a,b)=>(a.n||0)-(b.n||0))}
+function renderCalc(){
+ const ds=drops();
+ if(!ds.length){$('#dropChips').innerHTML='';$('#calcForm').innerHTML='<div class="empty">'+(loaded.has('drops')?'Noch keine Drops angelegt.':'Lädt …')+'</div>';$('#calcOut').innerHTML='';$('#season').innerHTML='';return}
+ if(!curDrop||!S.drops.has(curDrop))curDrop=(ds.find(d=>!(num(d.sold)>0))||ds[0]).id;
+ $('#dropChips').innerHTML=ds.map(d=>`<button data-id="${esc(d.id)}" aria-pressed="${d.id===curDrop}">${esc(d.name||'Drop #'+d.n)}</button>`).join('');
+ const d=S.drops.get(curDrop);
+ $('#dTitle').textContent=(d.name||'Drop #'+d.n)+(d.d?' · Backtag '+fdate(d.d):'');
+ $('#calcForm').innerHTML=FIELDS.map(([k,l,s])=>`<label>${l}<input type="number" inputmode="decimal" step="${s}" min="0" data-k="${k}" value="${esc(dv(d,k))}"></label>`).join('');
+ $$('#dKitchen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===dv(d,'kitchen')));
+ $('#dDetails').innerHTML=[['name','Name'],['d','Backtag','date'],['s1','Drop-Sorte (Abstimmung)'],['s2','Zweite Sorte'],['partner','Regionaler Partner und Zutat'],['status','Status','sel'],['review','Rückblick: Was hat Spaß gemacht, was war zu viel?','ta']].map(([k,l,t])=>
+  t==='ta'?`<label>${l}<textarea data-k="${k}">${esc(d[k]||'')}</textarea></label>`:
+  t==='sel'?`<label>${l}<select data-k="${k}">${['geplant','Abstimmung läuft','angekündigt','Bestellfenster offen','gebacken und verschickt','abgeschlossen'].map(o=>`<option ${d[k]===o?'selected':''}>${o}</option>`).join('')}</select></label>`:
+  `<label>${l}<input ${t==='date'?'type="date"':''} data-k="${k}" value="${esc(d[k]||'')}"></label>`).join('');
+ renderOut();renderSeason();
+}
+function renderOut(){
+ const d=S.drops.get(curDrop);if(!d)return;const c=calc(d);
+ const be=x=>isFinite(x)?x+' Boxen':'nie (Preis zu niedrig)';
+ $('#calcOut').innerHTML=`<h3>Ergebnis bei ${c.n} ${num(dv(d,'sold'))>0?'verkauften':'geplanten'} Boxen</h3>
+ <div class="big ${c.profit>=0?'pos':'neg'}">${eur0(c.profit)}</div><p class="fine">Gewinn dieses Drops mit ${dv(d,'kitchen')==='rent'?'Mietküche':'Küche zu Hause'}</p>
+ <table><tbody>
+ <tr><td>Bleibt pro Box (Deckungsbeitrag)</td><td class="r"><b>${eur(c.cb)}</b></td></tr>
+ <tr><td>Break-even Küche zu Hause</td><td class="r"><b>${be(c.beH)}</b></td></tr>
+ <tr><td>Break-even Mietküche</td><td class="r"><b class="${c.beR>c.n?'neg':''}">${be(c.beR)}</b></td></tr>
+ <tr><td>Einnahmen gesamt</td><td class="r">${eur(c.n*c.rev)}</td></tr>
+ <tr><td>Zutaten einkaufen (nach Vorkasse)</td><td class="r">${eur(c.ingTotal)}</td></tr>
+ </tbody></table>
+ ${c.beR>c.n?`<div class="truth">Mit Mietküche fehlen dir ${isFinite(c.beR)?c.beR-c.n:'viele'} Boxen bis null. Das ist der Grund, warum der Anruf beim Amt zuerst kommt.</div>`:''}`;
+ drawChart();
+}
+const chartSvg=$('#chart');
+function drawChart(){
+ const d=S.drops.get(curDrop);if(!d)return;const c=calc(d);
+ const W=chartSvg.clientWidth||600,H=260,L=52,R=96,T=14,B=34,N=16;
+ const ys=[];for(let n=0;n<=N;n++){ys.push(n*c.cb-c.fh,n*c.cb-c.fr)}
+ const mn=Math.min(0,...ys),mx=Math.max(0,...ys);
+ const x=n=>L+(W-L-R)*n/N,y=v=>T+(H-T-B)*(mx-v)/((mx-mn)||1);
+ const line=f=>Array.from({length:N+1},(_,n)=>(n?'L':'M')+x(n).toFixed(1)+','+y(n*c.cb-f).toFixed(1)).join('');
+ const step=Math.max(50,Math.ceil((mx-mn)/5/50)*50);let grid='';
+ for(let v=Math.ceil(mn/step)*step;v<=mx;v+=step)grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity="${v===0?.6:.12}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${v}</text>`;
+ let xt='';for(let n=0;n<=N;n+=2)xt+=`<text x="${x(n)}" y="${H-12}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${n}</text>`;
+ chartSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ chartSvg.innerHTML=`<g style="color:var(--ink)">${grid}${xt}<text x="${(L+W-R)/2}" y="${H}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">Boxen</text>
+ <line x1="${x(Math.min(c.n,N))}" x2="${x(Math.min(c.n,N))}" y1="${T}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="4 4"/>
+ <path d="${line(c.fh)}" fill="none" stroke="var(--ok)" stroke-width="3"/>
+ <path d="${line(c.fr)}" fill="none" stroke="var(--acc)" stroke-width="3"/>
+ <text x="${W-R+6}" y="${y(N*c.cb-c.fh)+4}" font-size="13" font-weight="600" fill="var(--ok)">Zuhause</text>
+ <text x="${W-R+6}" y="${y(N*c.cb-c.fr)+4}" font-size="13" font-weight="600" fill="var(--acc)">Mietküche</text></g>`;
+}
+const ro=new ResizeObserver(()=>drawChart());ro.observe(chartSvg);
+function renderSeason(){
+ const ds=drops();let sum=0;
+ const rows=ds.map(d=>{const c=calc(d);sum+=c.profit;return `<tr><td>${esc(d.name||'Drop #'+d.n)}</td><td>${esc(d.d?fdate(d.d):'')}</td><td class="r">${num(dv(d,'sold'))>0?num(dv(d,'sold'))+' verkauft':num(dv(d,'boxes'))+' geplant'}</td><td class="r ${c.profit>=0?'pos':'neg'}">${eur0(c.profit)}</td></tr>`}).join('');
+ const spent=list('exps').reduce((s,e)=>s+num(e.a),0);
+ $('#season').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Drop</th><th>Backtag</th><th class="r">Boxen</th><th class="r">Gewinn</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p style="margin-top:12px">Summe Drops: <b>${eur0(sum)}</b><br>Minus bisherige Ausgaben: <b>${eur(spent)}</b><br>Bleibt: <b class="${sum-spent>=0?'pos':'neg'}">${eur0(sum-spent)}</b></p>
+ <p class="fine">Verkaufte Boxen zählen, sobald du sie einträgst. Vorher rechnet der Planer mit den geplanten.</p>`;
+}
+$('#dropChips').onclick=e=>{const id=e.target.dataset.id;if(id){curDrop=id;renderCalc()}};
+$('#calcForm').addEventListener('input',e=>{const d=S.drops.get(curDrop);if(!d||!e.target.dataset.k)return;S.drops.set(curDrop,{...d,[e.target.dataset.k]:num(e.target.value)});renderOut();renderSeason()});
+$('#calcForm').addEventListener('change',e=>{const d=S.drops.get(curDrop);if(d)put('drops',curDrop,{...d,[e.target.dataset.k]:num(e.target.value)})});
+$('#dKitchen').onclick=e=>{const k=e.target.dataset.k;const d=S.drops.get(curDrop);if(k&&d)put('drops',curDrop,{...d,kitchen:k})};
+$('#dDetails').addEventListener('change',e=>{const d=S.drops.get(curDrop);if(d&&e.target.dataset.k)put('drops',curDrop,{...d,[e.target.dataset.k]:e.target.value})});
+
+/* ---------- Instagram ---------- */
+function renderPosts(){
+ const ps=list('posts').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),dn=ps.filter(p=>p.done).length;
+ const k=list('kpis').sort((a,b)=>(a.d||'').localeCompare(b.d||'')),fol=k.length?num(k[k.length-1].f):0;
+ $('#igTruth').innerHTML=`<b>${dn} von ${ps.length} Posts erledigt · ${fol} Follower.</b> Harte Wahrheit: Bis Februar ist Instagram deine Hauptarbeit, nicht das Backen. Ehrlich und nahbar schlägt perfekt. Fehlversuche zeigen ist erlaubt.`;
+ if(!ps.length){$('#posts').innerHTML='<div class="empty">'+(loaded.has('posts')?'Noch keine Posts geplant.':'Lädt …')+'</div>';return}
+ const weeks=new Map();ps.forEach(p=>{const d=parse(p.d||today());const m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));const key=iso(m);if(!weeks.has(key))weeks.set(key,[]);weeks.get(key).push(p)});
+ $('#posts').innerHTML=[...weeks].map(([w,arr])=>{const e=parse(w);e.setDate(e.getDate()+6);return `<div class="phase"><h3>Woche ab ${esc(fdate(w))}</h3><small>${arr.filter(p=>p.done).length} von ${arr.length}</small></div><ul class="list">${arr.map(p=>taskRow(p,'posts')).join('')}</ul>`}).join('');
+}
+
+/* ---------- Ablage ---------- */
+function renderAblage(){
+ const ls=list('links').sort((a,b)=>(a.c||'').localeCompare(b.c||'')||(a.t||'').localeCompare(b.t||''));
+ $('#links').innerHTML=ls.length?ls.map(l=>{const href=l.asset?'/_blob/'+encodeURIComponent(l.asset):(/^https:\/\//i.test(l.u||'')?l.u:'');
+  return `<li data-id="${esc(l.id)}"><div class="row"><div class="txt">${href?`<a class="tt" href="${esc(href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:`<span class="tt">${esc(l.t)}</span>`}<div class="sub"><span class="tag">${esc(l.c||'Sonstiges')}</span>${l.asset?'Datei':(l.u?esc((l.u.split('/')[2]||'')):'')}</div>${l.n?'<div class="note">'+esc(l.n)+'</div>':''}</div><button class="more" data-dl>Entfernen</button></div></li>`}).join('')
+  :'<li class="empty">'+(loaded.has('links')?'Noch nichts abgelegt.':'Lädt …')+'</li>';
+ const ex=list('exps').sort((a,b)=>(b.d||'').localeCompare(a.d||''));const spent=ex.reduce((s,e)=>s+num(e.a),0);
+ $('#budget').innerHTML=`<div class="big ${spent>100?'neg':''}">${eur(spent)}</div><p class="fine">ausgegeben, noch ${eur(Math.max(0,100-spent))} frei</p><div class="bar"><i class="${spent>100?'warn':''}" style="width:${Math.min(100,spent)}%"></i></div>${(settings().kitchen||'unklar')==='unklar'?'<div class="truth">Gib nichts aus, bevor die Antwort vom Amt da ist. Ausnahme: Zutaten fürs Probebacken.</div>':''}`;
+ $('#exps').innerHTML=ex.length?ex.map(e=>`<li data-id="${esc(e.id)}"><div class="row"><div class="txt"><div class="tt">${esc(e.t)}</div><div class="sub">${esc(e.d?fdate(e.d):'')}</div></div><b style="padding-top:8px">${eur(num(e.a))}</b><button class="more" data-dx>×</button></div></li>`).join(''):'<li class="empty">Noch keine Ausgaben.</li>';
+ const k=list('kpis').sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+ $('#kpis').innerHTML=k.length?`<div class="scroll"><table class="stack"><thead><tr><th>Datum</th><th class="r">Follower</th><th class="r">Warteliste</th><th>Notiz</th><th></th></tr></thead><tbody>${k.map((r,i)=>{const p=k[i+1],df=p?num(r.f)-num(p.f):0;return `<tr data-id="${esc(r.id)}"><td>${esc(fdate(r.d))}</td><td class="r">${esc(r.f??'')}${p&&df?` <span class="${df>0?'pos':'neg'}">(${df>0?'+':''}${df})</span>`:''}</td><td class="r">${esc(r.w??'')}</td><td>${esc(r.n||'')}</td><td><button class="ghost small" data-dk>Löschen</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Noch keine Werte. Trag deinen Startwert ein, auch wenn er klein ist.</div>';
+}
+$('#links').onclick=e=>{if(e.target.hasAttribute('data-dl')){const li=e.target.closest('li');if(li.dataset.confirm)del('links',li.dataset.id);else{li.dataset.confirm=1;e.target.textContent='Sicher?'}}};
+$('#exps').onclick=e=>{if(e.target.hasAttribute('data-dx')){const li=e.target.closest('li');if(li.dataset.confirm)del('exps',li.dataset.id);else{li.dataset.confirm=1;e.target.textContent='Sicher?'}}};
+$('#kpis').onclick=e=>{if(e.target.hasAttribute('data-dk')){const tr=e.target.closest('tr');if(tr.dataset.confirm)del('kpis',tr.dataset.id);else{tr.dataset.confirm=1;e.target.textContent='Sicher?'}}};
+
+/* ---------- Forms ---------- */
+$('#nt-p').innerHTML=PHASES.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
+['#ne-d','#nk-d'].forEach(s=>$(s).value=today());
+$('#addTask').onsubmit=e=>{e.preventDefault();put('tasks',rid(),{t:$('#nt-t').value.trim(),d:$('#nt-d').value,p:$('#nt-p').value,done:false,o:Date.now()});e.target.reset();toast('Aufgabe angelegt')};
+$('#addPost').onsubmit=e=>{e.preventDefault();put('posts',rid(),{d:$('#np-d').value,f:$('#np-f').value,t:$('#np-t').value.trim(),done:false});e.target.reset();toast('Post geplant')};
+$('#addExp').onsubmit=e=>{e.preventDefault();put('exps',rid(),{t:$('#ne-t').value.trim(),a:num($('#ne-a').value),d:$('#ne-d').value});e.target.reset();$('#ne-d').value=today();toast('Ausgabe eingetragen')};
+$('#addKpi').onsubmit=e=>{e.preventDefault();put('kpis',rid(),{d:$('#nk-d').value,f:$('#nk-f').value===''?null:num($('#nk-f').value),w:$('#nk-w').value===''?null:num($('#nk-w').value),n:$('#nk-n').value.trim()});e.target.reset();$('#nk-d').value=today();toast('Eingetragen')};
+$('#addLink').onsubmit=async e=>{e.preventDefault();const f=null;let asset=null;const u=$('#nl-u').value.trim();
+ if(!f&&!u){toast('Bitte einen Link oder eine Datei angeben.');return}
+ if(u&&!/^https:\/\//i.test(u)){toast('Links bitte mit https:// angeben.');return}
+ if(f){if(!assets){toast('Datei-Upload ist hier gerade nicht verfügbar. Nimm einen Link.');return}
+  try{toast('Lädt hoch …');const r=await assets.upload(f);asset=r.id}catch(err){toast(err?.message||'Upload fehlgeschlagen.');return}}
+ put('links',rid(),{t:$('#nl-t').value.trim(),u:asset?'':u,asset,c:$('#nl-c').value,fn:f?f.name:''});e.target.reset();toast('Abgelegt')};
+$('#tfilter').onclick=e=>{if(e.target.dataset.f){tf=e.target.dataset.f;renderTasks()}};
+bindList($('#tasks'));bindList($('#week'));bindList($('#posts'));
+
+/* ---------- Routing ---------- */
+const VIEWS=['start','aufgaben','kalkulation','instagram','ablage'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';
+ $$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ $$('nav a').forEach(a=>a.dataset.t===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='kalkulation')requestAnimationFrame(drawChart)}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+renderAll();
+
+/* ---------- Data (lokal im Browser) ---------- */
+const SEED={"drops": [["d1", {"n": 1, "name": "Drop #1", "d": "2027-02-21", "boxes": 6, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d2", {"n": 2, "name": "Drop #2", "d": "2027-03-21", "boxes": 8, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d3", {"n": 3, "name": "Drop #3", "d": "2027-05-23", "boxes": 8, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d4", {"n": 4, "name": "Drop #4", "d": "2027-06-13", "boxes": 6, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d5", {"n": 5, "name": "Drop #5", "d": "2027-07-11", "boxes": 10, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}], ["d6", {"n": 6, "name": "Drop #6", "d": "2027-08-15", "boxes": 10, "sold": 0, "price": 23, "ship": 5.5, "cpb": 6, "ing": 0.75, "pack": 2.5, "fee": 4, "dhl": 5.19, "fix": 20, "rent": 105, "kitchen": "home", "status": "geplant", "s1": "", "s2": "", "partner": "", "review": ""}]], "posts": [["p01", {"d": "2027-01-04", "f": "Post", "t": "Ich gründe was: Wer ich bin und was derrigs delicacies wird", "n": "Kurz, ehrlich, mit Foto vom ersten Probebacken. Hinweis: Drops ab Februar.", "done": false}], ["p02", {"d": "2027-01-06", "f": "Umfrage", "t": "Welche Sorte soll ich zuerst testen?", "n": "Story-Umfrage mit deinen 3 Kandidaten.", "done": false}], ["p03", {"d": "2027-01-08", "f": "Reel", "t": "Probebacken im Zeitraffer: Teig bis Ofen", "n": "15–20 Sekunden reichen.", "done": false}], ["p04", {"d": "2027-01-11", "f": "Karussell", "t": "Groß gegen Mini: Was findet ihr besser?", "n": "Fotos beider Größen, Frage in der Caption.", "done": false}], ["p05", {"d": "2027-01-13", "f": "Story", "t": "Fehlversuch zeigen und was du daraus gelernt hast", "n": "Ehrlich schlägt perfekt.", "done": false}], ["p06", {"d": "2027-01-15", "f": "Story", "t": "Testpaket geht auf Reise: Ratet, wo es ankommt", "n": "Gleichzeitig Tag 1 vom Haltbarkeitstest.", "done": false}], ["p07", {"d": "2027-01-18", "f": "Karussell", "t": "So funktionieren Drops: Nummer, Sammelkarte, Abstimmung", "n": "Letzte Folie: Warteliste ist offen, Link in Bio.", "done": false}], ["p08", {"d": "2027-01-20", "f": "Story", "t": "Haltbarkeitstest Tag 7 und Feedback vom Testpaket", "n": "", "done": false}], ["p09", {"d": "2027-01-22", "f": "Umfrage", "t": "Abstimmung: Welche Sorte kommt in Drop #1?", "n": "2 Kandidaten, 24 Stunden.", "done": false}], ["p10", {"d": "2027-01-25", "f": "Reel", "t": "Gewinnersorte ist da: Ergebnis und erstes Backen", "n": "", "done": false}], ["p11", {"d": "2027-01-27", "f": "Post", "t": "Eine Zutat kommt aus Dresden. Ratet, welche.", "n": "Partner-Teaser, Partner markieren sobald zugesagt.", "done": false}], ["p12", {"d": "2027-01-29", "f": "Story", "t": "Hinter den Kulissen: Verpackung und Sammelkarte", "n": "Countdown zu Februar starten.", "done": false}]], "settings": [["main", {"kitchen": "unklar", "amt": ["", "", "", "", ""]}]], "tasks": [["t01", {"t": "Anruf bei der Lebensmittelüberwachung im Kalender eintragen", "d": "2026-12-23", "p": "dez", "n": "Termin zwischen 4. und 8. Januar. Mehr musst du vor Weihnachten nicht tun.", "crit": false, "done": false, "o": 0}], ["t02", {"t": "Name im DPMA-Markenregister prüfen", "d": "2026-12-29", "p": "dez", "n": "register.dpma.de, Suche nach „derrigs delicacies“ und ähnlichen Namen.", "crit": false, "done": false, "o": 1}], ["t03", {"t": "Instagram-Name und Domain prüfen und sichern", "d": "2026-12-30", "p": "dez", "n": "Account gleich anlegen, auch wenn noch nichts gepostet wird.", "crit": false, "done": false, "o": 2}], ["t04", {"t": "3 Rezept-Kandidaten aussuchen", "d": "2026-12-30", "p": "dez", "n": "Mindestens einer davon hitzefest (ohne Schokostücke) für Juli und August.", "crit": false, "done": false, "o": 3}], ["t05", {"t": "Erstes Probebacken, dazu eine Mini-Version (30–35 g)", "d": "2027-01-03", "p": "dez", "n": "Fotos und kurze Videos machen, das ist Material für Instagram.", "crit": false, "done": false, "o": 4}], ["t06", {"t": "Lebensmittelüberwachung Dresden anrufen", "d": "2027-01-08", "p": "gate", "n": "Die 5 Fragen stehen auf der Übersicht. Antworten direkt dort mitschreiben.", "crit": true, "done": false, "o": 5}], ["t07", {"t": "Ergebnis eintragen: Zuhause backen erlaubt oder nicht", "d": "2027-01-08", "p": "gate", "n": "Auf der Übersicht unter „Wo wird gebacken?“ umstellen.", "crit": true, "done": false, "o": 6}], ["t08", {"t": "Krankenkasse anrufen", "d": "2027-01-08", "p": "gate", "n": "Bleibt die Familienversicherung mit Gewerbe? Welche Einkommensgrenze gilt?", "crit": false, "done": false, "o": 7}], ["t09", {"t": "Nur falls zuhause nicht erlaubt: günstige Küchen anfragen", "d": "2027-01-15", "p": "gate", "n": "Café nach Ladenschluss, Vereins- oder Gemeindeküche. Ziel: unter 50 € pro Backtag.", "crit": false, "done": false, "o": 8}], ["t10", {"t": "Verpackungsmuster besorgen", "d": "2027-01-10", "p": "jan1", "n": "Box, Polster, Einzelverpackung. Gesamtgewicht unter 1 kg halten.", "crit": false, "done": false, "o": 9}], ["t11", {"t": "Rezepte testen: je 2 Kandidaten vergleichen", "d": "2027-01-11", "p": "jan1", "n": "Familie und Freunde bewerten lassen, auch Groß gegen Mini.", "crit": false, "done": false, "o": 10}], ["t12", {"t": "Haltbarkeitstest starten (7 Tage)", "d": "2027-01-11", "p": "jan1", "n": "Testcharge so verpacken wie geplant, jeden Tag kurz notieren.", "crit": false, "done": false, "o": 11}], ["t13", {"t": "Testpaket in eine andere Stadt schicken", "d": "2027-01-12", "p": "jan1", "n": "Montag bis Mittwoch verschicken. Nach Bruch und Frische fragen.", "crit": false, "done": false, "o": 12}], ["t14", {"t": "Feedback zum Testpaket eintragen", "d": "2027-01-16", "p": "jan1", "n": "Was ist gebrochen? Wie frisch war es?", "crit": false, "done": false, "o": 13}], ["t15", {"t": "Echte Preise für Zutaten und Verpackung eintragen", "d": "2027-01-17", "p": "jan1", "n": "In der Kalkulation bei Drop #1 die Annahmen ersetzen.", "crit": false, "done": false, "o": 14}], ["t16", {"t": "Haltbarkeitstest auswerten, MHD-Vorschlag festhalten", "d": "2027-01-18", "p": "jan1", "n": "Mit dem Amt absprechen.", "crit": false, "done": false, "o": 15}], ["t17", {"t": "Warteliste öffnen", "d": "2027-01-18", "p": "jan2", "n": "Instagram-Kanal oder E-Mail-Liste. Link in die Bio.", "crit": false, "done": false, "o": 16}], ["t18", {"t": "Abstimmung über Sorte für Drop #1 starten", "d": "2027-01-22", "p": "jan2", "n": "Story-Umfrage mit 2 Kandidaten.", "crit": false, "done": false, "o": 17}], ["t19", {"t": "Ersten regionalen Partner ansprechen", "d": "2027-01-24", "p": "jan2", "n": "Rösterei, Imkerei, Nüsse oder Schokolade aus Dresden oder Sachsen.", "crit": false, "done": false, "o": 18}], ["t20", {"t": "Nährwerte für beide Sorten berechnen", "d": "2027-01-26", "p": "jan2", "n": "Online-Rechner, Werte aus dem Rezept.", "crit": false, "done": false, "o": 19}], ["t21", {"t": "Shop auswählen (Preise vergleichen)", "d": "2027-01-27", "p": "jan2", "n": "", "crit": false, "done": false, "o": 20}], ["t22", {"t": "Rechtstexte-Service auswählen", "d": "2027-01-28", "p": "jan2", "n": "Impressum, Datenschutz, AGB, Hinweis: kein Widerrufsrecht bei verderblichen Lebensmitteln.", "crit": false, "done": false, "o": 21}], ["t23", {"t": "Pflichtangaben je Sorte vorbereiten", "d": "2027-01-29", "p": "jan2", "n": "Bezeichnung, Zutaten mit hervorgehobenen Allergenen, Menge, Name und Anschrift.", "crit": false, "done": false, "o": 22}], ["t24", {"t": "Angebote für Betriebshaftpflicht mit Produkthaftung einholen", "d": "2027-01-30", "p": "jan2", "n": "Mindestens 2 vergleichen.", "crit": false, "done": false, "o": 23}], ["t25", {"t": "Ziel-Check: 150 Follower erreicht?", "d": "2027-01-31", "p": "jan2", "n": "Wenn nicht: Drop #1 kleiner planen, nicht verschieben.", "crit": false, "done": false, "o": 24}], ["t26", {"t": "Gewerbe anmelden (60 €)", "d": "2027-02-02", "p": "feb", "n": "Beim Gewerbeamt Dresden, online möglich.", "crit": true, "done": false, "o": 25}], ["t27", {"t": "Als Lebensmittelbetrieb registrieren", "d": "2027-02-03", "p": "feb", "n": "Bei der Lebensmittelüberwachung Dresden.", "crit": true, "done": false, "o": 26}], ["t28", {"t": "LUCID-Registrierung und Verpackung beim dualen System lizenzieren", "d": "2027-02-05", "p": "feb", "n": "", "crit": false, "done": false, "o": 27}], ["t29", {"t": "Betriebshaftpflicht abschließen", "d": "2027-02-05", "p": "feb", "n": "", "crit": false, "done": false, "o": 28}], ["t30", {"t": "ELSTER: Fragebogen zur steuerlichen Erfassung", "d": "2027-02-10", "p": "feb", "n": "Kleinunternehmerregelung wählen.", "crit": false, "done": false, "o": 29}], ["t31", {"t": "Krankenkasse über das Gewerbe informieren", "d": "2027-02-10", "p": "feb", "n": "", "crit": false, "done": false, "o": 30}], ["t32", {"t": "Shop online, mit allen Pflichtangaben und Rechtstexten", "d": "2027-02-12", "p": "feb", "n": "Vor der Ankündigung fertig.", "crit": true, "done": false, "o": 31}], ["t33", {"t": "Tag −14: Partner-Zutat fixieren, Sorten final", "d": "2027-02-07", "p": "drop1", "n": "", "crit": false, "done": false, "o": 32}], ["t34", {"t": "Tag −7: Drop #1 ankündigen", "d": "2027-02-14", "p": "drop1", "n": "Sorte, Datum, Stückzahl (6–8 Boxen), Preis. Warteliste informieren.", "crit": false, "done": false, "o": 33}], ["t35", {"t": "Tag −3: Bestellfenster öffnen (nur Vorkasse)", "d": "2027-02-18", "p": "drop1", "n": "Schließt, wenn alles weg ist.", "crit": false, "done": false, "o": 34}], ["t36", {"t": "Tag 0: Einkaufen und Backtag", "d": "2027-02-21", "p": "drop1", "n": "Zutaten erst kaufen, wenn bezahlt ist.", "crit": false, "done": false, "o": 35}], ["t37", {"t": "Tag +1: Verpacken und verschicken", "d": "2027-02-22", "p": "drop1", "n": "Sammelkarte und Infozettel dazu. Nur Montag bis Mittwoch.", "crit": false, "done": false, "o": 36}], ["t38", {"t": "Tag +3: Fotos, Feedback, Zahlen eintragen, 10 Minuten Rückblick", "d": "2027-02-24", "p": "drop1", "n": "", "crit": false, "done": false, "o": 37}], ["t39", {"t": "Drop #2 (Preis und Menge nach Drop #1 anpassen)", "d": "2027-03-21", "p": "saison", "n": "", "crit": false, "done": false, "o": 38}], ["t40", {"t": "April: Kein Drop, Abiturprüfungen", "d": "2027-04-01", "p": "saison", "n": "Nur 1–2 Stories pro Woche.", "crit": false, "done": false, "o": 39}], ["t41", {"t": "Drop #3", "d": "2027-05-23", "p": "saison", "n": "", "crit": false, "done": false, "o": 40}], ["t42", {"t": "Drop #4 an einem prüfungsfreien Tag", "d": "2027-06-13", "p": "saison", "n": "Datum an deinen Prüfungsplan anpassen. Lieber kleiner als gestresst.", "crit": false, "done": false, "o": 41}], ["t43", {"t": "Drop #5 mit hitzefester Sorte", "d": "2027-07-11", "p": "saison", "n": "Bei über 30 °C Versand verschieben.", "crit": false, "done": false, "o": 42}], ["t44", {"t": "Drop #6: Saisonfinale, Belohnung für 6 Karten", "d": "2027-08-15", "p": "saison", "n": "", "crit": false, "done": false, "o": 43}], ["t45", {"t": "Saisonbilanz und Entscheidung: Gewerbe ruhen lassen oder abmelden", "d": "2027-08-31", "p": "saison", "n": "Finanzamt oder IHK fragen.", "crit": false, "done": false, "o": 44}], ["t46", {"t": "Welche zwei Sorten kommen in Drop #1?", "d": "2027-01-25", "p": "entsch", "n": "Rezepttest und Abstimmung.", "crit": false, "done": false, "o": 45}], ["t47", {"t": "Mini-Box als zweite Variante, ja oder nein?", "d": "2027-01-17", "p": "entsch", "n": "Nach dem Vergleich beim Probebacken.", "crit": false, "done": false, "o": 46}], ["t48", {"t": "Wo wird gebacken?", "d": "2027-01-08", "p": "entsch", "n": "Hängt vom Amt ab.", "crit": false, "done": false, "o": 47}], ["t49", {"t": "Welcher Shop und welcher Rechtstexte-Service?", "d": "2027-01-28", "p": "entsch", "n": "", "crit": false, "done": false, "o": 48}], ["t50", {"t": "Was passiert im August mit dem Gewerbe?", "d": "2027-08-31", "p": "entsch", "n": "", "crit": false, "done": false, "o": 49}]]};
+const syncEl=$('#sync');mode='local';
+let has=false;try{has=!!localStorage.getItem('dd-planer')}catch{}
+if(has)loadLocal();else{COLS.forEach(c=>(SEED[c]||[]).forEach(([k,v])=>S[c].set(k,v)));saveLocal()}
+COLS.forEach(c=>loaded.add(c));
+try{localStorage.setItem('dd-t','1');syncEl.textContent='auf diesem Gerät gespeichert'}catch{syncEl.textContent='Achtung: dieser Browser speichert nicht. Bitte in Safari oder Chrome öffnen.'}
+renderAll();
+$('#bkDown').onclick=()=>{const b=new Blob([JSON.stringify(Object.fromEntries(COLS.map(c=>[c,[...S[c]]])),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='derrigs-planer-sicherung-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('#bkUp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());COLS.forEach(c=>{S[c]=new Map(o[c]||[])});saveLocal();renderAll();toast('Sicherung geladen')}catch{toast('Die Datei konnte nicht gelesen werden.')}e.target.value=''};
+addEventListener('claude:export',e=>e.detail.setRows('#tasks',sortTasks(list('tasks')).map(t=>({Aufgabe:t.t,Termin:t.d||'',Phase:(PHASES.find(p=>p[0]===t.p)||['',''])[1],Erledigt:t.done?'ja':'nein',Notiz:t.n||''}))));
+}catch(e){var el=document.getElementById('sync');if(el)el.textContent='Fehler: '+(e&&e.message||e);var m=document.querySelector('section[data-v]');if(m)m.classList.add('on');console.error(e)}
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>
