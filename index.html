@@ -262,6 +262,12 @@ const settings=()=>S.settings.get('main')||{};
  const mig=new Set(settings().mig||[]);let ch=!o;
  COLS.forEach(c=>(SEED[c]||[]).forEach(([k,v])=>{const key=c+'/'+k;if(mig.has(key))return;mig.add(key);ch=true;
   if(!S[c].has(k))S[c].set(k,v);else if(c==='posts'){const cur=S[c].get(k);if(!cur.pi)S[c].set(k,Object.assign({},cur,{pi:v.pi,st:cur.st||v.st}))}}));
+ if(!mig.has('fix/shopify')){mig.add('fix/shopify');ch=true;const up=(k,o)=>{const c=S.tasks.get(k);if(c)S.tasks.set(k,Object.assign({},c,o(c)))};
+  up('t21',c=>({done:true,n:'Entschieden: Shopify Starter, ca. 5 € im Monat. Verkauf über den Link in der Insta-Bio.'}));
+  up('t49',c=>({n:'Shop steht: Shopify Starter. Offen ist nur noch der Rechtstexte-Service.'}));
+  up('t32',c=>({n:(c.n?c.n+' ':'')+'Shopify Starter: Rechtstexte als Seiten anlegen, Shop-Link in die Bio.'}));
+  if(!S.tasks.has('tshop1'))S.tasks.set('tshop1',{t:'Shopify Starter einrichten: Sorten, Preise, Versand, Link in die Bio',d:'2027-01-31',p:'jan2',n:'Erst bezahlen, wenn Rechtstexte und Amt geklärt sind. Testphase nutzen.',crit:true,done:false,o:22});
+  if(!S.exps.has('eshop1'))S.exps.set('eshop1',{t:'Shopify Starter (monatlich, ca. 5 €)',a:5,d:'2027-02-01',c:'Shop und Rechtstexte'})}
  if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
  saveLocal()})();
 const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
@@ -324,7 +330,7 @@ function fieldHTML(f,val,mode){const [k,l,ty,o,w,req]=f,cls=w?' class="w"':'',at
  if(ty==='s')return `<label${cls}>${esc(l)}<select ${at}>${o.map(x=>{const [v,t]=opt(x);return `<option value="${esc(v)}" ${String(val??'')===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
  if(ty==='a')return `<label${cls}>${esc(l)}<textarea ${at}>${esc(val??'')}</textarea></label>`;
  return `<label${cls}>${esc(l)}<input ${ty==='d'?'type="date"':ty==='n'?'type="number" step="any" inputmode="decimal"':''} ${at} value="${esc(val??'')}"></label>`}
-function addForm(col,label,defs={}){return `<details class="adder"${defs._open?' open':''}><summary>+ ${esc(label)}</summary><form class="add" data-add="${col}">${CONF[col].f.map(f=>fieldHTML(f,f[2]==='d'&&!defs[f[0]]?today():defs[f[0]],'add')).join('')}<button class="main">Speichern</button></form></details>`}
+function addForm(col,label,defs={}){return `<details class="adder"${defs._open?' open':''}><summary>+ ${esc(label)}</summary><form class="add" data-add="${col}">${CONF[col].f.map(f=>fieldHTML(f,f[2]==='d'&&!defs[f[0]]?today():defs[f[0]],'add')).join('')}<button type="button" class="main">Speichern</button></form></details>`}
 const openRows=new Set();
 function rowHTML(col,x){const c=CONF[col],r=c.row(x),k=col+'/'+x.id,open=openRows.has(k);
  return `<li class="${x.done?'done':''}" data-id="${esc(x.id)}" data-col="${col}"><div class="row">${c.done?`<input type="checkbox" class="chk" aria-label="Erledigt" ${x.done?'checked':''}>`:''}
@@ -336,11 +342,15 @@ document.addEventListener('click',e=>{const li=e.target.closest('li[data-col]');
  if(e.target.closest('[data-more]')){const k=col+'/'+id;openRows.has(k)?openRows.delete(k):openRows.add(k);renderActive();return}
  const b=e.target.closest('[data-del]');if(b){if(b.dataset.c){openRows.delete(col+'/'+id);del(col,id);toast('Gelöscht')}else{b.dataset.c=1;b.textContent='Wirklich löschen?'}}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;e.stopPropagation();const t=b.dataset.copy;try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(err){toast('Kopieren geht hier nicht. Text lange drücken.')}},true);
-document.addEventListener('change',e=>{const li=e.target.closest('li[data-col]');if(!li)return;const id=li.dataset.id,col=li.dataset.col,cur=S[col].get(id);if(!cur)return;
- if(e.target.classList.contains('chk')){put(col,id,Object.assign({},cur,{done:e.target.checked}));if(e.target.checked)toast('Erledigt. Stark.');return}
- const k=e.target.dataset.k;if(!k)return;const f=CONF[col].f.find(x=>x[0]===k);let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f&&f[2]==='n')v=v===''?null:num(v);
- const nx=Object.assign({},cur,{[k]:v});if(col==='posts'&&k==='st')nx.done=false;put(col,id,nx)});
-document.addEventListener('submit',e=>{const f=e.target.closest('form[data-add]');if(!f)return;e.preventDefault();const col=f.dataset.add,o={};
+document.addEventListener('click',e=>{const c=e.target.closest('input.chk');if(!c)return;const li=c.closest('li[data-col]');if(!li)return;const id=li.dataset.id,col=li.dataset.col,cur=S[col].get(id);if(!cur)return;const v=!cur.done;put(col,id,Object.assign({},cur,{done:v}));if(v)toast('Erledigt. Stark.')});
+function editSave(e){const li=e.target.closest('li[data-col]');if(!li)return;const id=li.dataset.id,col=li.dataset.col,cur=S[col].get(id);const k=e.target.dataset.k;if(!cur||!k||!CONF[col])return;const f=CONF[col].f.find(x=>x[0]===k);let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f&&f[2]==='n')v=v===''?null:num(v);
+ const nx=Object.assign({},cur,{[k]:v});if(col==='posts'&&k==='st')nx.done=false;
+ if(/^(text|search|number|date|textarea|url)$/.test(e.target.type)||e.target.tagName==='TEXTAREA'){S[col].set(id,nx);saveLocal()}else put(col,id,nx)}
+document.addEventListener('input',e=>{if(e.target.closest('li[data-col] .edit'))editSave(e)});
+document.addEventListener('change',e=>{if(e.target.dataset.k)editSave(e)});
+document.addEventListener('submit',e=>{if(e.target.closest('form[data-add]'))e.preventDefault()});
+document.addEventListener('click',e=>{const btn=e.target.closest('form[data-add] button.main');if(!btn)return;e.preventDefault();const f=btn.closest('form');const col=f.dataset.add,o={};
+ const miss=[...f.querySelectorAll('[required]')].find(i=>!String(i.value).trim());if(miss){toast('Bitte „'+(miss.closest('label')?.firstChild?.textContent||'Pflichtfeld').trim()+'“ ausfüllen.');miss.focus();return}
  CONF[col].f.forEach(([k,,ty])=>{const el=f.querySelector(`[data-f="${k}"]`);if(!el)return;o[k]=ty==='c'?el.checked:ty==='n'?(el.value===''?null:num(el.value)):el.value.trim()});
  if(col==='links'&&!/^https:\/\//i.test(o.u||'')){toast('Bitte einen Link mit https:// angeben.');return}
  if(CONF[col].done)o.done=false;if(col==='tasks')o.o=Date.now();
@@ -673,10 +683,8 @@ $('#menuBtn').onclick=()=>$('#sheet').classList.add('open');$('#sheetX').onclick
 $('#st-hero').addEventListener('click',e=>{const id=e.target.dataset.done;if(id){put('tasks',id,Object.assign({},S.tasks.get(id),{done:true}));toast('Erledigt. Weiter so.')}});
 $('#kitchen').onclick=e=>{const k=e.target.dataset.k;if(k)setSettings({kitchen:k})};
 const pend=new Set();
-function renderActive(){const a=document.activeElement;const nav=()=>{$('#sideNav').innerHTML=navHTML();$('#sheetNav').innerHTML=navHTML();markNav()};
- if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!a.closest('form.add')&&a.type!=='checkbox'&&a.type!=='search'){pend.add(ACTIVE);return}
+function renderActive(){const nav=()=>{$('#sideNav').innerHTML=navHTML();$('#sheetNav').innerHTML=navHTML();markNav()};
  try{P[ACTIVE].render()}catch(e){console.error(e);$('#saveState').textContent='Fehler: '+e.message;$('#saveState2').textContent='Fehler: '+e.message}nav()}
-document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(pend.size&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){pend.clear();renderActive()}},60));
 function markNav(){$$('#sideNav a,#sheetNav a,#tabbar a').forEach(a=>a.dataset.t===ACTIVE?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const mb=$('#menuBtn');if(['start','kalender','woche','content'].includes(ACTIVE))mb.removeAttribute('aria-current');else mb.setAttribute('aria-current','page')}
 function route(){ACTIVE=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';$$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===ACTIVE));$('#sheet').classList.remove('open');renderActive()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
