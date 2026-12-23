@@ -275,6 +275,12 @@ const settings=()=>S.settings.get('main')||{};
   Object.entries(F.recht_upd).forEach(([k,o])=>{const c=S.recht.get(k);if(c)S.recht.set(k,Object.assign({},c,o))});
   F.recht.forEach(([k,v])=>{if(!S.recht.has(k))S.recht.set(k,v)});
   const am=(settings().amt||[]).slice();while(am.length<5)am.push('');F.amt.forEach((x,i)=>{if(!String(am[i]||'').trim())am[i]=x});S.settings.set('main',Object.assign({},settings(),{amt:am}))}
+ if(!mig.has('fix/amt2')){mig.add('fix/amt2');ch=true;const up=(c,k,o)=>{const x=S[c].get(k);if(x)S[c].set(k,Object.assign({},x,o))};
+  up('tasks','tamt1',{t:'Handwerkskammer: Antwort da? Sonst nachhaken',d:'2027-01-11',n:'Anfrage am 23.12. per Mail verschickt. Antwort unter Rechtliches eintragen.'});
+  up('tasks','tihk3',{t:'Bauaufsicht: Antwort da? Sonst nachhaken',d:'2027-01-11',n:'Anfrage zur Nutzungsänderung am 23.12. per Mail verschickt. Antwort unter Rechtliches eintragen.'});
+  up('tasks','tamt2',{t:'Mit den Eltern klären: Vermieter um Zustimmung bitten (falls Miete)',n:'Zuerst mit den Eltern sprechen, dann schriftlich beim Vermieter anfragen.'});
+  up('recht','re17',{a:'Anfrage am 23.12. per Mail verschickt. Bis 11. Januar auf Antwort warten, sonst nachhaken.'});
+  up('recht','re25',{a:'Bauaufsicht am 23.12. per Mail angefragt, Antwort offen. Vermieter: zuerst mit den Eltern klären.'})}
  if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
  saveLocal()})();
 const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
