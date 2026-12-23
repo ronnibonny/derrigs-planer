@@ -289,6 +289,9 @@ const settings=()=>S.settings.get('main')||{};
  if(!mig.has('fix/etik1')){mig.add('fix/etik1');ch=true;const F=ETIKFIX;
   Object.entries(F.upd).forEach(([k,o])=>{const c=S.tasks.get(k);if(c)S.tasks.set(k,Object.assign({},c,o))});
   F.new.forEach(([k,v])=>{if(!S.tasks.has(k))S.tasks.set(k,v)});F.links.forEach(([k,v])=>{if(!S.links.has(k))S.links.set(k,v)});Object.entries(F.linkupd||{}).forEach(([k,o])=>{const c=S.links.get(k);if(c)S.links.set(k,Object.assign({},c,o))})}
+ if(!mig.has('fix/cx1')){mig.add('fix/cx1');ch=true;
+  if(!S.tasks.has('tcx1'))S.tasks.set('tcx1',{t:'Video „So kommt die Box an“ filmen: packen, zukleben, öffnen',d:'2027-01-15',p:'jan1',n:'Zusammen mit dem Testpaket. Einmal beim Packen filmen, die Empfängerin filmt das Öffnen. Kostet nichts, schafft Vertrauen.',crit:false,done:false,o:13});
+  if(!S.tasks.has('tcx2'))S.tasks.set('tcx2',{t:'Jede Kundin von Drop #1 um ein Foto und einen Satz bitten',d:'2027-02-25',p:'drop1',n:'Nach Erhalt per DM. Immer fragen, ob du Foto und Satz zeigen darfst. Nie eine Bewertung erfinden. Ab jetzt nach jedem Drop.',crit:false,done:false,o:38})}
  if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
  saveLocal()})();
 const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
