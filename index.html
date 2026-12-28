@@ -354,6 +354,7 @@ const settings=()=>S.settings.get('main')||{};
   Object.entries(F.upd).forEach(([k,o])=>{const c=S.tasks.get(k);if(c)S.tasks.set(k,Object.assign({},c,o))});
   const st=S.settings.get('main')||{},pr0=st.pr||{},sh=Object.assign({},pr0.shelf||{});Object.entries(F.shelf).forEach(([k,v])=>{if(!sh[k])sh[k]=v});
   S.settings.set('main',Object.assign({},st,{pr:Object.assign({},pr0,{shelf:sh})}))}
+ if(!mig.has('fix/zimt2')){mig.add('fix/zimt2');ch=true;const c=S.tasks.get('tzimt1');if(c&&!c.done)S.tasks.set('tzimt1',Object.assign({},c,{t:'Zimtpackung zu Hause prüfen: Steht „Ceylon“ drauf?',n:'Der Zimt ist schon im Teig, für diesen Test bleibt es so. Steht nicht „Ceylon“ drauf, ist es Cassia mit viel Cumarin: die Zimtschnecke dann nur in kleinen Stücken probieren lassen, nicht an kleine Kinder. Für den nächsten Test und den Verkauf nur Ceylon-Zimt kaufen.'}))}
  if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
  saveLocal()})();
 const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
