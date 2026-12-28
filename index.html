@@ -355,6 +355,8 @@ const settings=()=>S.settings.get('main')||{};
   const st=S.settings.get('main')||{},pr0=st.pr||{},sh=Object.assign({},pr0.shelf||{});Object.entries(F.shelf).forEach(([k,v])=>{if(!sh[k])sh[k]=v});
   S.settings.set('main',Object.assign({},st,{pr:Object.assign({},pr0,{shelf:sh})}))}
  if(!mig.has('fix/zimt2')){mig.add('fix/zimt2');ch=true;const c=S.tasks.get('tzimt1');if(c&&!c.done)S.tasks.set('tzimt1',Object.assign({},c,{t:'Zimtpackung zu Hause prüfen: Steht „Ceylon“ drauf?',n:'Der Zimt ist schon im Teig, für diesen Test bleibt es so. Steht nicht „Ceylon“ drauf, ist es Cassia mit viel Cumarin: die Zimtschnecke dann nur in kleinen Stücken probieren lassen, nicht an kleine Kinder. Für den nächsten Test und den Verkauf nur Ceylon-Zimt kaufen.'}))}
+ if(!mig.has('fix/logb1')){mig.add('fix/logb1');ch=true;const c=S.tasks.get('tvp1');if(c)S.tasks.set('tvp1',Object.assign({},c,{done:true,n:'Am 28.12. verschickt und an den Hersteller weitergeleitet. Angefragt: Konformitätserklärung, Eignung für fetthaltiges Gebäck (Raumtemperatur, bis 14 Tage), PFAS-Nachweis, für die Beutel 712P50 (130 × 180 mm) und 716P60 (162 × 230 mm). Antwort bis Mitte Januar erbeten.'}));
+  if(!S.tasks.has('tvp6'))S.tasks.set('tvp6',{t:'Beim Logbuch-Verlag nachfragen, falls keine Unterlagen da sind',d:'2027-01-15',p:'jan1',n:'Konformitätserklärung, Fett-Eignung und PFAS-Nachweis für 712P50 und 716P60. Ohne die Unterlagen keine Beutel für den Verkauf.',crit:false,done:false,o:13})}
  if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
  saveLocal()})();
 const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
