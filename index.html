@@ -367,6 +367,8 @@ const settings=()=>S.settings.get('main')||{};
   const sh=S.shoots.get('s01');if(sh)S.shoots.set('s01',Object.assign({},sh,{st:'fotografiert'}));
   const p8=S.posts.get('p08');if(p8&&!p8.done&&p8.d==='2027-01-20')S.posts.set('p08',Object.assign({},p8,{d:'2027-01-18',n:'Haltbarkeitstest läuft ab 11.1., Tag 7 ist der 18.1. Dazu das Feedback vom Testpaket.'+(p8.n?'\n\n'+p8.n:'')}));
   S.mkit.forEach((v,k)=>{if(/@derrigsdelicacies(?!\.biz)/.test(v.x||''))S.mkit.set(k,Object.assign({},v,{x:v.x.replace(/@derrigsdelicacies(?!\.biz)/g,'@derrigsdelicacies.biz')}))})}
+ if(!mig.has('fix/cp2')){mig.add('fix/cp2');ch=true;const o=S.posts.get('mxxj91eoi0u7rw');if(o&&!o.done&&o.d==='2027-01-20')S.posts.set('mxxj91eoi0u7rw',Object.assign({},o,{d:'2027-02-14'}));
+  const r=S.posts.get('bt01');if(r&&/sobald derrigsdelicacies\.biz steht/.test(r.n||''))S.posts.set('bt01',Object.assign({},r,{n:r.n.replace('Heute posten, sobald derrigsdelicacies.biz steht.','Heute auf derrigsdelicacies.biz posten, der Account ist angelegt.')}))}
  if(ch){S.settings.set('main',Object.assign({},settings(),{mig:[...mig]}))}
  saveLocal()})();
 const list=c=>[...S[c]].map(([id,v])=>Object.assign({id},v));
